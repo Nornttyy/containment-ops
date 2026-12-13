@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#091111">
+<meta name="description" content="收容行动，一款第一人称搜集与撤离游戏。从地下转运站出发，进入检修廊和池核。">
+<meta property="og:title" content="收容行动 · 网页试玩">
+<meta property="og:image" content="https://nornttyy.github.io/containment-ops/pool.jpg">
+<link rel="icon" href="./favicon.ico">
+<title>收容行动 · 地下转运站</title>
+<style>
+*{box-sizing:border-box}html,body,#canvas{width:100%;height:100%;margin:0;padding:0;background:#050a0a;overflow:hidden}
+body{color:#e9eee7;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;touch-action:none}
+#canvas{display:block;outline:0;border:0}
+#loading{position:fixed;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,6vh,75px) 7.5vw;background:#101617;overflow:hidden}
+#loading:before,#loading:after{content:"";position:absolute;inset:0;z-index:-1}
+#loading:before{background:url("./pool.jpg?v=755754279a8a") center center/cover;filter:contrast(1.35) saturate(.65) brightness(.77)}
+#loading:after{background:repeating-linear-gradient(0deg,#00000019 0px 1px,transparent 1px 3px),linear-gradient(90deg,#02090bf7 0%,#030b0f99 34%,transparent 79%),linear-gradient(0deg,#020608ed 0%,#05101444 41%,#09111218 68%,#0e1418a8 100%)}
+header,footer,#readout,.meter{display:flex;align-items:center;justify-content:space-between}
+small,header,footer,.eyebrow,.meter{font:600 clamp(11px,1vw,14px)/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.11em}
+header{color:#d0dad4}header b{display:flex;gap:12px;align-items:center}
+header b:before{content:"";background:#f25c47;width:8px;height:8px;box-shadow:0 0 15px #ff381c}
+.eyebrow{color:#eca794;letter-spacing:.36em;margin-bottom:1vh}
+h1{font-size:clamp(50px,min(8.4vw,14.5vh),160px);line-height:1;letter-spacing:.06em;margin:0 0 2vh;font-weight:900;color:#eae9de;text-shadow:2px 1px 1px #824339}
+h1+div{color:#c9d2ca;font-size:clamp(13px,1.2vw,17px);letter-spacing:.2em}
+#progress{width:min(100%,620px);margin-top:clamp(16px,7vh,85px)}
+#readout{font-size:14px;font-weight:500;letter-spacing:.05em;gap:12px}
+#count{font:600 20px/1.45 ui-monospace,Menlo,monospace;color:#fff9ed}
+.track{height:5px;margin-top:8px;background:#dbe7e638;position:relative}
+#line{width:100%;height:100%;background:linear-gradient(90deg,#ba3528,#fb7c59);transform:scaleX(0);transform-origin:left;transition:transform .28s ease-out}
+.meter{color:#c1cdc9;margin-top:12px;font-weight:400;letter-spacing:.02em}
+footer{letter-spacing:.035em;color:#c7cfca;gap:20px}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#ff9978;text-decoration:underline}
+footer nav{display:flex;gap:18px;flex-shrink:0}
+button{margin-top:12px;background:#f4ebda;color:#171813;padding:10px 30px;font-weight:bold;cursor:pointer;border:0}
+@media(max-height:500px){#progress{margin-top:14px;width:58vw}#loading{padding:14px 6vw}h1+div{font-size:11px}.meter{margin-top:6px}.track{height:3px;margin-top:3px}#readout{font-size:12px}}
+@media(max-width:590px){#loading{padding:6vh 6vw}footer{align-items:start;flex-direction:column;gap:12px}.meter{font-size:11px;gap:8px}header{font-size:10px}header b{gap:6px}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="收容行动游戏画面"></canvas>
+<main id="loading" data-release="755754279a8a">
+  <header><b>04 &nbsp; / &nbsp; 地下转运站</b><span>CAM 04 &nbsp; / &nbsp; P-01</span></header>
+  <section>
+    <div class="eyebrow">CONTAINMENT OPS</div>
+    <h1>收容行动</h1>
+    <div>搜集 &nbsp; / &nbsp; 生存 &nbsp; / &nbsp; 撤离</div>
+    <div id="progress">
+      <div id="readout"><span id="label" role="status">正在连接转运站</span><span id="count">0%</span></div>
+      <div class="track"><div id="line"></div></div>
+      <div class="meter"><span id="size">正在检查游戏资源</span><span id="tip">首次载入需下载资源</span></div>
+      <button id="retry" hidden onclick="location.reload()">重新载入</button>
+      <noscript>浏览器需要启用 JavaScript 才能运行游戏。</noscript>
+    </div>
+  </section>
+  <footer><span id="hint">按住 E 选道具　按住 J 选药品　I 打开背包</span><nav><a href="Credits.txt" target="_blank" rel="noopener">素材署名</a><a href="Licenses.txt" target="_blank" rel="noopener">许可</a></nav></footer>
+</main>
+<script>
+'use strict';
+const manifest={"index.wasm":[["6d5685e5682a165648d79fbe808464ba8e5c0ee742019c5e32b60014a800912d",0,8388608,2258130],["7d3160c2b84a5a5d5a20c50be7d8a921e155dd2ae42c1d61b37c6ea3054320d5",8388608,8388608,1814852],["b8eed238df560a24bee30f8e6763a91a588647eed35d094274530b573790af74",16777216,8388608,1949287],["0aaf62d8bd6a9e8011dd08e6a39d728ba19793b05c9609adf1352f839e4960aa",25165824,8388608,1951769],["bcbfa27c0d74de08d70f7377949d03104ee65c15b8a1602c220ffaf836a4f021",33554432,2430505,877068],["e5ce42d6266c82859888b71948453adf32d94249dfcd5051e596d937b84ad4a0",35984937,1710117,723420]],"index.pck":[["e6acc0e6cf01a9685386603ba37e3009b098a54e51998958f344d2789dd88db6",0,2788653,2679713],["8356f287b3372062093f3c53129c9e51cb175741c30a35edac6f51fcea211bed",2788653,2217170,2217170],["0aebc548890bcb39b65943a2fb6173b2aacd6e6a937a23af6d4eb7956f1a94a3",5005823,5810258,5810258],["5a63242503137757a6692c631936f9419854dae282e356dbf36964a379cd34d4",10816081,5299140,5299140],["3623d49e140e861b0f43a0e7d18aeb261c296fbff7f8982f0c9dfafd1559ca12",16115221,2950211,2950211],["6ac6bbf372cb346cacd90559367bba8783e2e708df94255dd3c02f0b682b965c",19065432,6281206,6281206],["7afd127e5a9d4021a70845161cc4bbadf1db173c0a0fb234ea7c320222ec5b92",25346638,8388608,8388608],["4f275b70d53a956e1c815b553769ced1a15868032f3b002baf22f63b1f4d0e19",33735246,5670900,5670900],["1c5537beed1d6f6fc593c94aaa71e0201bb0ec1a991c1ba1ff33596895ed7fb1",39406146,3729313,3729313],["fd4da05cb81206c89deb7503eee1dd8951408ecad05153ca347f50d905b2126f",43135459,8388608,8388608],["0b7024e3f9b318add3119f7d981292d9a640088028d02531658461c5ce2391f3",51524067,3078100,3078100],["0e87e990ef78cb348614bf7acd7c947c0c4fb5507af8144506b9bdc8bcebda09",54602167,8388608,8388608],["777640b48ed6d0a9859b1a7f3a432fd6977f058304158a6b4f95c399524f8d73",62990775,8388608,8388608],["aba9ba296e566259dd88a1ae87c8091ec4aef3f12d1ac048ae25a113bccd2ecf",71379383,5270617,4963315],["1dd65f7c579dfd5efda48e86edb7908a8125dc1feed782e42208eef2175eeb20",76650000,4749404,4581742],["f2f7f2bc43f49ebfb982d1d60bbf309ff2987e37bbd02ed8e68baae5d06a3d33",81399404,2420895,2420895],["d37f00788a5107c63cb859ce9249b54f40bb0ab3512976a4d4aef0792306c805",83820299,3929358,3929358],["80eef101e93ff39e14028f875b5d49e9828f888d7630147542c9f20077d0a54b",87749657,4158568,4158568],["6e0c07e07bea28d5756008db517422f84df86f45f83eb0d055768011de8d47f7",91908225,2179850,2179850],["48d67e6b117fa7a286d65ff1bdf501269c7396bdac6ad887453d1dc733fc4a0e",94088075,7991135,5692552],["b355a3e77c44d630e7ac85817aec644672618c832123c6eb73dc6bf43319c4b8",102079210,3513786,3513786],["1bcc902c485e657f3536e4b943b1a6ed359362015ce06b035f637644037cafa1",105592996,3084524,2961460],["56623a1744e1355665d543c8e01f3e83bc01299a9e1088d8281c4a897645dbda",108677520,8388608,7987973],["18397565d8858d62a00b55064f26948909d4d255c4a06c3bdc4098f4512e230b",117066128,2286788,2192844],["129d1761ab8f12d2d5f1df55465fd1b9217c9c567ffb8bace3fcaefc3c0778cf",119352916,6068193,5607872],["d14ee1105604b986cc59da81a734e79d727ebf64304ac8969f3b57b8a17cc386",125421109,2998894,2708963],["5260b0bf812b2de0e44915460317d68ff9e0f7a623abf5e08cbee2ec22af2fbd",128420003,3229668,3048136],["96626fd658f3da3cda0a327071ac27bd0b3d696090ee6d5257dcc3b79652d99c",131649671,3132720,3012011],["be1cc4bd4f659e51ba5b155732c2af41fdda8ba49976dce1891ea08c8c5f2e3c",134782391,2780451,2780451],["430e28bf220e9050c2567427bdf51bd469488ff105ce3e79b18c2d9d341727e1",137562842,3549213,3549213],["86da891b11b07735d5d91a12178d994a43aa645661a231712b627d594fdd41ec",141112055,3555795,3555795],["6cb598fa195e1e8531de14da588d9492471338a6799ecaac77347c636e5b9dfd",144667850,2477138,2477138],["09593aaedcc5155265749a246a44628b5cbf45ff4d5184a73b66cb6b147f51cf",147144988,2242364,2242364],["7bea9ff5974cd8ac11895b2e800252e2258289e553493e0cf9549a9d3bb3e23c",149387352,5486768,5486768],["4311359925ecb82472b299e8c3267f544d2ee98b0f2fbeb39098fc4f6ef71f89",154874120,7007567,6505988],["47bb3ba84d358a7cdbf7edfe8f4586c3993e7c11bce153106015631f013729e4",161881687,5530391,5530391],["e589a41269061ade6a52aec608ffa7581dd115932a5602aa4a887a3183d890e1",167412078,2825915,2825915],["290ef985329a0138e5770b17c6b1d4e58a6b5e0c280e3d75225df67573e4d37c",170237993,2278176,2278176],["7e36eb30da79a6d1aef346ad09875fbcec6861c4b41eaada391134d6435d1837",172516169,3456600,3456600],["97d459f552ed891ab9029b3d7a9a76fc317804bf3550f638190fee8bb808af04",175972769,2212539,2212539],["c8d2e0f206dbce81611c93e4ef6bc95cb5a3fc9621eb67eb7ca6abcc1bfe2fd3",178185308,2897634,2897634],["7b05587c5213ecf097bf8cd3afdbd56a3ba5dd2915c8807cc4cdb3fb133c5eaa",181082942,2613629,2613629],["51d5abe9f4a6da32e065c5565528fd2a1705d561a0979a3f26901e1041649f04",183696571,8388608,8388608],["fa394c1ee68273c924125f1c3c82db00b1856d8d3d11a0a61bdc558279583a5a",192085179,3268985,3104431]]}, config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":195354164,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const byId=s=>document.getElementById(s);
+const total=Object.values(manifest).flat().reduce((v,c)=>v+c[3],0);
+const mib=bytes=>(bytes/1048576).toFixed(1);
+const seen=new Set();
+let obtained=0, failed=false;
+const mobile=matchMedia('(pointer:coarse)').matches;
+if(mobile)byId('hint').textContent='建议横屏试玩　左侧移动　右侧转动视角';
+function report(){
+ if(failed || !byId('loading'))return;
+ const n=Math.min(99,Math.floor(100*obtained/total));
+ byId('label').textContent=obtained===total?'正在启动地下转运大厅':'正在载入游戏';
+ byId('count').textContent=n+'%';
+ byId('line').style.transform='scaleX('+n/100+')';
+ byId('size').textContent=mib(obtained)+' / '+mib(total)+' MiB';
+}
+function failure(err){
+ if(failed || !byId('loading'))return;
+ failed=true;
+ byId('label').textContent=err && err.hint || '游戏加载失败，请检查网络后重试';
+ byId('retry').hidden=false;
+ byId('tip').textContent='建议使用新版 Chrome 或 Safari';
+ console.error(err);
+}
+report();
+const cachePromise=window.caches?caches.open('containment-ops-b4-v1').catch(()=>null):Promise.resolve(null);
+const sha=async buf=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),n=>n.toString(16).padStart(2,'0')).join('');
+const fileName=path=>path.split('/').pop().split('?')[0];
+window.b4Has=path=>Object.hasOwn(manifest,fileName(path));
+async function readPart(part){
+ const [hash,offset,bytes,packed]=part;
+ const url=new URL('./data/'+hash+'.bin',location.href).href;
+ const cache=await cachePromise;
+ for(let i=0;i<3;i++){
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),65000);
+   try{
+     let resp=!i && cache && await cache.match(url).catch(()=>null);
+     const local=!!resp;
+     if(!resp)resp=await fetch(url,{signal:controller.signal,cache:i?'reload':'default'});
+     if(!resp.ok)throw Error('Resource '+resp.status);
+     const raw=await resp.arrayBuffer();
+     if(raw.byteLength!==packed || (globalThis.crypto?.subtle && await sha(raw)!==hash))throw Error('Block verification failed');
+     if(!local && cache)cache.put(url,new Response(raw)).catch(()=>{});
+     const data=bytes===packed?raw:await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+     if(data.byteLength!==bytes)throw Error('Length mismatch');
+     return new Uint8Array(data);
+   }catch(err){
+     if(i===2)throw err;
+     await new Promise(resolve=>setTimeout(resolve,600*(i+1)));
+   }finally{clearTimeout(timer)}
+ }
+}
+window.b4Load=async(path,tracking,raw)=>{
+ const file=fileName(path), parts=manifest[file], target=new Uint8Array(config.fileSizes[file]);
+ let next=0;
+ async function worker(){
+   while(next<parts.length){
+     const index=next++,part=parts[index],block=await readPart(part);
+     target.set(block,part[1]);
+     tracking.loaded+=part[2];
+     const id=file+'#'+index;
+     if(!seen.has(id)){seen.add(id);obtained+=part[3];report()}
+   }
+ }
+ await Promise.all(Array.from({length:Math.min(file==='index.wasm'?2:mobile?3:5,parts.length)},worker));
+ tracking.done=true;
+ if(!raw)return target.buffer;
+ return new Response(target,{headers:{'Content-Type':file==='index.wasm'?'application/wasm':'application/octet-stream','Content-Length':String(target.byteLength)}});
+};
+</script>
+<script src="index.js?v=22e3bb74eea2" onerror="failure(Error('runtime'))"></script>
+<script>
+(async()=>{
+ if(failed)return;
+ const missing=Engine.getMissingFeatures({threads:false});
+ if(missing.length||!window.DecompressionStream)throw {hint:'浏览器缺少 WebGL 2 或解压支持，请更新浏览器'};
+ const engine=new Engine(config);
+ await engine.startGame();
+ if(byId('loading'))byId('loading').remove();
+ byId('canvas').focus();
+})().catch(failure);
+</script>
+</body>
+</html>
+

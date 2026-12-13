@@ -1,0 +1,356 @@
+收容行动 · 转运大厅与检修廊
+
+第一人称 MP5 使用 Rotuma 的 “MP5 Submachine Gun”，采用 CC BY 4.0 许可。模型通过 cktang88/3d-fps 的游戏美术版本取得，本项目提取枪身和弹匣、调整比例并重新绑定到了自己的士兵手臂和动画上。
+https://sketchfab.com/3d-models/mp5-submachine-gun-a73b61932a0e4eecb5db5c63c158aa24
+https://github.com/cktang88/3d-fps
+https://creativecommons.org/licenses/by/4.0/
+
+早期动作定位使用 AdamKokrito 的 MP5 灰模，采用 CC BY 3.0 许可。
+https://poly.pizza/m/q73J0Y8eko
+https://creativecommons.org/licenses/by/3.0/
+
+第一人称开火录音的作者、来源及授权见文末。
+
+角色基于项目提供的士兵模型。基础手枪资源来自 MoCap Online 的 Free Pistol Animation Pack。
+https://mocaponline.itch.io/free-pistol-animation-starter-pack
+
+检修廊地面使用 Poly Haven 的 Concrete Floor 02，采用 CC0 许可。本项目将底色、粗糙度和法线细节重新打包，并在 Blender 中为场景烘焙光照。
+https://polyhaven.com/a/concrete_floor_02
+https://polyhaven.com/license
+
+检修廊的壁灯和电箱使用 Poly Haven 的 Security Light 与 Utility Box 01，采用 CC0 许可。本项目调整摆放、为灯罩添加发光效果并烘焙入场景。
+https://polyhaven.com/a/security_light
+https://polyhaven.com/a/utility_box_01
+
+转运大厅复用上述地面、电箱与壁灯。补给区的旧箱体使用 Poly Haven 的 Old Military Crate（CC0）。大厅的建筑、沙盘、传送环、标牌、灯光和环境音为本试玩制作。
+https://polyhaven.com/a/old_military_crate
+
+
+大厅地坪采用 Dimitrios Savva 的 Hangar Concrete Floor；烤漆板采用 Rob Tuytel 的 Blue Metal Plate。原始摄影贴图经调色、按实际尺寸铺设，并与本房间的通行磨损、粗糙度和烘焙光照组合。两者由 Poly Haven 以 CC0 许可发布。
+https://polyhaven.com/a/hangar_concrete_floor
+https://polyhaven.com/a/blue_metal_plate
+
+大厅校准台上的工具箱、冷却区压缩机和壁挂灭火器采用 Poly Haven 的 Metal Tool Chest、Old Military Compressor、Korean Fire Extinguisher 01（CC0；原作者分别为 John Hutcheson / Yann Kervran、Brian Speight、UM JOORIN）。试玩降低了模型面数和纹理尺寸，并按场景位置制作了简化碰撞。
+https://polyhaven.com/a/metal_tool_chest
+https://polyhaven.com/a/old_military_compressor
+https://polyhaven.com/a/korean_fire_extinguisher_01
+
+受伤拟音
+下列素材的作者均以 CC0 1.0 发布。游戏取用 OpenGameArt 的 WAV 素材包和 Freesound 的公开高质量 MP3 试听文件，剪辑、调速、均衡并分层混音为单声道 WAV。
+https://creativecommons.org/publicdomain/zero/1.0/
+
+骨裂
+Zane Little Music — Fleshy Bone Break/Snap SFX（Wet Break 6、7、5、9）
+https://opengameart.org/content/fleshy-bone-breaksnap-sfx
+ericnorcross81 — Bone Breaks (celery snaps)
+https://freesound.org/people/ericnorcross81/sounds/574752/
+
+出血
+clif_creates — Blood Gush / Spray
+https://freesound.org/people/clif_creates/sounds/345985/
+sillygrizzlies — Blood Gush Waterfall
+https://freesound.org/people/sillygrizzlies/sounds/635041/
+
+衣物碰撞与落地
+JonasTisell — Light Body thud (on clothing)
+https://freesound.org/people/JonasTisell/sounds/496187/
+SeanPorio — Fall Impacts
+https://freesound.org/people/SeanPorio/sounds/519262/
+
+第一人称治疗拟音 · Freesound · CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+录音片段经剪辑、变速、均衡和分层混音，用于绷带和急救包。
+Band aids, opening box and unwrapping.wav by SpliceSound  https://freesound.org/people/SpliceSound/sounds/188189/
+Tape Bandages Rip by SecureSubset  https://freesound.org/people/SecureSubset/sounds/800275/
+Cloth Rip Fast by Rudmer_Rotteveel  https://freesound.org/people/Rudmer_Rotteveel/sounds/591195/
+Velcro Pull 01 by Rudmer_Rotteveel  https://freesound.org/people/Rudmer_Rotteveel/sounds/536231/
+Velcro Pull 02 by Rudmer_Rotteveel  https://freesound.org/people/Rudmer_Rotteveel/sounds/536230/
+VELCRO_OPENING_2 by TomaszBuga  https://freesound.org/people/TomaszBuga/sounds/728920/
+Wild Cloth Movement for Foley by CHallSmith  https://freesound.org/people/CHallSmith/sounds/870604/
+Clothes movements (walking foley) by xkeril  https://freesound.org/people/xkeril/sounds/788342/
+Foley - Cotton clothes rustling - Fabric movement sound.wav by khenshom  https://freesound.org/people/khenshom/sounds/481075/
+
+收容行动 · 开火录音与署名
+
+全表按游戏内顺序排列。分类根据作者的素材标题及录音说明填写，未经实物鉴定。
+标明同型号的有 6 款。7 款使用同系列或仅有系列标注的声音，8 款使用其他型号实录。MP5 使用电影拍摄的空包弹录音。
+所有片段均来自公开录音。对源文件做了截取、接入同一次录音的衰减段、电平整理、淡入淡出或采样率转换。M249 另作轻度动态压缩。播放器保留原音高，播放时序采用游戏设定。
+Freesound 素材采用作者公开的高质量预听版，转为 WAV 后接入 Godot。Ben Jaszczak 的资源库使用原始 WAV。此表不涵盖角色动作拟音。
+
+01   格洛克17手枪   /   同型号   /   8 段
+录音标注　Glock 17
+    glock17_02.wav  ·  gezortenplotz  ·  CC BY 3.0
+    https://freesound.org/people/gezortenplotz/sounds/34982/
+    https://creativecommons.org/licenses/by/3.0/
+
+02   伯莱塔92型手枪   /   同系列   /   1 段
+录音标注　92FS
+    92FS- Gunshot  ·  Astronaut77890  ·  CC BY 4.0
+    https://freesound.org/people/Astronaut77890/sounds/709898/
+    https://creativecommons.org/licenses/by/4.0/
+
+03   西格绍尔P226手枪   /   同系列   /   1 段
+录音标注　P226 Legion
+    SIG Sauer P226 Legion Exterior Close  ·  areniporgen  ·  CC0 1.0
+    https://freesound.org/people/areniporgen/sounds/711549/
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+04   柯尔特M1911A1手枪   /   同系列   /   2 段
+录音标注　1911，未注明 A1
+    Free Firearms SFX Library · A_42P.wav  ·  Ben Jaszczak  ·  CC0 1.0
+    https://github.com/buddingmonkey/FreeFirearmsSFXLibrary
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+05   史密斯－韦森686型左轮手枪   /   同系列   /   1 段
+录音标注　686 Plus
+    Smith & Wesson 686 Plus 4 Inch Barrel .357 Mag  ·  AugustSandberg  ·  CC0 1.0
+    https://freesound.org/people/AugustSandberg/sounds/231248/
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+06   柯尔特蟒蛇左轮手枪   /   替代   /   2 段
+录音标注　Smith & Wesson 642
+    Free Firearms SFX Library · V_27P.wav  ·  Ben Jaszczak  ·  CC0 1.0
+    https://github.com/buddingmonkey/FreeFirearmsSFXLibrary
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+07   黑克勒－科赫MP5冲锋枪   /   影视空包   /   8 段
+录音标注　MP5A3，作者说明为电影拍摄录制
+    MP5 Submachine gun in doorway.aif  ·  Franki-01234  ·  CC0 1.0
+    https://freesound.org/people/Franki-01234/sounds/201667/
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+08   乌兹冲锋枪   /   同型号   /   3 段
+录音标注　Uzi
+    Uzi-single_96kHz-24bit.wav  ·  ermfilm  ·  CC BY 4.0
+    https://freesound.org/people/ermfilm/sounds/162435/
+    https://creativecommons.org/licenses/by/4.0/
+
+09   英格拉姆M10冲锋枪   /   替代   /   5 段
+录音标注　PPSh
+    Free Firearms SFX Library · P_30P.wav  ·  Ben Jaszczak  ·  CC0 1.0
+    https://github.com/buddingmonkey/FreeFirearmsSFXLibrary
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+10   伯莱塔12型冲锋枪   /   替代   /   3 段
+录音标注　Carl Gustav M45
+    Free Firearms SFX Library · G_31P.wav  ·  Ben Jaszczak  ·  CC0 1.0
+    https://github.com/buddingmonkey/FreeFirearmsSFXLibrary
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+11   雷明顿870泵动霰弹枪   /   同型号   /   1 段
+录音标注　Remington 870
+    Remington 870  ·  areniporgen  ·  CC0 1.0
+    https://freesound.org/people/areniporgen/sounds/702672/
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+12   莫斯伯格500泵动霰弹枪   /   同系列   /   4 段
+录音标注　Mossberg 500A
+    Mossberg 500A - 1 shot and pump  ·  AnthonyChan0  ·  CC0 1.0
+    https://freesound.org/people/AnthonyChan0/sounds/159710/
+    https://creativecommons.org/publicdomain/zero/1.0/
+    Mossberg 500A - 1 shot  ·  AnthonyChan0  ·  CC0 1.0
+    https://freesound.org/people/AnthonyChan0/sounds/159709/
+    https://creativecommons.org/publicdomain/zero/1.0/
+    Mossberg 500A - 1 shot and echo alt  ·  AnthonyChan0  ·  CC0 1.0
+    https://freesound.org/people/AnthonyChan0/sounds/159707/
+    https://creativecommons.org/publicdomain/zero/1.0/
+    Mossberg 500A - 1  shot and echo  ·  AnthonyChan0  ·  CC0 1.0
+    https://freesound.org/people/AnthonyChan0/sounds/159706/
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+13   贝内利M4半自动霰弹枪   /   替代   /   2 段
+录音标注　Benelli Nova
+    Free Firearms SFX Library · O_21P.wav  ·  Ben Jaszczak  ·  CC0 1.0
+    https://github.com/buddingmonkey/FreeFirearmsSFXLibrary
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+14   弗兰基SPAS-12霰弹枪   /   同型号   /   3 段
+录音标注　SPAS-12
+    Shotgun_shots_at_different_cartridge_loads_1  ·  TheGreenEyedGhost  ·  CC0 1.0
+    https://freesound.org/people/TheGreenEyedGhost/sounds/707794/
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+15   柯尔特M4卡宾枪   /   同系列   /   2 段
+录音标注　作者目录为 AR-15，说明含 M4
+    Free Firearms SFX Library · D_32P.wav  ·  Ben Jaszczak  ·  CC0 1.0
+    https://github.com/buddingmonkey/FreeFirearmsSFXLibrary
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+16   斯太尔AUG突击步枪   /   替代   /   5 段
+录音标注　SKS
+    Free Firearms SFX Library · U_14P.wav  ·  Ben Jaszczak  ·  CC0 1.0
+    https://github.com/buddingmonkey/FreeFirearmsSFXLibrary
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+17   卡拉什尼科夫AKM突击步枪   /   替代   /   4 段
+录音标注　AK-47
+    Free Firearms SFX Library · C_28P.wav  ·  Ben Jaszczak  ·  CC0 1.0
+    https://github.com/buddingmonkey/FreeFirearmsSFXLibrary
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+18   李－恩菲尔德四号步枪   /   同系列   /   1 段
+录音标注　Lee-Enfield，未注明四号
+    gun lee enfield 303 rifle fire shot.wav  ·  kyles  ·  CC0 1.0
+    https://freesound.org/people/kyles/sounds/450854/
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+19   M249轻机枪   /   同型号   /   9 段
+录音标注　M249
+    249 bursts.wav  ·  Baelphazoar  ·  CC BY 4.0
+    https://freesound.org/people/Baelphazoar/sounds/568010/
+    https://creativecommons.org/licenses/by/4.0/
+    249 single shot.wav  ·  Baelphazoar  ·  CC BY 4.0
+    https://freesound.org/people/Baelphazoar/sounds/568007/
+    https://creativecommons.org/licenses/by/4.0/
+
+20   PKM通用机枪   /   替代   /   8 段
+录音标注　IWI Negev NG-7
+    IWI Negev NG-7  ·  areniporgen  ·  CC0 1.0
+    https://freesound.org/people/areniporgen/sounds/725798/
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+21   M60通用机枪   /   同型号   /   10 段
+录音标注　M60
+    Authentic M60 Firing.mp3  ·  FranklinRook1984  ·  CC0 1.0
+    https://freesound.org/people/FranklinRook1984/sounds/538302/
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+22   RPK轻机枪   /   替代   /   8 段
+录音标注　KAC LAMG
+    KAC LAMG.wav  ·  areniporgen  ·  CC0 1.0
+    https://freesound.org/people/areniporgen/sounds/693856/
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+未收入素材包的候选录音
+Pashee 的 RPK 录音含非商业限制，本次未剪辑或分发。
+https://freesound.org/people/Pashee/sounds/415508/
+
+收容行动 · 第一人称模型署名
+
+本版换入 19 款公开授权的美术模型，按游戏内顺序排列。仅用于游戏画面。
+以下资源均标注 CC BY 4.0。作者名与链接来自 GLB 作者信息，来源为 Objaverse 1.0 授权模型合集。
+https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/datasets/allenai/objaverse
+适配内容包括模型姿态整理、筛选外观、精简网格、合并材质、光照及磨损效果、第一人称动画挂接和界面预览图。
+原作者未对本项目作出背书。
+
+01　格洛克17手枪   /   原作彩色贴图和法线贴图   /   10,247 三角面
+    G17 pistol   ·   MarkkuK (https://sketchfab.com/MarkkuK)
+    https://sketchfab.com/3d-models/g17-pistol-374ba78efdef4151acd626fb82f81369
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+02　伯莱塔92型手枪   /   原作彩色贴图和法线贴图   /   5,953 三角面
+    Beretta 92 Fs   ·   ecler (https://sketchfab.com/ecler)
+    https://sketchfab.com/3d-models/beretta-92-fs-e529e0dc704f4f7fb47d632ac9aa7f1e
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+03　西格绍尔P226手枪   /   原作彩色贴图和法线贴图   /   13,284 三角面
+    P226 Gun   ·   Ruixin Xiao (https://sketchfab.com/ruixin_xiao)
+    https://sketchfab.com/3d-models/p226-gun-2592c17277784d68a1180546c08d5a58
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+06　柯尔特蟒蛇左轮手枪   /   原作彩色贴图和法线贴图   /   9,338 三角面
+    3D Colt Python 357   ·   DamKung13 (https://sketchfab.com/damkung13)
+    https://sketchfab.com/3d-models/3d-colt-python-357-1f5cfa90ba2946118a926896049fc124
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+08　乌兹冲锋枪   /   原作彩色贴图和法线贴图   /   7,602 三角面
+    Uzi   ·   Kelisei Ventura (https://sketchfab.com/frankestudios71)
+    https://sketchfab.com/3d-models/uzi-a6bdc3eced8c4fb990545d5b9b53abab
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+09　英格拉姆M10冲锋枪   /   原作彩色贴图和法线贴图   /   10,028 三角面
+    Ingram Mac 10   ·   Faheem Yusuf (https://sketchfab.com/FameProductions)
+    https://sketchfab.com/3d-models/ingram-mac-10-a8d93858e7a2476db389ba3c05ca5a85
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+10　伯莱塔12型冲锋枪   /   工程内重设材质   /   21,891 三角面
+    M12 Beretta No Suppressed   ·   Ivaslov (https://sketchfab.com/Ivaslov)
+    https://sketchfab.com/3d-models/m12-beretta-no-suppressed-979d4a2305c64c6c9aff4090297fe60c
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+11　雷明顿870泵动霰弹枪   /   原作彩色贴图和法线贴图   /   6,202 三角面
+    Remington 870 Shotgun   ·   Milin Andrei (https://sketchfab.com/milinam2002)
+    https://sketchfab.com/3d-models/remington-870-shotgun-6db0ad4764d14eee8f063eea3600071b
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+12　莫斯伯格500泵动霰弹枪   /   原作彩色贴图和法线贴图   /   11,699 三角面
+    Mossberg 500   ·   LukeDunlop (https://sketchfab.com/LukeDunlop)
+    https://sketchfab.com/3d-models/mossberg-500-6816fc845985442d9595ffe397be948c
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+13　贝内利M4半自动霰弹枪   /   原作彩色贴图和法线贴图   /   9,830 三角面
+    Benelli M4   ·   IronKiller (https://sketchfab.com/IronKiller)
+    https://sketchfab.com/3d-models/benelli-m4-612da51d2799447bb2420bb463dc21a4
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+14　弗兰基SPAS-12霰弹枪   /   原作彩色贴图和法线贴图   /   12,173 三角面
+    Spas 12   ·   Luiz Bueno (https://sketchfab.com/Luiz159753)
+    https://sketchfab.com/3d-models/spas-12-614140daf5e4467fa0e36b6c23d70621
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+15　柯尔特M4卡宾枪   /   原作彩色贴图和法线贴图   /   9,786 三角面
+    M4A1-Carbine   ·   The Unknown... (https://sketchfab.com/1514112)
+    https://sketchfab.com/3d-models/m4a1-carbine-4b94a1561bad476a99391945b30ed673
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+16　斯太尔AUG突击步枪   /   原作彩色贴图和法线贴图   /   38,251 三角面
+    Aug A3 M1with Aimpoint micro T2   ·   Al (https://sketchfab.com/lightningocelot)
+    https://sketchfab.com/3d-models/aug-a3-m1with-aimpoint-micro-t2-73e9323ba9ed40bfb308babd29c68280
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+17　卡拉什尼科夫AKM突击步枪   /   原作彩色贴图和法线贴图   /   9,925 三角面
+    AKM   ·   mcmxcg (https://sketchfab.com/mcmxcg)
+    https://sketchfab.com/3d-models/akm-93b9714e15a14dba849d2912e4b8e39d
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+18　李－恩菲尔德四号步枪   /   工程内重设材质   /   13,525 三角面
+    Lee Enfield No.4 MK1 Rifle   ·   thecakeface (https://sketchfab.com/thecakeface)
+    https://sketchfab.com/3d-models/lee-enfield-no4-mk1-rifle-88a59e69119140a4896fb0334529a58c
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+19　M249轻机枪   /   原作彩色贴图和法线贴图   /   37,535 三角面
+    M249   ·   Chipotle0303 (https://sketchfab.com/Chipotle0303)
+    https://sketchfab.com/3d-models/m249-9b4c19512e6749248704ff5a5b6d4421
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+20　PKM通用机枪   /   原作彩色贴图，游戏内重设材质   /   16,644 三角面
+    PKM Machine Gun   ·   Li Zheng (https://sketchfab.com/futureoverhope)
+    https://sketchfab.com/3d-models/pkm-machine-gun-79bc67a78b434e65950f0257fe5f09a5
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+21　M60通用机枪   /   原作彩色贴图和法线贴图   /   34,500 三角面
+    M60   ·   studio lab (https://sketchfab.com/leonlabyk)
+    https://sketchfab.com/3d-models/m60-b0bcc1b6363744d096b1b51c619d79d5
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+22　RPK轻机枪   /   原作彩色贴图和法线贴图   /   3,115 三角面
+    RPK   ·   GoldGryphon (https://sketchfab.com/GoldGryphon)
+    https://sketchfab.com/3d-models/rpk-ec7bc729395f46b68703d66aeec9eea8
+    CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+原工程保留的 3 款
+MP5、M1911A1 继续使用工程已有的角色配套外观。686 型仍为原有自制占位外观。
+
+收容行动 · 随身音响
+
+全长 4 分 55 秒。按公版乐谱重新编配，用本机合成器渲染旋律、低音和鼓声。未使用演奏录音。
+开机时随机选曲，按 K 或播放结束时顺序换曲。曲名为游戏内改编版标题。
+
+01　脉冲　　1 分 32 秒
+巴赫《平均律键盘曲集》第一卷，C 小调前奏曲，BWV 847
+Breitkopf & Härtel，1866 年版
+以短促的拨弦声和低音脉冲交替演奏两条声部。
+https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=550
+
+02　过载　　1 分 41 秒
+肖邦《C 小调练习曲》作品 10 第 12 首《革命》
+Peters，Herrmann Scholtz，1900 年版
+节选首尾乐段，以失真低音和合成铜管突出快速音阶与和弦。
+https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=743
+
+03　夜驰　　1 分 42 秒
+肖邦《A 小调练习曲》作品 10 第 2 首
+Peters，Herrmann Scholtz，1900 年版
+以调频合成音色演奏高声部的半音阶，配合低音和电子鼓。
+https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=508
