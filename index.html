@@ -15,7 +15,7 @@ body{color:#e9eee7;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-se
 #canvas{display:block;outline:0;border:0}
 #loading{position:fixed;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,6vh,75px) 7.5vw;background:#101617;overflow:hidden}
 #loading:before,#loading:after{content:"";position:absolute;inset:0;z-index:-1}
-#loading:before{background:url("./pool.jpg?v=d2aa906bbcec") center center/cover;filter:contrast(1.35) saturate(.65) brightness(.77)}
+#loading:before{background:url("./pool.jpg?v=2dea7a9ffa66") center center/cover;filter:contrast(1.35) saturate(.65) brightness(.77)}
 #loading:after{background:repeating-linear-gradient(0deg,#00000019 0px 1px,transparent 1px 3px),linear-gradient(90deg,#02090bf7 0%,#030b0f99 34%,transparent 79%),linear-gradient(0deg,#020608ed 0%,#05101444 41%,#09111218 68%,#0e1418a8 100%)}
 header,footer,#readout,.meter{display:flex;align-items:center;justify-content:space-between}
 small,header,footer,.eyebrow,.meter{font:600 clamp(11px,1vw,14px)/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.11em}
@@ -40,7 +40,7 @@ button{margin-top:12px;background:#f4ebda;color:#171813;padding:10px 30px;font-w
 </head>
 <body>
 <canvas id="canvas" tabindex="0" aria-label="收容行动游戏画面"></canvas>
-<main id="loading" data-release="d2aa906bbcec">
+<main id="loading" data-release="2dea7a9ffa66">
   <header><b>04 &nbsp; / &nbsp; 地下转运站</b><span>CAM 04 &nbsp; / &nbsp; P-01</span></header>
   <section>
     <div class="eyebrow">CONTAINMENT OPS</div>
@@ -67,12 +67,12 @@ button{margin-top:12px;background:#f4ebda;color:#171813;padding:10px 30px;font-w
     isBrowserSupported:${this.isBrowserSupported()}
     isUnifiedPlanSupported:${this.isUnifiedPlanSupported()}`}constructor(){this.isIOS="undefined"!=typeof navigator&&["iPad","iPhone","iPod"].includes(navigator.platform),this.supportedBrowsers=["firefox","chrome","safari"],this.minFirefoxVersion=59,this.minChromeVersion=72,this.minSafariVersion=605}},el=e=>!e||/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/.test(e),eh=()=>Math.random().toString(36).slice(2),eu={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}],sdpSemantics:"unified-plan"},ef=new class extends n{noop(){}blobToArrayBuffer(e,t){let n=new FileReader;return n.onload=function(e){e.target&&t(e.target.result)},n.readAsArrayBuffer(e),n}binaryStringToArrayBuffer(e){let t=new Uint8Array(e.length);for(let n=0;n<e.length;n++)t[n]=255&e.charCodeAt(n);return t.buffer}isSecure(){return"https:"===location.protocol}constructor(...e){super(...e),this.CLOUD_HOST="0.peerjs.com",this.CLOUD_PORT=443,this.chunkedBrowsers={Chrome:1,chrome:1},this.defaultConfig=eu,this.browser=ed.getBrowser(),this.browserVersion=ed.getVersion(),this.pack=s,this.unpack=i,this.supports=function(){let e,t={browser:ed.isBrowserSupported(),webRTC:ed.isWebRTCSupported(),audioVideo:!1,data:!1,binaryBlob:!1,reliable:!1};if(!t.webRTC)return t;try{let n;e=new RTCPeerConnection(eu),t.audioVideo=!0;try{n=e.createDataChannel("_PEERJSTEST",{ordered:!0}),t.data=!0,t.reliable=!!n.ordered;try{n.binaryType="blob",t.binaryBlob=!ed.isIOS}catch(e){}}catch(e){}finally{n&&n.close()}}catch(e){}finally{e&&e.close()}return t}(),this.validateId=el,this.randomToken=eh}};"use strict";var em=new class{get logLevel(){return this._logLevel}set logLevel(e){this._logLevel=e}log(...e){this._logLevel>=3&&this._print(3,...e)}warn(...e){this._logLevel>=2&&this._print(2,...e)}error(...e){this._logLevel>=1&&this._print(1,...e)}setLogFunction(e){this._print=e}_print(e,...t){let n=["PeerJS: ",...t];for(let e in n)n[e]instanceof Error&&(n[e]="("+n[e].name+") "+n[e].message);e>=3?console.log(...n):e>=2?console.warn("WARNING",...n):e>=1&&console.error("ERROR",...n)}constructor(){this._logLevel=0}},e_={},eg=Object.prototype.hasOwnProperty,ey="~";function eC(){}function ev(e,t,n){this.fn=e,this.context=t,this.once=n||!1}function eb(e,t,n,r,i){if("function"!=typeof n)throw TypeError("The listener must be a function");var s=new ev(n,r||e,i),o=ey?ey+t:t;return e._events[o]?e._events[o].fn?e._events[o]=[e._events[o],s]:e._events[o].push(s):(e._events[o]=s,e._eventsCount++),e}function eT(e,t){0==--e._eventsCount?e._events=new eC:delete e._events[t]}function eS(){this._events=new eC,this._eventsCount=0}Object.create&&(eC.prototype=Object.create(null),new eC().__proto__||(ey=!1)),eS.prototype.eventNames=function(){var e,t,n=[];if(0===this._eventsCount)return n;for(t in e=this._events)eg.call(e,t)&&n.push(ey?t.slice(1):t);return Object.getOwnPropertySymbols?n.concat(Object.getOwnPropertySymbols(e)):n},eS.prototype.listeners=function(e){var t=ey?ey+e:e,n=this._events[t];if(!n)return[];if(n.fn)return[n.fn];for(var r=0,i=n.length,s=Array(i);r<i;r++)s[r]=n[r].fn;return s},eS.prototype.listenerCount=function(e){var t=ey?ey+e:e,n=this._events[t];return n?n.fn?1:n.length:0},eS.prototype.emit=function(e,t,n,r,i,s){var o=ey?ey+e:e;if(!this._events[o])return!1;var a,c,p=this._events[o],d=arguments.length;if(p.fn){switch(p.once&&this.removeListener(e,p.fn,void 0,!0),d){case 1:return p.fn.call(p.context),!0;case 2:return p.fn.call(p.context,t),!0;case 3:return p.fn.call(p.context,t,n),!0;case 4:return p.fn.call(p.context,t,n,r),!0;case 5:return p.fn.call(p.context,t,n,r,i),!0;case 6:return p.fn.call(p.context,t,n,r,i,s),!0}for(c=1,a=Array(d-1);c<d;c++)a[c-1]=arguments[c];p.fn.apply(p.context,a)}else{var l,h=p.length;for(c=0;c<h;c++)switch(p[c].once&&this.removeListener(e,p[c].fn,void 0,!0),d){case 1:p[c].fn.call(p[c].context);break;case 2:p[c].fn.call(p[c].context,t);break;case 3:p[c].fn.call(p[c].context,t,n);break;case 4:p[c].fn.call(p[c].context,t,n,r);break;default:if(!a)for(l=1,a=Array(d-1);l<d;l++)a[l-1]=arguments[l];p[c].fn.apply(p[c].context,a)}}return!0},eS.prototype.on=function(e,t,n){return eb(this,e,t,n,!1)},eS.prototype.once=function(e,t,n){return eb(this,e,t,n,!0)},eS.prototype.removeListener=function(e,t,n,r){var i=ey?ey+e:e;if(!this._events[i])return this;if(!t)return eT(this,i),this;var s=this._events[i];if(s.fn)s.fn!==t||r&&!s.once||n&&s.context!==n||eT(this,i);else{for(var o=0,a=[],c=s.length;o<c;o++)(s[o].fn!==t||r&&!s[o].once||n&&s[o].context!==n)&&a.push(s[o]);a.length?this._events[i]=1===a.length?a[0]:a:eT(this,i)}return this},eS.prototype.removeAllListeners=function(e){var t;return e?(t=ey?ey+e:e,this._events[t]&&eT(this,t)):(this._events=new eC,this._eventsCount=0),this},eS.prototype.off=eS.prototype.removeListener,eS.prototype.addListener=eS.prototype.on,eS.prefixed=ey,eS.EventEmitter=eS,e_=eS;var ek=function(e){return e.Data="data",e.Media="media",e}({}),eR=function(e){return e.BrowserIncompatible="browser-incompatible",e.Disconnected="disconnected",e.InvalidID="invalid-id",e.InvalidKey="invalid-key",e.Network="network",e.PeerUnavailable="peer-unavailable",e.SslUnavailable="ssl-unavailable",e.ServerError="server-error",e.SocketError="socket-error",e.SocketClosed="socket-closed",e.UnavailableID="unavailable-id",e.WebRTC="webrtc",e}({}),eP=function(e){return e.NegotiationFailed="negotiation-failed",e.ConnectionClosed="connection-closed",e}({}),ew=function(e){return e.NotOpenYet="not-open-yet",e.MessageToBig="message-too-big",e}({}),eE=function(e){return e.Binary="binary",e.BinaryUTF8="binary-utf8",e.JSON="json",e.None="raw",e}({}),ex=function(e){return e.Message="message",e.Disconnected="disconnected",e.Error="error",e.Close="close",e}({}),eD=function(e){return e.Heartbeat="HEARTBEAT",e.Candidate="CANDIDATE",e.Offer="OFFER",e.Answer="ANSWER",e.Open="OPEN",e.Error="ERROR",e.IdTaken="ID-TAKEN",e.InvalidKey="INVALID-KEY",e.Leave="LEAVE",e.Expire="EXPIRE",e}({});let eI="1.5.5";class eM extends e_.EventEmitter{start(e,t){this._id=e;let n=`${this._baseUrl}&id=${e}&token=${t}`;!this._socket&&this._disconnected&&(this._socket=new WebSocket(n+"&version="+eI),this._disconnected=!1,this._socket.onmessage=e=>{let t;try{t=JSON.parse(e.data),em.log("Server message received:",t)}catch(t){em.log("Invalid server message",e.data);return}this.emit(ex.Message,t)},this._socket.onclose=e=>{this._disconnected||(em.log("Socket closed.",e),this._cleanup(),this._disconnected=!0,this.emit(ex.Disconnected))},this._socket.onopen=()=>{this._disconnected||(this._sendQueuedMessages(),em.log("Socket open"),this._scheduleHeartbeat())})}_scheduleHeartbeat(){this._wsPingTimer=setTimeout(()=>{this._sendHeartbeat()},this.pingInterval)}_sendHeartbeat(){if(!this._wsOpen())return void em.log("Cannot send heartbeat, because socket closed");let e=JSON.stringify({type:eD.Heartbeat});this._socket.send(e),this._scheduleHeartbeat()}_wsOpen(){return!!this._socket&&1===this._socket.readyState}_sendQueuedMessages(){let e=[...this._messagesQueue];for(let t of(this._messagesQueue=[],e))this.send(t)}send(e){if(this._disconnected)return;if(!this._id)return void this._messagesQueue.push(e);if(!e.type)return void this.emit(ex.Error,"Invalid message");if(!this._wsOpen())return;let t=JSON.stringify(e);this._socket.send(t)}close(){this._disconnected||(this._cleanup(),this._disconnected=!0)}_cleanup(){this._socket&&(this._socket.onopen=this._socket.onmessage=this._socket.onclose=null,this._socket.close(),this._socket=void 0),clearTimeout(this._wsPingTimer)}constructor(e,t,n,r,i,s=5e3){super(),this.pingInterval=s,this._disconnected=!0,this._messagesQueue=[],this._baseUrl=(e?"wss://":"ws://")+t+":"+n+r+"peerjs?key="+i}}class eO{startConnection(e){let t=this._startPeerConnection();if(this.connection.peerConnection=t,this.connection.type===ek.Media&&e._stream&&this._addTracksToConnection(e._stream,t),e.originator){let n=this.connection,r={ordered:!!e.reliable},i=t.createDataChannel(n.label,r);n._initializeDataChannel(i),this._makeOffer()}else this.handleSDP("OFFER",e.sdp)}_startPeerConnection(){em.log("Creating RTCPeerConnection.");let e=new RTCPeerConnection(this.connection.provider.options.config);return this._setupListeners(e),e}_setupListeners(e){let t=this.connection.peer,n=this.connection.connectionId,r=this.connection.type,i=this.connection.provider;em.log("Listening for ICE candidates."),e.onicecandidate=e=>{e.candidate&&e.candidate.candidate&&(em.log(`Received ICE candidates for ${t}:`,e.candidate),i.socket.send({type:eD.Candidate,payload:{candidate:e.candidate,type:r,connectionId:n},dst:t}))},e.oniceconnectionstatechange=()=>{switch(e.iceConnectionState){case"failed":em.log("iceConnectionState is failed, closing connections to "+t),this.connection.emitError(eP.NegotiationFailed,"Negotiation of connection to "+t+" failed."),this.connection.close();break;case"closed":em.log("iceConnectionState is closed, closing connections to "+t),this.connection.emitError(eP.ConnectionClosed,"Connection to "+t+" closed."),this.connection.close();break;case"disconnected":em.log("iceConnectionState changed to disconnected on the connection with "+t);break;case"completed":e.onicecandidate=()=>{}}this.connection.emit("iceStateChanged",e.iceConnectionState)},em.log("Listening for data channel"),e.ondatachannel=e=>{em.log("Received data channel");let r=e.channel;i.getConnection(t,n)._initializeDataChannel(r)},em.log("Listening for remote stream"),e.ontrack=e=>{em.log("Received remote stream");let r=e.streams[0],s=i.getConnection(t,n);s.type===ek.Media&&this._addStreamToMediaConnection(r,s)}}cleanup(){em.log("Cleaning up PeerConnection to "+this.connection.peer);let e=this.connection.peerConnection;if(!e)return;this.connection.peerConnection=null,e.onicecandidate=e.oniceconnectionstatechange=e.ondatachannel=e.ontrack=()=>{};let t="closed"!==e.signalingState,n=!1,r=this.connection.dataChannel;r&&(n=!!r.readyState&&"closed"!==r.readyState),(t||n)&&e.close()}async _makeOffer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createOffer(this.connection.options.constraints);em.log("Created offer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`);let r={sdp:n,type:this.connection.type,connectionId:this.connection.connectionId,metadata:this.connection.metadata};if(this.connection.type===ek.Data){let e=this.connection;r={...r,label:e.label,reliable:e.reliable,serialization:e.serialization}}t.socket.send({type:eD.Offer,payload:r,dst:this.connection.peer})}catch(e){"OperationError: Failed to set local offer sdp: Called in wrong state: kHaveRemoteOffer"!=e&&(t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e))}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to createOffer, ",e)}}async _makeAnswer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createAnswer();em.log("Created answer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`),t.socket.send({type:eD.Answer,payload:{sdp:n,type:this.connection.type,connectionId:this.connection.connectionId},dst:this.connection.peer})}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e)}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to create answer, ",e)}}async handleSDP(e,t){t=new RTCSessionDescription(t);let n=this.connection.peerConnection,r=this.connection.provider;em.log("Setting remote description",t);try{await n.setRemoteDescription(t),em.log(`Set remoteDescription:${e} for:${this.connection.peer}`),"OFFER"===e&&await this._makeAnswer()}catch(e){r.emitError(eR.WebRTC,e),em.log("Failed to setRemoteDescription, ",e)}}async handleCandidate(e){em.log("handleCandidate:",e);try{await this.connection.peerConnection.addIceCandidate(e),em.log(`Added ICE candidate for:${this.connection.peer}`)}catch(e){this.connection.provider.emitError(eR.WebRTC,e),em.log("Failed to handleCandidate, ",e)}}_addTracksToConnection(e,t){if(em.log(`add tracks from stream ${e.id} to peer connection`),!t.addTrack)return em.error("Your browser does't support RTCPeerConnection#addTrack. Ignored.");e.getTracks().forEach(n=>{t.addTrack(n,e)})}_addStreamToMediaConnection(e,t){em.log(`add stream ${e.id} to media connection ${t.connectionId}`),t.addStream(e)}constructor(e){this.connection=e}}class eL extends e_.EventEmitter{emitError(e,t){em.error("Error:",t),this.emit("error",new eA(`${e}`,t))}}class eA extends Error{constructor(e,t){"string"==typeof t?super(t):(super(),Object.assign(this,t)),this.type=e}}class ej extends eL{get open(){return this._open}constructor(e,t,n){super(),this.peer=e,this.provider=t,this.options=n,this._open=!1,this.metadata=n.metadata}}class eB extends ej{get type(){return ek.Media}get localStream(){return this._localStream}get remoteStream(){return this._remoteStream}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this.emit("willCloseOnRemote")},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}addStream(e){em.log("Receiving stream",e),this._remoteStream=e,super.emit("stream",e)}handleMessage(e){let t=e.type,n=e.payload;switch(e.type){case eD.Answer:this._negotiator.handleSDP(t,n.sdp),this._open=!0;break;case eD.Candidate:this._negotiator.handleCandidate(n.candidate);break;default:em.warn(`Unrecognized message type:${t} from peer:${this.peer}`)}}answer(e,t={}){if(this._localStream)return void em.warn("Local stream already exists on this MediaConnection. Are you answering a call twice?");for(let n of(this._localStream=e,t&&t.sdpTransform&&(this.options.sdpTransform=t.sdpTransform),this._negotiator.startConnection({...this.options._payload,_stream:e}),this.provider._getMessages(this.connectionId)))this.handleMessage(n);this._open=!0}close(){this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this._localStream=null,this._remoteStream=null,this.provider&&(this.provider._removeConnection(this),this.provider=null),this.options&&this.options._stream&&(this.options._stream=null),this.open&&(this._open=!1,super.emit("close"))}constructor(e,t,n){super(e,t,n),this._localStream=this.options._stream,this.connectionId=this.options.connectionId||eB.ID_PREFIX+ef.randomToken(),this._negotiator=new eO(this),this._localStream&&this._negotiator.startConnection({_stream:this._localStream,originator:!0})}}eB.ID_PREFIX="mc_";class eU{_buildRequest(e){let t=this._options.secure?"https":"http",{host:n,port:r,path:i,key:s}=this._options,o=new URL(`${t}://${n}:${r}${i}${s}/${e}`);return o.searchParams.set("ts",`${Date.now()}${Math.random()}`),o.searchParams.set("version",eI),fetch(o.href,{referrerPolicy:this._options.referrerPolicy})}async retrieveId(){try{let e=await this._buildRequest("id");if(200!==e.status)throw Error(`Error. Status:${e.status}`);return e.text()}catch(t){em.error("Error retrieving ID",t);let e="";throw"/"===this._options.path&&this._options.host!==ef.CLOUD_HOST&&(e=" If you passed in a `path` to your self-hosted PeerServer, you'll also need to pass in that same path when creating a new Peer."),Error("Could not get an ID from the server."+e)}}async listAllPeers(){try{let e=await this._buildRequest("peers");if(200!==e.status){if(401===e.status){let e="";throw e=this._options.host===ef.CLOUD_HOST?"It looks like you're using the cloud server. You can email team@peerjs.com to enable peer listing for your API key.":"You need to enable `allow_discovery` on your self-hosted PeerServer to use this feature.",Error("It doesn't look like you have permission to list peers IDs. "+e)}throw Error(`Error. Status:${e.status}`)}return e.json()}catch(e){throw em.error("Error retrieving list peers",e),Error("Could not get list peers from the server."+e)}}constructor(e){this._options=e}}class eF extends ej{get type(){return ek.Data}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this._open=!0,this.emit("open")},this.dataChannel.onmessage=e=>{em.log(`DC#${this.connectionId} dc onmessage:`,e.data)},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this.provider&&(this.provider._removeConnection(this),this.provider=null),this.dataChannel&&(this.dataChannel.onopen=null,this.dataChannel.onmessage=null,this.dataChannel.onclose=null,this.dataChannel=null),this.open&&(this._open=!1,super.emit("close"))}send(e,t=!1){return this.open?this._send(e,t):void this.emitError(ew.NotOpenYet,"Connection is not open. You should listen for the `open` event before sending messages.")}async handleMessage(e){let t=e.payload;switch(e.type){case eD.Answer:await this._negotiator.handleSDP(e.type,t.sdp);break;case eD.Candidate:await this._negotiator.handleCandidate(t.candidate);break;default:em.warn("Unrecognized message type:",e.type,"from peer:",this.peer)}}constructor(e,t,n){super(e,t,n),this.connectionId=this.options.connectionId||eF.ID_PREFIX+eh(),this.label=this.options.label||this.connectionId,this.reliable=!!this.options.reliable,this._negotiator=new eO(this),this._negotiator.startConnection(this.options._payload||{originator:!0,reliable:this.reliable})}}eF.ID_PREFIX="dc_",eF.MAX_BUFFERED_AMOUNT=8388608;class eN extends eF{get bufferSize(){return this._bufferSize}_initializeDataChannel(e){super._initializeDataChannel(e),this.dataChannel.binaryType="arraybuffer",this.dataChannel.addEventListener("message",e=>this._handleDataMessage(e))}_bufferedSend(e){(this._buffering||!this._trySend(e))&&(this._buffer.push(e),this._bufferSize=this._buffer.length)}_trySend(e){if(!this.open)return!1;if(this.dataChannel.bufferedAmount>eF.MAX_BUFFERED_AMOUNT)return this._buffering=!0,setTimeout(()=>{this._buffering=!1,this._tryBuffer()},50),!1;try{this.dataChannel.send(e)}catch(e){return em.error(`DC#:${this.connectionId} Error when sending:`,e),this._buffering=!0,this.close(),!1}return!0}_tryBuffer(){if(!this.open||0===this._buffer.length)return;let e=this._buffer[0];this._trySend(e)&&(this._buffer.shift(),this._bufferSize=this._buffer.length,this._tryBuffer())}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._buffer=[],this._bufferSize=0,super.close()}constructor(...e){super(...e),this._buffer=[],this._bufferSize=0,this._buffering=!1}}class ez extends eN{close(e){super.close(e),this._chunkedData={}}_handleDataMessage({data:e}){let t=i(e),n=t.__peerData;if(n)return"close"===n.type?void this.close():void this._handleChunk(t);this.emit("data",t)}_handleChunk(e){let t=e.__peerData,n=this._chunkedData[t]||{data:[],count:0,total:e.total};if(n.data[e.n]=new Uint8Array(e.data),n.count++,this._chunkedData[t]=n,n.total===n.count){delete this._chunkedData[t];let e=function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e)n.set(t,r),r+=t.byteLength;return n}(n.data);this._handleDataMessage({data:e})}}_send(e,t){let n=s(e);return n instanceof Promise?this._send_blob(n):!t&&n.byteLength>this.chunker.chunkedMTU?void this._sendChunks(n):void this._bufferedSend(n)}async _send_blob(e){let t=await e;if(t.byteLength>this.chunker.chunkedMTU)return void this._sendChunks(t);this._bufferedSend(t)}_sendChunks(e){let t=this.chunker.chunk(e);for(let e of(em.log(`DC#${this.connectionId} Try to send ${t.length} chunks...`),t))this.send(e,!0)}constructor(e,t,r){super(e,t,r),this.chunker=new n,this.serialization=eE.Binary,this._chunkedData={}}}class e$ extends eN{_handleDataMessage({data:e}){super.emit("data",e)}_send(e,t){this._bufferedSend(e)}constructor(...e){super(...e),this.serialization=eE.None}}class eV extends eN{_handleDataMessage({data:e}){let t=this.parse(this.decoder.decode(e)),n=t.__peerData;if(n&&"close"===n.type)return void this.close();this.emit("data",t)}_send(e,t){let n=this.encoder.encode(this.stringify(e));if(n.byteLength>=ef.chunkedMTU)return void this.emitError(ew.MessageToBig,"Message too big for JSON channel");this._bufferedSend(n)}constructor(...e){super(...e),this.serialization=eE.JSON,this.encoder=new TextEncoder,this.decoder=new TextDecoder,this.stringify=JSON.stringify,this.parse=JSON.parse}}class eG extends eL{get id(){return this._id}get options(){return this._options}get open(){return this._open}get socket(){return this._socket}get connections(){let e=Object.create(null);for(let[t,n]of this._connections)e[t]=n;return e}get destroyed(){return this._destroyed}get disconnected(){return this._disconnected}_createServerConnection(){let e=new eM(this._options.secure,this._options.host,this._options.port,this._options.path,this._options.key,this._options.pingInterval);return e.on(ex.Message,e=>{this._handleMessage(e)}),e.on(ex.Error,e=>{this._abort(eR.SocketError,e)}),e.on(ex.Disconnected,()=>{this.disconnected||(this.emitError(eR.Network,"Lost connection to server."),this.disconnect())}),e.on(ex.Close,()=>{this.disconnected||this._abort(eR.SocketClosed,"Underlying socket is already closed.")}),e}_initialize(e){this._id=e,this.socket.start(e,this._options.token)}_handleMessage(e){let t=e.type,n=e.payload,r=e.src;switch(t){case eD.Open:this._lastServerId=this.id,this._open=!0,this.emit("open",this.id);break;case eD.Error:this._abort(eR.ServerError,n.msg);break;case eD.IdTaken:this._abort(eR.UnavailableID,`ID "${this.id}" is taken`);break;case eD.InvalidKey:this._abort(eR.InvalidKey,`API KEY "${this._options.key}" is invalid`);break;case eD.Leave:em.log(`Received leave message from ${r}`),this._cleanupPeer(r),this._connections.delete(r);break;case eD.Expire:this.emitError(eR.PeerUnavailable,`Could not connect to peer ${r}`);break;case eD.Offer:{let e=n.connectionId,t=this.getConnection(r,e);if(t&&(t.close(),em.warn(`Offer received for existing Connection ID:${e}`)),n.type===ek.Media){let i=new eB(r,this,{connectionId:e,_payload:n,metadata:n.metadata});t=i,this._addConnection(r,t),this.emit("call",i)}else{if(n.type!==ek.Data)return void em.warn(`Received malformed connection type:${n.type}`);let i=new this._serializers[n.serialization](r,this,{connectionId:e,_payload:n,metadata:n.metadata,label:n.label,serialization:n.serialization,reliable:n.reliable});t=i,this._addConnection(r,t),this.emit("connection",i)}for(let n of this._getMessages(e))t.handleMessage(n);break}default:{if(!n)return void em.warn(`You received a malformed message from ${r} of type ${t}`);let i=n.connectionId,s=this.getConnection(r,i);s&&s.peerConnection?s.handleMessage(e):i?this._storeMessage(i,e):em.warn("You received an unrecognized message:",e)}}}_storeMessage(e,t){this._lostMessages.has(e)||this._lostMessages.set(e,[]),this._lostMessages.get(e).push(t)}_getMessages(e){let t=this._lostMessages.get(e);return t?(this._lostMessages.delete(e),t):[]}connect(e,t={}){if(t={serialization:"default",...t},this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect, or call reconnect on this peer if you believe its ID to still be available."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}let n=new this._serializers[t.serialization](e,this,t);return this._addConnection(e,n),n}call(e,t,n={}){if(this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}if(!t)return void em.error("To call a peer, you must provide a stream from your browser's `getUserMedia`.");let r=new eB(e,this,{...n,_stream:t});return this._addConnection(e,r),r}_addConnection(e,t){em.log(`add connection ${t.type}:${t.connectionId} to peerId:${e}`),this._connections.has(e)||this._connections.set(e,[]),this._connections.get(e).push(t)}_removeConnection(e){let t=this._connections.get(e.peer);if(t){let n=t.indexOf(e);-1!==n&&t.splice(n,1)}this._lostMessages.delete(e.connectionId)}getConnection(e,t){let n=this._connections.get(e);if(!n)return null;for(let e of n)if(e.connectionId===t)return e;return null}_delayedAbort(e,t){setTimeout(()=>{this._abort(e,t)},0)}_abort(e,t){em.error("Aborting!"),this.emitError(e,t),this._lastServerId?this.disconnect():this.destroy()}destroy(){this.destroyed||(em.log(`Destroy peer with ID:${this.id}`),this.disconnect(),this._cleanup(),this._destroyed=!0,this.emit("close"))}_cleanup(){for(let e of this._connections.keys())this._cleanupPeer(e),this._connections.delete(e);this.socket.removeAllListeners()}_cleanupPeer(e){let t=this._connections.get(e);if(t)for(let e of t)e.close()}disconnect(){if(this.disconnected)return;let e=this.id;em.log(`Disconnect peer with ID:${e}`),this._disconnected=!0,this._open=!1,this.socket.close(),this._lastServerId=e,this._id=null,this.emit("disconnected",e)}reconnect(){if(this.disconnected&&!this.destroyed)em.log(`Attempting reconnection to server with ID ${this._lastServerId}`),this._disconnected=!1,this._initialize(this._lastServerId);else if(this.destroyed)throw Error("This peer cannot reconnect to the server. It has already been destroyed.");else if(this.disconnected||this.open)throw Error(`Peer ${this.id} cannot reconnect because it is not disconnected from the server!`);else em.error("In a hurry? We're still trying to make the initial connection!")}listAllPeers(e=e=>{}){this._api.listAllPeers().then(t=>e(t)).catch(e=>this._abort(eR.ServerError,e))}constructor(e,t){let n;if(super(),this._serializers={raw:e$,json:eV,binary:ez,"binary-utf8":ez,default:ez},this._id=null,this._lastServerId=null,this._destroyed=!1,this._disconnected=!1,this._open=!1,this._connections=new Map,this._lostMessages=new Map,e&&e.constructor==Object?t=e:e&&(n=e.toString()),t={debug:0,host:ef.CLOUD_HOST,port:ef.CLOUD_PORT,path:"/",key:eG.DEFAULT_KEY,token:ef.randomToken(),config:ef.defaultConfig,referrerPolicy:"strict-origin-when-cross-origin",serializers:{},...t},this._options=t,this._serializers={...this._serializers,...this.options.serializers},"/"===this._options.host&&(this._options.host=window.location.hostname),this._options.path&&("/"!==this._options.path[0]&&(this._options.path="/"+this._options.path),"/"!==this._options.path[this._options.path.length-1]&&(this._options.path+="/")),void 0===this._options.secure&&this._options.host!==ef.CLOUD_HOST?this._options.secure=ef.isSecure():this._options.host==ef.CLOUD_HOST&&(this._options.secure=!0),this._options.logFunction&&em.setLogFunction(this._options.logFunction),em.logLevel=this._options.debug||0,this._api=new eU(t),this._socket=this._createServerConnection(),!ef.supports.audioVideo&&!ef.supports.data)return void this._delayedAbort(eR.BrowserIncompatible,"The current browser does not support WebRTC");if(n&&!ef.validateId(n))return void this._delayedAbort(eR.InvalidID,`ID "${n}" is invalid`);n?this._initialize(n):this._api.retrieveId().then(e=>this._initialize(e)).catch(e=>this._abort(eR.ServerError,e))}}eG.DEFAULT_KEY="peerjs",window.peerjs={Peer:eG,util:ef},window.Peer=eG})();
 
-// Containment Operations. One reliable data channel per guest, no media tracks.
+// Containment Operations. Ordered commands and expendable motion samples, no media tracks.
 // The room owner arbitrates the roster, dispatch and locks. The first active
 // operator runs the encounter until they return, then hands it to a survivor.
 (()=>{
 'use strict';
-const BUILD='d2aa906bbcec', PREFIX='containment-04-v2-', PROTO='co-op-v2';
+const BUILD='2dea7a9ffa66', PREFIX='containment-04-v2-', PROTO='co-op-v3';
 const validCode=v=>typeof v==='string'&&/^[1-9]\d{5}$/.test(v);
 const routeName=k=>k==='pool'?'P-01  池核':k==='corridor'?'B-02  设备检修廊':'等待队长选图';
 const routeOK=v=>v==='pool'||v==='corridor';
@@ -80,20 +80,108 @@ const finite=(n,b=1000)=>Number.isFinite(n)&&Math.abs(n)<=b;
 const index=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
 const posOK=p=>p&&finite(p.x)&&finite(p.y,150)&&finite(p.z)&&finite(p.yaw,7);
 const pos=p=>({x:p.x,y:p.y,z:p.z,yaw:p.yaw,low:!!p.low,down:!!p.down,light:!!p.light,exit:!!p.exit,active:!!p.active});
-const blank=()=>({code:'',map:'',members:[],remaining:-1,launch:0,sim:-1,tape:-1,sealed:true});
-const member=slot=>({slot,phase:'hub',ready:false,loaded:false,pad:slot,x:0,y:0,z:12,yaw:0,low:false,down:false,light:false,exit:false,active:false});
-let state=blank(),me=-1,con=null,peer=null,links=new Map(),deadline=0,retry=0,timeout=0;
+const blank=()=>({rev:0,epoch:0,code:'',map:'',members:[],remaining:-1,launch:0,sim:-1,tape:-1,sealed:true});
+const member=slot=>({slot,away:false,phase:'hub',ready:false,loaded:false,pad:slot,x:0,y:0,z:12,yaw:0,low:false,down:false,light:false,exit:false,active:false});
+let state=blank(),me=-1,con=null,peer=null,links=new Map(),deadline=0,timeout=0;
 let events=[],frame=null,dirty=false,localMap='',busy=false,notice='',panel=null,signature='',invited=location.hash.slice(1).match(/^team=(\d{6})$/)?.[1]||'';
 const boxes=new Map(), leases=new Map(),heard=new Map();
-const post=e=>{if(events.length<160)events.push(e)};
+const effects=new Set(['pulse','foot','ping']);
+function post(e){
+  if(effects.has(e.type)&&events.length>=20)return;
+  if(e.type==='box'){
+    const i=events.findIndex(v=>v.type==='box'&&v.key===e.key);
+    if(i>=0)events.splice(i,1);
+  }
+  if(events.length>=192){
+    const i=events.findIndex(v=>effects.has(v.type)||v.type==='note');
+    if(i>=0)events.splice(i,1);
+    else if(['close','deploy','box'].includes(e.type))events.shift();
+    else return;
+  }
+  events.push(e);
+}
 const lookup=i=>state.members.find(m=>m.slot===i);
 const available=()=>state.members.every(m=>m.phase==='hub');
 const stage=i=>lookup(i)?.phase==='field';
-const send=(c,d,replaceable=false)=>{
-  if(!c?.open)return;
-  if(replaceable&&c.dataChannel?.bufferedAmount>49152)return;
-  try{c.send(JSON.stringify(d))}catch(_){}
-};
+// Room operations use the ordered channel. Motion travels on a separately
+// negotiated stream on the same connection. A keyframe always uses the
+// ordered channel, even when the browser does not support the second stream.
+const GRACE=30000, LIVENESS=7200, FRAME_MS=950;
+const sessions=new Map(), transport=new WeakMap(), journal=new Map();
+const durable=new Set(['arrive','back','lock','store','unlock','tape','unseal']);
+const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+const tokenOK=x=>typeof x==='string'&&/^[0-9a-f]{32}$/.test(x);
+const now=()=>performance.now();
+let roomId='',ticket='',serial=0,joinCode='',lastPose=null,lastWorld=null;
+let heartbeat=0,redial=0,expires=0,dialCount=0,connectedBefore=false;
+let pendingDial=0,lastRead=0,lastTeam='',lastReliable='',lastFull=0,poseStamp='',poseDue=0;
+let lastCommit=0,resendAt=0;
+let counts={recovered:0,stale:0,skipped:0,fast:0};
+const reconnecting=()=>me>0&&expires>0;
+const stateStamp=()=>JSON.stringify([state.map,state.launch,state.sim,state.sealed,state.tape,state.remaining>=0,
+  state.members.map(m=>[m.slot,m.phase,m.ready,m.loaded,m.away,m.active,m.down,m.exit])]);
+function attachChannel(c,accept,valid){
+  const t={c,last:now(),cost:0,at:now(),fast:null,tx:0,rx:{pose:0,state:0,world:0},next:{},rtt:-1};
+  transport.set(c,t);
+  function input(raw,fast){
+    if(!valid()||typeof raw!=='string'||raw.length>16000)return;
+    const time=now();
+    // Allow a burst after the browser was busy compiling or returning from sleep.
+    t.cost=Math.max(0,t.cost-(time-t.at)*.16)+1;t.at=time;
+    if(t.cost>480){if(!fast)c.close();return}
+    let d;
+    try{d=JSON.parse(raw)}catch(_){return}
+    if(!d||typeof d!=='object')return;
+    const type=d.kind==='state'||d.kind==='world'?d.kind:d.op==='world'||d.op==='pose'?d.op:'';
+    if(fast&&(!type||d.id!==undefined||(d.kind&&d.op)))return;
+    if(type){
+      if(!Number.isSafeInteger(d.tick)||d.tick<=t.rx[type]){counts.stale++;return}
+      t.rx[type]=d.tick;
+    }
+    if(!fast)t.last=time;
+    if(d.kind==='ping'&&finite(d.when,1e14)){send(c,{kind:'pong',when:d.when});return}
+    if(d.kind==='pong'){
+      const dt=time-d.when;
+      if(finite(dt,60000)&&dt>=0)t.rtt=Math.round(t.rtt<0?dt:.8*t.rtt+.2*dt);
+      return;
+    }
+    accept(d);
+  }
+  c.on('data',d=>input(d,false));
+  c.on('open',()=>{
+    if(!valid())return;
+    try{
+      const lane=c.peerConnection.createDataChannel('positions',{negotiated:true,id:7,ordered:false,maxRetransmits:0});
+      t.fast=lane;
+      lane.onmessage=e=>input(e.data,true);
+      lane.onerror=lane.onclose=()=>{t.fast=null};
+    }catch(_){t.fast=null}
+  });
+}
+function send(c,d,replaceable=false){
+  if(!c?.open)return false;
+  const t=transport.get(c),time=now();
+  const type=d.kind==='state'||d.kind==='world'?d.kind:d.op==='pose'||d.op==='world'?d.op:'';
+  let lane=null;
+  if(type&&t){
+    d={...d,tick:++t.tx};
+    const due=(t.next[type]||0)<=time;
+    if(replaceable&&!due&&t.fast?.readyState==='open')lane=t.fast;
+    if(!replaceable||due)t.next[type]=time+FRAME_MS;
+  }
+  if(replaceable&&(lane||c.dataChannel)?.bufferedAmount>16384){
+    counts.skipped++;return false;
+  }
+  const raw=JSON.stringify(d);
+  try{
+    if(lane){lane.send(raw);counts.fast++}
+    else c.send(raw);
+    return true;
+  }catch(_){
+    if(lane&&t)t.fast=null;
+    return false;
+  }
+}
 function sendAll(d,skip=-1,replaceable=false){
   for(const [i,c] of links)if(i!==skip)send(c,d,replaceable);
 }
@@ -102,13 +190,36 @@ function event(i,e){
 }
 function everyone(e,skip=-1){
   if(skip!==0)post(e);
-  sendAll({kind:'event',launch:state.launch,e},skip);
+  sendAll({kind:'event',launch:state.launch,e},skip,effects.has(e.type));
 }
-function publish(volatile=false){
-  dirty=true;
-  sendAll({kind:'state',s:state},-1,volatile);
-  render();
+function publish(motion=false){
+  const t=now(),key=stateStamp(),structural=key!==lastReliable;
+  if(structural){lastReliable=key;state.rev++}
+  const full=!motion||structural||t-lastFull>=FRAME_MS;
+  const current=JSON.stringify(state);
+  if(!full&&current===lastTeam)return;
+  if(full)lastFull=t;
+  lastTeam=current;dirty=true;
+  sendAll({kind:'state',s:state},-1,!full);
+  if(structural||!motion)render();
 }
+function submitPose(d,force=false){
+  if(!posOK(d))return;
+  lastPose=d;
+  const pose=document.hidden?{...d,active:false}:d;
+  const time=now();
+  if(me===0){
+    receive(0,{op:'pose',data:pose,launch:state.launch});
+    hostStep();publish(true);
+  }else if(me>0&&!reconnecting()){
+    const key=JSON.stringify(pose);
+    if(!force&&key===poseStamp&&time<poseDue)return;
+    if(send(con,{op:'pose',launch:state.launch,data:pose},!force)){
+      poseDue=time+580;poseStamp=key;
+    }
+  }
+}
+
 function resetGate(){
   deadline=0;state.remaining=-1;
   for(const m of state.members)m.ready=false;
@@ -117,23 +228,25 @@ function hostStep(){
   const ms=state.members;
   const now=performance.now();
   for(const m of ms)if(m.slot&&now-(heard.get(m.slot)||0)>2400){m.ready=false;m.active=false}
-  if(state.sim>=0)elect();
-  const all=ms.length>=2&&routeOK(state.map)&&ms.every(m=>m.phase==='hub'&&m.ready&&m.loaded&&m.active&&onRing(m));
+  elect();
+  const all=ms.length>=2&&routeOK(state.map)&&ms.every(m=>m.phase==='hub'&&m.ready&&m.loaded&&m.active&&!m.away&&onRing(m));
   if(!all){deadline=0;state.remaining=-1;return}
-  if(!deadline)deadline=now+3400;
+  if(!deadline||now-lastCommit>1100)deadline=now+3400;
+  lastCommit=now;
   state.remaining=Math.max(0,(deadline-now)/1000);
   if(state.remaining>0)return;
   resetGate();state.launch++;state.sim=-1;state.sealed=true;state.tape=-1;
-  leases.clear();boxes.clear();frame=null;
+  leases.clear();boxes.clear();frame=lastWorld=null;state.epoch++;
   for(const m of ms){m.phase='transit';m.down=false;m.exit=false;m.active=false}
   post({type:'deploy'});
 }
 function onRing(m){return Math.hypot(m.x,m.z+10.38)<3.14&&Math.abs(m.y-.167)<.87}
 function elect(){
   const current=lookup(state.sim);
-  if(current?.phase==='field'&&current.active)return;
-  const next=state.members.find(m=>m.phase==='field'&&m.active);
-  state.sim=next?.slot??state.members.find(m=>m.phase==='field')?.slot??-1;
+  if(current?.phase==='field'&&current.active&&!current.away)return;
+  const next=state.members.find(m=>m.phase==='field'&&m.active&&!m.away);
+  const id=next?.slot??-1;
+  if(state.sim!==id){state.sim=id;state.epoch++;frame=null}
 }
 function release(i){
   for(const [k,id] of leases)if(id===i){
@@ -141,13 +254,7 @@ function release(i){
     everyone({type:'box',key:k,left:boxes.get(k)??[],owner:-1});
   }
 }
-function drop(i,c){
-  if(links.get(i)!==c)return;
-  links.delete(i);heard.delete(i);state.members=state.members.filter(m=>m.slot!==i);
-  resetGate();release(i);elect();
-  everyone({type:'note',text:'0'+(i+1)+' 号队员已断开'});
-  publish();
-}
+
 function worldOK(v){
   return Array.isArray(v)&&v.length<=96&&v.every(a=>Array.isArray(a)&&a.length===9&&a.every(n=>finite(n,200000))&&index(a[0],96)&&index(a[5],1001));
 }
@@ -164,7 +271,11 @@ function receive(i,msg){
       m.loaded=!!d.loaded&&d.map===state.map;
       if(!m.active||!onRing(m))m.ready=false;
       m.pad=index(d.pad,4)?d.pad:i;
-    }else if(m.phase==='field')elect();
+    }else if(m.phase==='field'){
+      const epoch=state.epoch;
+      elect();
+      if(epoch!==state.epoch)publish();
+    }
     return;
   }
   if(op==='route'&&i===0&&available()&&routeOK(d.map)){
@@ -174,6 +285,7 @@ function receive(i,msg){
   }
   if(op==='ready'&&m.phase==='hub'){
     if(!available()){event(i,{type:'note',text:'等待其他队员返回大厅'});return}
+    if(state.members.some(v=>v.away)){event(i,{type:'note',text:'队员重连中，请稍后就位'});return}
     if(state.members.length<2){event(i,{type:'note',text:'等待队友加入，单人出发请先离队'});return}
     m.ready=!!d.on&&onRing(m)&&m.active&&d.map===state.map&&routeOK(state.map);
     if(!m.ready){deadline=0;state.remaining=-1}
@@ -218,9 +330,10 @@ function receive(i,msg){
       return;
     }
   }
-  if(op==='world'&&state.sim===i&&worldOK(d.actors)){
+  if(op==='world'&&state.sim===i&&msg.epoch===state.epoch&&worldOK(d.actors)){
+    lastWorld=d.actors;
     if(i!==0)frame=d.actors;
-    sendAll({kind:'world',launch:state.launch,a:d.actors},i,true);
+    sendAll({kind:'world',launch:state.launch,epoch:state.epoch,a:d.actors},i,true);
   }else if(op==='hit'&&i!==state.sim&&state.sim>=0&&index(d.id,96)&&index(d.amount,501)){
     event(state.sim,{type:'hit',id:d.id,amount:d.amount,slot:i,stun:finite(d.stun,4)?d.stun:0,reveal:finite(d.reveal,5)?d.reveal:0});
   }else if(op==='strike'&&i===state.sim&&index(d.id,96)&&stage(d.target)&&index(d.part,7)&&d.part>0){
@@ -228,114 +341,357 @@ function receive(i,msg){
   }
 }
 function act(op,data={}){
-  const msg={op,data,launch:state.launch};
-  if(me===0)receive(0,msg);else if(me>0)send(con,msg,op==='pose'||op==='world');
+  if(op==='pose'){submitPose(data,true);return}
+  const msg={op,data,launch:state.launch,epoch:state.epoch};
+  if(me===0){receive(0,msg);return}
+  if(me<1)return;
+  if(reconnecting()&&!['back','unlock','store','unseal'].includes(op))return;
+  if(durable.has(op)){
+    if(journal.size>128)return terminate();
+    if(journal.size===0)resendAt=now()+1500;
+    msg.id=++serial;
+    journal.set(msg.id,msg);
+  }
+  if(!reconnecting())send(con,msg,op==='world'||effects.has(op));
 }
 function validState(s){
-  return s&&validCode(s.code)&&(s.map===''||routeOK(s.map))&&Array.isArray(s.members)&&s.members.length>=1&&s.members.length<=4&&
-   s.members.every(m=>posOK(m)&&index(m.slot,4)&&index(m.pad,4)&&['hub','transit','field'].includes(m.phase)&&['ready','loaded','active','low','light','down','exit'].every(k=>typeof m[k]==='boolean'))&&
+  return s&&index(s.rev,1e9)&&index(s.epoch,1e9)&&validCode(s.code)&&(s.map===''||routeOK(s.map))&&Array.isArray(s.members)&&s.members.length>=1&&s.members.length<=4&&
+   s.members.every(m=>posOK(m)&&index(m.slot,4)&&index(m.pad,4)&&['hub','transit','field'].includes(m.phase)&&['ready','loaded','active','away','low','light','down','exit'].every(k=>typeof m[k]==='boolean'))&&
    s.members[0].slot===0&&new Set(s.members.map(m=>m.slot)).size===s.members.length&&index(s.launch,1000000)&&finite(s.remaining,4)&&index(s.sim+1,5)&&index(s.tape+1,5)&&typeof s.sealed==='boolean';
 }
-function listen(c,fn){
-  let at=Date.now(),n=0;
-  c.on('data',raw=>{
-    if(Date.now()-at>1000){at=Date.now();n=0}
-    if(typeof raw!=='string'||raw.length>16000||++n>160){c.close();return}
-    let d;try{d=JSON.parse(raw)}catch(_){return}
-    if(d&&typeof d==='object')fn(d);
-  });
+function guestEvent(e){
+  if(e.type==='box'&&index(e.key,500)&&validLeft(e.left)&&index(e.owner+1,5))post(e);
+  if(e.type==='occupied'&&index(e.key,500))post(e);
+  if(e.type==='note'&&typeof e.text==='string'&&e.text.length<=48)post(e);
+  if(e.type==='foot'&&index(e.slot,4)&&finite(e.r,60)&&typeof e.steel==='boolean')post(e);
+  if(e.type==='pulse'&&index(e.slot,4)&&index(e.sample,22))post(e);
+  if(e.type==='ping'&&index(e.slot,4))post(e);
+  if(e.type==='hit'&&index(e.id,96)&&index(e.amount,501)&&index(e.slot,4)&&finite(e.stun,4)&&finite(e.reveal,5))post(e);
+  if(e.type==='strike'&&index(e.id,96)&&index(e.part,7))post(e);
 }
-function status(t){notice=t;render()}
-function end(text=''){
+function status(s){notice=s;render()}
+function dispose(c){
+  if(!c)return;
+  const t=transport.get(c);
+  if(t?.fast){t.fast.onmessage=null;t.fast.close();t.fast=null}
+  try{c.close()}catch(_){}
+}
+function end(text='',graceful=false){
   const old=peer,was=me>=0;
-  clearTimeout(timeout);clearTimeout(retry);
-  me=-1;peer=null;con=null;busy=false;links.clear();heard.clear();deadline=0;
+  if(graceful){
+    if(me===0)sendAll({kind:'bye'});
+    if(me>0)send(con,{kind:'bye'});
+  }
+  clearTimeout(timeout);clearTimeout(redial);
+  clearInterval(heartbeat);heartbeat=0;
+  me=-1;peer=null;con=null;busy=false;links.clear();sessions.clear();heard.clear();deadline=0;
   state=blank();boxes.clear();leases.clear();frame=null;events=[];dirty=true;
-  if(old)old.destroy();
+  journal.clear();roomId='';ticket='';serial=0;joinCode='';lastPose=null;lastWorld=null;
+  expires=0;pendingDial=0;dialCount=0;connectedBefore=false;lastCommit=0;
+  lastRead=0;lastTeam='';lastReliable='';lastFull=0;poseStamp='';poseDue=0;
+  if(old){if(graceful)setTimeout(()=>old.destroy(),160);else old.destroy()}
   if(was&&text&&!panel?.isConnected)post({type:'note',text});
   status(text);
 }
-const rejection={full:'小队已满',busy:'队伍已出发，请等行动结束',version:'游戏版本不同，双方请刷新网页'};
+function terminate(){
+  end(lookup(me)?.phase==='field'?'重连超时，已转为单人行动':'重连超时，已回到单人大厅');
+}
+function removeMember(i,text){
+  if(!sessions.has(i))return;
+  const c=links.get(i);
+  links.delete(i);sessions.delete(i);heard.delete(i);
+  state.members=state.members.filter(m=>m.slot!==i);
+  release(i);resetGate();elect();dispose(c);
+  everyone({type:'note',text:'0'+(i+1)+' 号队员'+text});publish();
+}
+function reserve(i,c){
+  if(!i||!c||links.get(i)!==c)return;
+  const s=sessions.get(i),m=lookup(i);
+  links.delete(i);heard.delete(i);dispose(c);
+  if(!s||!m)return;
+  s.until=now()+GRACE;
+  m.away=true;m.active=false;m.loaded=false;m.ready=false;
+  // Hold a disconnected searcher's lease until their final inventory update
+  // arrives or the seat expires. No other player can take those items twice.
+  if(deadline)resetGate();
+  elect();publish();
+  everyone({type:'note',text:'0'+(i+1)+' 号连接中断，保留位置 30 秒'});
+}
+function acknowledge(n){
+  if(!Number.isSafeInteger(n)||n<0||n>serial)return;
+  for(const k of journal.keys())if(k<=n){
+    journal.delete(k);
+  }
+}
+function hostMessage(i,c,d){
+  if(links.get(i)!==c)return;
+  if(d.kind==='bye'){removeMember(i,'已离队');return}
+  if(d.kind==='catchup'){
+    if(stage(i)){
+      for(const [key,left] of boxes)event(i,{type:'box',key,left,owner:leases.get(key)??-1,sync:true});
+      if(lastWorld)send(c,{kind:'world',launch:state.launch,epoch:state.epoch,a:lastWorld});
+    }
+    publish();return;
+  }
+  if(typeof d.op!=='string'||d.kind)return;
+  if(!durable.has(d.op)){receive(i,d);return}
+  const s=sessions.get(i);
+  if(!Number.isSafeInteger(d.id)||d.id<=0)return;
+  if(d.id===s.ack+1){s.ack=d.id;receive(i,d)}
+  send(c,{kind:'ack',n:s.ack});
+}
+const rejection={full:'小队已满',busy:'队伍已出发，请等行动结束',version:'游戏版本不同，双方请刷新网页',expired:'原队伍已结束，已切换为单人'};
 function hostConnection(p,c){
-  if(p!==peer||me!==0){c.close();return}
+  if(p!==peer||me!==0){dispose(c);return}
   let slot=-1;
+  const valid=()=>p===peer&&me===0&&(slot===-1||links.get(slot)===c);
+  const reject=reason=>{
+    slot=-2;send(c,{kind:'reject',reason});
+    setTimeout(()=>dispose(c),450);
+  };
+  const expire=setTimeout(()=>{if(slot===-1)dispose(c)},11000);
+  attachChannel(c,d=>{
+    if(slot>0){hostMessage(slot,c,d);return}
+    if(slot!==-1||d.kind!=='join'||!tokenOK(d.ticket)||d.room!==roomId)return;
+    clearTimeout(expire);
+    const existing=[...sessions].find(([,s])=>s.key===d.ticket);
+    const resume=!!existing;
+    if(resume){
+      const [n,s]=existing;
+      if(s.until&&s.until<=now()){removeMember(n,'已离队');return reject('expired')}
+      slot=n;
+      const old=links.get(n);
+      links.set(slot,c);
+      if(old&&old!==c)dispose(old);
+      s.until=0;
+      const m=lookup(n);
+      m.away=false;m.active=false;m.loaded=false;m.ready=false;
+      heard.delete(n);
+      if(deadline)resetGate();
+      elect();
+    }else{
+      if(d.resume)return reject('expired');
+      if(state.members.length>=4)return reject('full');
+      if(!available()||deadline)return reject('busy');
+      slot=[1,2,3].find(i=>!lookup(i));
+      links.set(slot,c);sessions.set(slot,{key:d.ticket,ack:0,until:0});
+      state.members.push(member(slot));resetGate();
+    }
+    send(c,{kind:'welcome',slot,s:state,ack:sessions.get(slot).ack});
+    everyone({type:'note',text:'0'+(slot+1)+(resume?' 号已重连':' 号队员已加入')},slot);
+    publish();
+  },valid);
   c.on('open',()=>{
-    if(p!==peer||me!==0)return c.close();
-    slot=[1,2,3].find(i=>!lookup(i))??-1;
-    const reject=c.metadata?.build!==BUILD||c.label!==PROTO?'version':slot<0?'full':!available()||deadline?'busy':'';
-    if(reject){send(c,{kind:'reject',reason:reject});setTimeout(()=>c.close(),600);return}
-    links.set(slot,c);state.members.push(member(slot));resetGate();
-    send(c,{kind:'welcome',slot,s:state});
-    everyone({type:'note',text:'0'+(slot+1)+' 号队员已加入'},slot);publish();
+    if(!valid())return dispose(c);
+    if(c.metadata?.build!==BUILD||c.label!==PROTO)return reject('version');
+    send(c,{kind:'challenge',room:roomId});
   });
-  listen(c,d=>{if(p===peer&&links.get(slot)===c)receive(slot,d)});
-  const gone=()=>{if(p===peer)drop(slot,c)};
+  const gone=()=>{clearTimeout(expire);if(p===peer&&slot>0)reserve(slot,c)};
   c.on('error',gone);c.on('close',gone);
 }
+function recover(c){
+  if(me<1||con!==c||!peer)return;
+  con=null;pendingDial=0;dispose(c);
+  if(!expires){
+    expires=now()+GRACE;dialCount=0;
+    state.remaining=-1;
+    const m=lookup(me);
+    if(m){m.active=false;m.ready=false;m.away=true}
+    frame=null;dirty=true;
+    post({type:'note',text:'连接中断，正在自动重连'});
+    status('正在重连，保留原来的队员位置…');
+  }
+  scheduleDial();
+}
+function scheduleDial(immediate=false){
+  if(!reconnecting()||con)return;
+  if(now()>=expires)return terminate();
+  clearTimeout(redial);
+  const p=peer;
+  const delay=immediate?60:Math.min(3800,380*2**Math.min(4,dialCount))+Math.random()*190;
+  redial=setTimeout(()=>{
+    if(p!==peer||con||!reconnecting())return;
+    if(now()>=expires)return terminate();
+    if(p.destroyed){restartGuest(p);return}
+    if(!p.open||p.disconnected||!navigator.onLine){scheduleDial();return}
+    dialCount++;guestConnection(p,joinCode);
+  },delay);
+}
+function applyState(s){
+  if(s.launch>state.launch){post({type:'deploy'});frame=null}
+  if(s.epoch!==state.epoch)frame=null;
+  state=s;dirty=true;render();
+}
 function guestConnection(p,code){
-  const c=con=p.connect(PREFIX+code,{label:PROTO,metadata:{build:BUILD},reliable:true,serialization:'raw'});
-  if(!c)return end('无法发起连接，请重新加入');
-  listen(c,d=>{
-    if(p!==peer||con!==c)return;
-    if(d.kind==='reject')return end(rejection[d.reason]||'加入失败');
-    if(d.kind==='welcome'&&busy&&validState(d.s)&&d.s.code===code&&index(d.slot,4)&&d.slot>0&&d.s.members.some(m=>m.slot===d.slot)){
-      me=d.slot;state=d.s;busy=false;clearTimeout(timeout);dirty=true;status('');return;
+  let c;
+  try{c=p.connect(PREFIX+code,{label:PROTO,metadata:{build:BUILD},reliable:true,serialization:'raw'})}
+  catch(_){}
+  if(!c){
+    if(me>0)return scheduleDial();
+    return end('无法发起连接，请重新加入');
+  }
+  con=c;pendingDial=now()+7000;
+  let welcomed=false;
+  const valid=()=>p===peer&&c===con;
+  attachChannel(c,d=>{
+    if(d.kind==='reject')return end(Object.hasOwn(rejection,d.reason)?rejection[d.reason]:'加入失败');
+    if(d.kind==='bye')return end('队长已解散小队，已切换为单人');
+    if(!welcomed&&d.kind==='challenge'&&tokenOK(d.room)){
+      if(roomId&&roomId!==d.room)return end(rejection.expired);
+      roomId=d.room;
+      send(c,{kind:'join',room:roomId,ticket,resume:connectedBefore});return;
     }
-    if(me<1)return;
-    if(d.kind==='state'&&validState(d.s)&&d.s.code===state.code&&d.s.launch>=state.launch&&d.s.launch<=state.launch+1){
+    if(!welcomed&&d.kind==='welcome'&&validState(d.s)&&d.s.code===code&&index(d.slot,4)&&d.slot>0&&d.s.members.some(m=>m.slot===d.slot)){
+      const resume=connectedBefore;
+      if(resume&&(d.slot!==me||d.s.launch<state.launch||d.s.launch>state.launch+1))return end(rejection.expired);
+      welcomed=true;connectedBefore=true;me=d.slot;expires=0;pendingDial=0;busy=false;
+      clearTimeout(timeout);clearTimeout(redial);acknowledge(d.ack);
+      if(resume){
+        counts.recovered++;
+        applyState(d.s);
+        resendAt=now()+1500;
+        for(const msg of journal.values())send(c,msg);
+        send(c,{kind:'catchup'});
+        post({type:'note',text:'连接已恢复，已回到原小队'});
+        poseStamp='';poseDue=0;
+      }else{state=d.s;dirty=true}
+      status('');return;
+    }
+    if(!welcomed||me<1)return;
+    if(d.kind==='ack'){acknowledge(d.n);return}
+    if(d.kind==='state'&&validState(d.s)&&d.s.code===state.code&&d.s.rev>=state.rev&&d.s.launch>=state.launch&&d.s.launch<=state.launch+1){
       if(!d.s.members.some(m=>m.slot===me))return end('你已离开小队');
-      if(d.s.launch>state.launch){post({type:'deploy'});frame=null}
-      state=d.s;dirty=true;render();
+      applyState(d.s);
     }else if(d.launch===state.launch){
-      if(d.kind==='world'&&worldOK(d.a))frame=d.a;
-      if(d.kind==='event'&&d.e){
-        const e=d.e;
-        if(e.type==='box'&&index(e.key,500)&&validLeft(e.left)&&index(e.owner+1,5))post(e);
-        if(e.type==='occupied'&&index(e.key,500))post(e);
-        if(e.type==='note'&&typeof e.text==='string'&&e.text.length<=48)post(e);
-        if(e.type==='foot'&&index(e.slot,4)&&finite(e.r,60)&&typeof e.steel==='boolean')post(e);
-        if(e.type==='pulse'&&index(e.slot,4)&&index(e.sample,22))post(e);
-        if(e.type==='ping'&&index(e.slot,4))post(e);
-        if(e.type==='hit'&&index(e.id,96)&&index(e.amount,501)&&index(e.slot,4)&&finite(e.stun,4)&&finite(e.reveal,5))post(e);
-        if(e.type==='strike'&&index(e.id,96)&&index(e.part,7))post(e);
+      if(d.kind==='world'&&d.epoch===state.epoch&&worldOK(d.a))frame=d.a;
+      if(d.kind==='event'&&d.e)guestEvent(d.e);
+    }
+  },valid);
+  const lost=()=>{
+    if(!valid())return;
+    if(me>0)recover(c);
+    else end('直连失败，请检查房号与网络');
+  };
+  c.on('close',lost);c.on('error',lost);
+}
+
+// Signalling and gameplay have separate lifetimes. A temporary outage of
+// the directory must not close a working direct channel.
+let signalAt=0,signalWait=1000;
+function reconnectDirectory(p){
+  if(peer!==p||p.destroyed||!p.disconnected||!navigator.onLine||now()<signalAt)return;
+  signalAt=now()+signalWait;signalWait=Math.min(signalWait*2,10000);
+  try{p.reconnect()}catch(_){}
+}
+function connectPeer(id){
+  const p=peer=new Peer(id,{host:'0.peerjs.com',secure:true,port:443,debug:0,
+    config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}});
+  p.on('open',()=>{
+    if(peer!==p)return;
+    signalAt=0;signalWait=1000;
+    if(!busy){
+      if(reconnecting())scheduleDial(true);else status('');
+      return;
+    }
+    if(joinCode){guestConnection(p,joinCode);return}
+    me=0;state=blank();state.code=id.slice(PREFIX.length);state.members=[member(0)];state.map=localMap;
+    roomId=token();busy=false;clearTimeout(timeout);dirty=true;status('');
+  });
+  p.on('connection',c=>hostConnection(p,c));
+  p.on('error',e=>{
+    if(p!==peer)return;
+    if(busy){
+      if(e.type==='unavailable-id'&&!joinCode&&dialCount++<2){
+        peer=null;p.destroy();createPeer();return;
       }
+      if(e.type==='network'&&p.disconnected&&!p.destroyed)return;
+      return end(e.type==='peer-unavailable'?'未找到房间，请核对房号':e.type==='unavailable-id'?'房号已被占用，请重新建队':'无法直连，请检查网络后重试');
+    }
+    if(me>0&&reconnecting()&&e.type==='peer-unavailable'&&con){recover(con);return}
+    if(p.destroyed){
+      if(me>0)recover(con);
+      else status('房间服务连接中断，正在尝试恢复');
     }
   });
-  const lost=()=>{if(p===peer)end(me<0?'直连失败，请检查房号与网络':'队长已断开，当前行动转为单人')};
-  c.on('close',lost);c.on('error',lost);
+  p.on('disconnected',()=>{
+    if(p!==peer||p.destroyed)return;
+    if(!busy&&!reconnecting())status('房间服务恢复中，已连接的队友可继续行动');
+    signalAt=now()+signalWait;
+  });
+}
+function createPeer(){
+  const id=joinCode?'b4-guest-'+token():PREFIX+String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+  try{connectPeer(id)}catch(_){end('无法连接组队服务')}
+}
+function restartGuest(p){
+  if(p!==peer||!reconnecting())return;
+  peer=null;p.destroy();createPeer();
 }
 function begin(code=''){
   if(busy||me!==-1)return;
   if(code&&!validCode(code))return status('请输入六位房号');
   if(!window.RTCPeerConnection||!window.Peer)return status('此浏览器不支持网页联机');
-  busy=true;status(code?'正在连接队长…':'正在创建小队…');
-  const own=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
-  let p;
-  try{p=peer=new Peer(code?undefined:PREFIX+own,{host:'0.peerjs.com',secure:true,port:443,debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}})}
-  catch(_){return end('无法连接组队服务')}
-  timeout=setTimeout(()=>{if(peer===p&&busy)end('连接超时，请检查房号或更换网络后重试')},21000);
-  p.on('open',()=>{
-    if(p!==peer)return;
-    if(!busy){status('');return}
-    if(code){guestConnection(p,code);return}
-    me=0;state=blank();state.code=own;state.members=[member(0)];state.map=localMap;
-    busy=false;clearTimeout(timeout);dirty=true;status('');
-  });
-  p.on('connection',c=>hostConnection(p,c));
-  p.on('error',e=>{
-    if(peer!==p)return;
-    if(busy)return end(e.type==='peer-unavailable'?'未找到房间，请核对房号或让队长重新建队':e.type==='unavailable-id'?'房号已被占用，请重新建队':'无法直连，请检查网络后重试');
-    if(p.destroyed)end('连接已中断，已转为单人');
-  });
-  p.on('disconnected',()=>{
-    if(p!==peer||p.destroyed)return;
-    if(!busy)status('邀请服务暂时断开，已有连接仍可用');
-    clearTimeout(retry);
-    retry=setTimeout(()=>{if(p===peer&&!p.destroyed&&p.disconnected){try{p.reconnect()}catch(_){}}},3000);
-  });
+  busy=true;joinCode=code;ticket=token();signalAt=0;signalWait=1000;
+  status(code?'正在连接队长…':'正在创建小队…');
+  timeout=setTimeout(()=>{if(busy)end('连接超时，请检查房号或更换网络后重试')},21000);
+  heartbeat=setInterval(maintain,950);
+  createPeer();
 }
-window.addEventListener('pagehide',()=>end());
-
+function maintain(){
+  if(!peer)return;
+  const time=now();
+  if(peer.disconnected)reconnectDirectory(peer);
+  if(panel?.isConnected)render();
+  if(me===0){
+    for(const [i,s] of sessions){
+      const c=links.get(i);
+      if(!c){
+        if(s.until&&s.until<=time)removeMember(i,'重连超时，已离队');
+        continue;
+      }
+      const t=transport.get(c);
+      if(!t||time-t.last>LIVENESS)reserve(i,c);
+      else send(c,{kind:'ping',when:time});
+    }
+    if(lastRead&&time-lastRead>1600){
+      // No requestAnimationFrame in a suspended tab. Keep forwarding
+      // active players' poses and stop scheduling the host as simulator.
+      const m=lookup(0);
+      m.active=false;m.ready=false;
+      hostStep();publish(true);
+    }
+    if(peer.destroyed&&time>signalAt){
+      signalAt=time+5000;
+      try{connectPeer(PREFIX+state.code)}catch(_){}
+    }
+  }else if(me>0){
+    if(reconnecting()){
+      if(time>=expires)return terminate();
+      if(con&&pendingDial&&time>=pendingDial)recover(con);
+    }else if(con){
+      const t=transport.get(con);
+      if(!t||time-t.last>LIVENESS)recover(con);
+      else{
+        send(con,{kind:'ping',when:time});
+        if(journal.size&&time>=resendAt){
+          resendAt=time+1800;
+          for(const msg of journal.values())send(con,msg);
+        }
+      }
+    }
+  }
+}
+document.addEventListener('visibilitychange',()=>{
+  if(me<0)return;
+  if(document.hidden&&lastPose)submitPose({...lastPose,active:false},true);
+  if(!document.hidden){poseDue=0;maintain();if(reconnecting())scheduleDial(true)}
+});
+window.addEventListener('online',()=>{
+  signalAt=0;
+  if(peer)reconnectDirectory(peer);
+  if(reconnecting())scheduleDial(true);
+});
+window.addEventListener('pagehide',()=>end('',true));
 
 // The panel is created only when T is pressed. Joining is an explicit action,
 // including when a link contains a room number.
@@ -398,7 +754,7 @@ function setupPanel(){
   $s('join-form').onsubmit=e=>{e.preventDefault();begin($s('input').value.trim())};
   $s('input').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')};
   $s('cancel').onclick=()=>end('已取消连接');
-  $s('leave').onclick=()=>end(me===0?'小队已解散':'已离开小队');
+  $s('leave').onclick=()=>end(me===0?'小队已解散':'已离开小队',true);
   $s('copy').onclick=async()=>{
     try{
       await navigator.clipboard.writeText(location.origin+location.pathname+'#team='+state.code);
@@ -414,8 +770,10 @@ function setupPanel(){
 }
 function render(){
   if(!panel?.isConnected)return;
-  const list=state.members.map(m=>[m.slot,m.phase,m.ready,m.loaded,m.down,m.exit]);
-  const key=JSON.stringify([busy,notice,me,state.code,state.map,list]);
+  const list=state.members.map(m=>[m.slot,m.phase,m.ready,m.loaded,m.down,m.exit,m.away]);
+  const path=me===0?null:transport.get(con);
+  const delays=[0,1,2,3].map(i=>me===0?transport.get(links.get(i))?.rtt:i===0?path?.rtt:null);
+  const key=JSON.stringify([busy,notice,me,state.code,state.map,list,delays]);
   if(signature===key)return;
   signature=key;
   $s('entry').hidden=me>=0;$s('roster').hidden=me<0;
@@ -424,7 +782,7 @@ function render(){
   $s('cancel').hidden=!busy;
   if(me<0)return;
   $s('number').textContent=state.code;$s('map').textContent=routeName(state.map);
-  $s('size').textContent=state.members.length+' 人已连接';
+  $s('size').textContent=state.members.filter(m=>!m.away).length+' 人已连接';
   $s('leave').textContent=me===0?'解散小队':'离开小队';
   const touch=matchMedia('(pointer:coarse)').matches;
   $s('how').textContent=(me===0?(touch?'你是队长，点击地图选区。':'你是队长，按 M 选图。'):'跟随队长选择的地图。')+(touch?'全员在传送环点「出发」。':'全员在传送环按 F 就位。')+'行动期间队长请保持页面开启。';
@@ -432,8 +790,9 @@ function render(){
   for(let i=0;i<4;i++){
     const m=lookup(i),row=document.createElement('div');
     row.className='member'+(m?'':' away');
-    const text=!m?'空位':m.phase==='transit'?'传送中':m.phase==='field'?(m.down?'倒地':m.exit?'撤离中':'行动中'):m.ready?(m.loaded?'已就位':'加载地图'):'整备中';
-    row.innerHTML='<b>0'+(i+1)+'</b><div>'+(!m?'等待加入':i===0?'队长':'队员')+(i===me?'　·　我':'')+'</div><span>'+text+'</span>';
+    const text=!m?'空位':m.away?'正在重连':m.phase==='transit'?'传送中':m.phase==='field'?(m.down?'倒地':m.exit?'撤离中':'行动中'):m.ready?(m.loaded?'已就位':'加载地图'):'整备中';
+    const latency=m&&!m.away&&delays[i]>=0&&delays[i]!=null?delays[i]+' ms　':'';
+    row.innerHTML='<b>0'+(i+1)+'</b><div>'+(!m?'等待加入':i===0?'队长':'队员')+(i===me?'　·　我':'')+'</div><span>'+latency+text+'</span>';
     $s('people').append(row);
   }
 }
@@ -454,16 +813,19 @@ window.B4Squad={
   command(op,raw){act(op,JSON.parse(raw))},
   read(raw){
     if(raw&&me>=0){
-      const d=JSON.parse(raw);act('pose',d);
-      if(me===0){hostStep();publish(true)}
+      lastRead=now();submitPose(JSON.parse(raw))
     }
     if(!dirty&&!events.length&&!frame)return '';
+    const out=JSON.stringify({me,s:state,events,frame,changed:dirty,recovering:reconnecting()});
     dirty=false;
-    const out=JSON.stringify({me,s:state,events,frame});
     events=[];frame=null;
     return out;
   },
-  inspect(){return JSON.stringify({me,s:state,network:con?.open||links.size>0,transport:'WebRTC'})}
+  inspect(){
+    const paths=(me===0?[...links.values()]:con?[con]:[]).map(c=>transport.get(c));
+    return JSON.stringify({me,s:state,network:!!((con?.open&&!reconnecting())||links.size),transport:'WebRTC',
+      retrying:reconnecting(),unconfirmed:journal.size,paths:paths.map(t=>({fast:t?.fast?.readyState==='open',rtt:t?.rtt})),counts});
+  }
 };
 })();
 
@@ -517,7 +879,7 @@ function restoreLanes(raw){
  return raw.subarray(0,data.byteLength);
 }
 
-const manifest={"engine":[["7eced2fb834b1477bf17b27f3c46222c919726bf2268e0f1213ad03b95653d42",3500000,3500000,"x",37695054,37695054,"cca8bc7c462d348aaa3f318aecf3281d99bf219e182256412711b24f0d086d80"],["7838b5205394665512071c93e490e0014cffaaf66d7795e62ef6f5cd4c1f3fe2",2767820,2767820,"x"]],"bag00":[["8eccd3e97bd7013bac7aab829c33add506b6f237e9d9f13de6081aa0839f0361",35560,35560,"x",353740,353688,"13bc8b312217ba0aee35faeb53414e8b261299ebea5a3bc225635556b18d254a"]],"bag01":[["a6b405b1d93fa25c68f455ff3c8b30cb0e00f1d437a08d30c9a2f0d3fec0dfe3",51608,51608,"x",593458,593384,"a2a478ff74ea3d38f80b18af7a9b28b1939c61367a817198a46184e92debc6d2"]],"bag02":[["7ca982e43512f239c17829db8c5d0a96fb784fab1ab496f3b52db8a2ccc79b19",58728,58728,"x",763815,763752,"e5b73ad5d1e1de4c093729d29c3c7f5ca205e8ef786acd46f04b3674c3abaf30"]],"bag03":[["5c3f52bc9a54bec7ef796b629c8175c5831f62eb63c03372696e54f59f86b73f",35132,35132,"x",354097,354056,"1b285033283b08607ff28e14d916d81a88cb9a353b83c14e3f2f443c640eb227"]],"bag04":[["7804a68907b7d9be7a183551f579d80d47dea9f5406ba0440809f195bb7d7142",52656,52656,"x",609804,609752,"ceaeb7e5ebc43512c569aad8831d26836fc7984794f4d5324d3e0aaefa718e24"]],"bag05":[["b994eae58105a51ea8ea5f3eb6d930e2aab3f41e7adec9649a7b4c1f54bf4f68",57924,57924,"x",767580,767528,"fe10e2736d37b01c1ceb42c2f24ca9107062e84f00542a71d336e64df1eb5bab"]],"bag06":[["4088c21ec50ab90a032742e58158bad2b038d7d7ea5191ffdd01bb992605247e",49164,49164,"x",560999,560936,"603f443768e4d5521d882128369a093cd0193b5bb8e02c43704d7b3101a4c10d"]],"bag07":[["e66d4d76d410dc09380f4067dcfb15359b5835c7306eccce44ab49ccb8726773",53880,53880,"x",611842,611768,"ea2707ec5c05e8ac4894ee7ce2d767162edfe99fbcbbf4662ab1788046905af3"]],"bag08":[["cb926ae1834ae57cce8ccdd9514de5d2344c26047a948d8abad9487a1401e7ad",69440,69440,"x",903485,903400,"16a55ba8bc94140365c349c137bd0bdf819e8d891da5c961bbc8147383a2611a"]],"bag09":[["8d0f5238cfbbd471bfcab0205e00ff8c2b614ff8d9101f0cce84adfcd928ec09",53224,53224,"x",584759,584696,"1c2f1beedfea63b476181092f5e4045659e041f60331f58290d308a40a36d521"]],"bag10":[["85b462e6d4834724843a88541c319bb42925316cb6a6d43f7a757ee00056899e",53088,53088,"x",626551,626488,"fda960ae290800012d6ebc1f10bd3523a8b60c6164555b9378ab2c36280c9ded"]],"bag11":[["c7c4cfe9dbecc4b15b3ee5295c281399d5fb9dcbd1ecfff2d08c63cc16bb9c08",72108,72108,"x",943293,943208,"9dcf64367c712d64badba917d8630d71200e1e0899b8d5830ac759bfa5f1f77e"]],"bag12":[["713c6e32c1e9618948395e4583b56e4c1bd1ae53abaae998082a5e5739d4a446",51564,51564,"x",590039,589976,"916451623733dae0b2050abdc9a9cedf2769bac1cce561781fab9a8cc89bc72d"]],"bag13":[["bf176a89d9e1a5480723d5e4cd2927271ecd38388f42261521e88a665cd9a157",52052,52052,"x",608951,608888,"5a3a046dbb1a05915ce89850649147861927d037564eb43550a1e67ce8cf9c27"]],"bag14":[["fb00455d59f051bf5c83a8086bb62f1f9001b1290beda07af089822f9ca699f4",69608,69608,"x",940109,940024,"94c837e70e99df860dabf67bf6990d4219525f17e72c9e011559404cf395ded6"]],"bag15":[["1284ff47cd02823e8b62e5398944bee15d21f0a8bd0416a5bd5bb749ea8843b0",53256,53256,"x",596146,596072,"d2404e852d5146c9f2617284fea78927047a3c4dcd4a5d4d3b6fbf3703981eeb"]],"bag16":[["42d0aea8663869740c5b9a71f691d9db1ef1ae417a9fe538ea5d9f484f4f2fa7",53408,53408,"x",626140,626088,"956e5547c48de18e8625fbfc8281aad3c5c157fd5635949989de5a27da26aca8"]],"bag17":[["a1ddce6bad82a56e8838d889bb166a00a87f3816d8ebc8d4afc1e50cba57eb39",70860,70860,"x",949085,949000,"1146f30fb0dba728324301ac10a97dc18eb329af6a953d00e106bf7e4f01a8d3"]],"boot":[["2b62d38f6e290288fe42bd2468eda18be04937b771e0f7752af1dd0797f507de",1714552,1714552,"x",1861552,1861552,"362409e882975051be8fd2c26e6cda671ad69cfedb8705c43569e5a9e097e554"]],"charts":[["c0f8eb04108d46e0897b8953d29ff8eaac689e52f97ca7e880198a1d2746c779",1523412,1445566,"g"]],"corridor":[["fecc3787baadc8cbe0eb0fb95415627537f5dfb378b20cf481d34f636b60e936",1885884,1885884,"x",9206013,9204784,"fb4604fed5bd2003c54c681c9f362407d3fdb8159c3e13a27f1e33cc72036a02"]],"field":[["7bf2e08263f9094436d2e128ef000de36336148824cb57e7f8e9300c4bcf532c",2270256,2270256,"x",6292436,6292436,"634a0921200b91aa4715598ec72ded1f9aaf6be29bd57983893fef9551da7658"]],"hall":[["64bd3c120327ae5085fb9bd5aae09918f74fe55deeada4836bc725db9d2222bd",3500000,3500000,"x",110288618,110279040,"75f0478660bcb662ae2100d8081163a94fa34ea7e7e7b3946c5991c112d3fe12"],["084381c2bccab74d744b7dd1ce93f57f5d90be7a830ab088e5cd8ec515f7206a",3500000,3500000,"x"],["a9fcd4d15401200c232ed68a232aeb9a63da94a537051d974bc6630db6f402d4",3500000,3500000,"x"],["9568f49030f2596a7d4a67cd1939dca63b43f95a1e42efd445140ce401c2f4ec",3500000,3500000,"x"],["b0d9768ce599f5064586dead41da5ac741940e2ac1161e941f2cb2c45f3a35f4",3500000,3500000,"x"],["67e3e285abab54f059cf72e9858998a15635ccfe7477b8a9078fd77ece7fc812",3500000,3500000,"x"],["901d7138334beab1296a1592b1d707908eb15772e33ed5c204ffebe23091a882",3500000,3500000,"x"],["165c52f787a45b156f17b5573dda90769d94a768efd1fb6550526fbab4df474f",3500000,3500000,"x"],["87919508c3e7f2b7d0b9b4425632e2b9e2de3e6934da2707ec809f7f3df1d2c2",3500000,3500000,"x"],["0f903f2b386c5b5785ff90008e8a737d0a6d7051697c0ab58238b1a2d389931d",3500000,3500000,"x"],["84c5b6e1baaa9a0b77cb62322d70cd18f7047ed20298ca427da49cfa1e782a78",3500000,3500000,"x"],["c66304aafc5694998e029d9726097f7a60ccb3507c9c3ccb2cdc7444acfcfa6e",3500000,3500000,"x"],["f8d77e9aac57f97f4643001bf39fb2aa8a57e8bcc5769dba4de341f62f38b780",3372632,3372632,"x"]],"look00":[["b48d3f6693216724167bae742837fa4fb7fc267d77f42f5024690c90c7d4c25c",2606820,2606820,"x",2834200,2834104,"1bbef7abd055c6426a950b3132afb32a1377c76a0cc704a420b55a00ad28783a"]],"look01":[["5d0eff5f87bedf1561d6f52bec5a85ed4eb7f6f9b93f93081e38e7e7fb259252",2225528,2225528,"x",2376840,2376744,"28acfb72be129a2938e97d3b14c1e73861c389d5af87fa113b63637da8ab3025"]],"look02":[["a8671cbc8c7dbb056c9f2e99cfe41ae5e8bee6169bbab4038b0644cadd575db9",1257264,1257264,"x",1549324,1549272,"d3efdcb8acc57fcf3505054688d9b84c29be1dd200c0e40b2b1f6e108ab978e1"]],"look04":[["a7ea15b46681d267f73b392e4293649e09fb181eb226a04989471d088d8cd53d",39344,39344,"x",343757,343672,"7be49fadbd048d4cccac7872171984e57f68e606fa31e7a6317303e17d0dc3b0"]],"look05":[["9a5269b2dd5d856caaea96ccc9d3a1027089c8205dd6a5f4aae65ecd1b3e6b2c",2330544,2330544,"x",2630802,2630728,"14ec6a86c5aba20b39a528368899c6807783351be2dfac02135b07e21832efe7"]],"look07":[["f410b873b179fd78dc9df81cd020ddd1c166692cb361be8999cfbb9ad5565e4c",3427036,3427036,"x",3660839,3660776,"df63c090c6ab78add2db405060aac899c72a4d84a11652b08dfc0172a1203c96"]],"look08":[["2d0351e4bc1778d5559dae392db5dd78e3fd48c8bf2f576c3e5ebd04f0904c06",2440664,2440664,"x",2716829,2716744,"c3f6fb95dc9c0e61aaa17a1d8764b4a2f9f6321bc77a11d6ec1029cb1c6cf79a"]],"look09":[["a30962d7b1bf9dd8cf839556ff8f85262d9ba70be1cd88a965a5e431fbeaaa39",218468,218468,"x",830418,830344,"d774fdee9ca0f0b00c513a1c87107597b84db89dba90cfc1eee8919bc6d21035"]],"look10":[["5ce00dd2cf315406b9d8e3d69c64c53e85fdfba6267fc38116665e76714b741b",2092636,2092636,"x",2313885,2313800,"f1bc3529802de0b004ccfff58d77261aae46cd1a204ba991d6908871a18849fa"]],"look11":[["55ea2535f603ba100130bb4178d24d2b0ebf1bc894bf093c7cafa526f57abd00",1417384,1417384,"x",1684541,1684456,"647c3681212eaace794bce338e830035c72bcffd60c712f8d426f7f3623f1163"]],"look12":[["b8c2ddd90c258cf1ba9afa3d9502f84f68b37a4ae185aedaaf63029ccf27f020",521700,521700,"x",748237,748152,"5eff2a166d2e4a5f39a29a8e80b7cbc3937054d6385caa793f9c0f7ebb8c293f"]],"look13":[["4c1fd68b7a7374c8356ac48a1b07b176f2d95d602ff7dbb62ef71df6f3d8fa75",2672028,2672028,"x",3051623,3051560,"eb62053ccd86888c1e34373baee3e0123b78f20eb87f0537f3485837d7f31a7f"]],"look14":[["39315c6d25d8bb2307bc82ad7baf74dc416a7130f69e8bf985f98d5491999ba6",2748824,2748824,"x",3043745,3043704,"b0c50cbee087119da4e5924b9caa10bc1f519b68ecb00caccb42ce398d78d794"]],"look15":[["52f96521ba1228abec17c14ebfb993f8ee5d75f439181b2ee692a671398dab2a",2247920,2247920,"x",2687699,2687592,"4d969a351ea63d03d50d39d0f8e707a489c0c0789dc1c918f0bdc21b514a4f69"]],"look16":[["556889bb4b31999edfcc81b02143bdd4663344e16834e20de24ef2d45a8860e3",2449876,2449876,"x",2764701,2764616,"a30316860e4a47c4c03b23b220e6ac16934afa5802c85b3087ad8ddd2f0c656a"]],"look17":[["a9ae5477305a68d535d1ca93ea8a56e3d6953cd9af688d1cdb83b63403d58014",122844,122844,"x",453229,453144,"d6ba042bcf9a09ce3ce9fd1328eb052fbf30b2604575d8514f330fd4bbbf0c0d"]],"look18":[["f8306299e769dc5d8a9100f1a4b41f00f00afe369b33fa1f415f7ec7ebd789f6",3372368,3372368,"x",4437658,4437496,"0b8d36d271675b613c571a99df4169bd4228ccd2e1b7cbf29a7e4b688d72a904"]],"look19":[["9cf1c702c8d0938256e48a2b1f3a46011e1338806b2a72a3e679df8d26205e04",1028020,1028020,"x",1729948,1729896,"953ff93c883270e5cfeb3dcd3a8565af169b84e2adecfc1f21e2ce69d3340c65"]],"look20":[["76c75fd504d700ccc266a64fcc54aa233565123d0dfca016d8da0087a7fa2f59",2619728,2619728,"x",3258931,3258824,"a27a141517f62bb8a4f528767486afd7ba3058dd400c7f4a3d432f0dc42634b9"]],"look21":[["e18265091ebcff43a51baf893a7530f072416f87152ab458386f9c177b17b198",2229344,2229344,"x",2321766,2321736,"25882290ac6131012019f012b1aefa33cc0a75014818d3316c10e62d512c448e"]],"plate0":[["692963525e26e63d043f327fd322ad43604f7381f3b930ecc21ebf790826c626",444400,439096,"g"]],"plate1":[["74ba1bfde37305b79e2534ec0bb4750e06caaf2974b263199a398ac43fd87b48",452176,447266,"g"]],"plate2":[["1d63b6455608616cf8994299b68e2a0413bfade3eb2e79ab39e09e0f0d93a00d",461616,456845,"g"]],"plate3":[["1066d4c0253e501923df598e3e076488105f513e52df7e6b3c48c3bada1efc20",450944,445204,"g"]],"plate4":[["1d2b5ed747020345ab50634bf338d564c592d1d85fd3f53093e0b6da5e48f905",471760,471760,"r"]],"plate5":[["8c4687a38fbdf539b3990709800a217e223da735c6c54b8296558cf43562542e",431088,426030,"g"]],"pool":[["aa606c196e698446e5f28d0319ae7f5f5088b367a64ba0d61346c6d586c7706b",3500000,3500000,"x",13939948,13938400,"3b884f184985e9833113259d7d7278a6f5f6309fdc1de2c1c9a45b1744425260"],["36d4a20a04a0636050dec87f7fda477b72d379df8ba6629861a4190de2aa654d",1416332,1416332,"x"]],"radio":[["121d011370102fdc8108c51ca966f9998d2fd310bf28d8edb31682df016eedb0",4881280,4674466,"g"]],"ruck0":[["eb08ae1c50950d013a30338c572b1286229e27b177499bca5a682513d61a41aa",273116,270077,"g"]],"ruck1":[["a788b9bf10ef302ffa3b8c102a2fb073795d1cb3b797c729482b9ca9eda7d0c1",265436,261868,"g"]],"ruck2":[["3f435fe4ce454e04e92047bc6e1fedb7aa1f59478fed566c71cdeaa88a1c7dcd",269036,266052,"g"]],"ruck3":[["3e8b2dbb1654d175a747eb7fc3de943e487d4f6ece64b9afa16cddcb21d65e3e",261612,258233,"g"]],"ruck4":[["c6d73f61fb607fc99784d346e1234ecd6606c7dabc2b45939b0b77c112e54b9a",269340,269340,"r"]],"ruck5":[["ffdd349a4fb7812b6b33eeafdc0cec27a303e90ffc45150d31a287e26cf8e9f4",253340,250165,"g"]],"vest00":[["3e1f92614d32df18110fb3744389b4e208956f30bc372f2bf4c71d35a3cb2cdf",231616,231616,"x",1381983,1381876,"c81c28305dbac76e93b48b4321b6a46101e684c5fa3d4db9a87034d041e3c29e"]],"vest01":[["6297f6fed9f49d67ae906e3f2b56904c691365725574320943bba5a2daa56473",247496,247496,"x",1313578,1313460,"aceda9351c454afd56fc1eb381a257e714a99d9d29767ecd7ac20cd5830b21bd"]],"vest02":[["7f8ce0c07cc317489e00e98841cb1498fe96f88d75a90f95475ec3df1328b130",319720,319720,"x",1580000,1579860,"ae56c42dcae05bdd889dae31d8a2959db1c1b1f0e4bddde57f9bfdf7da37b781"]],"vest03":[["9c5610b6ac59d7e8a6806f6a2f777467bed3c6b1366cfbc01cfb07c6e01884c7",244260,244260,"x",1494144,1494004,"c9bd7a6b21f5d8dfe62eb4b68ec5713adaf4002ba4babd116157f15ee039bb1b"]],"vest04":[["7c75a096059e33786cd3450ac7be44164683ad3c082a9c2d9797eb6da846a2a6",269692,269692,"x",1424180,1424084,"cf15e107a8e4414da63768d591c64c0c8daf3e00847a588f4f4d52cf016bb5b2"]],"vest05":[["65762b8147d097fea51ce7c3457e47a9ca20f8353de4916ceb1a87c3fb126413",336408,336408,"x",1667743,1667636,"ef458b43f865e025cffb5b9fdd52bbdb4ebe6ac277951a997e37bc2289dacc73"]],"vest06":[["13d65f5af8cea4cf3204c93c4116841c607bbb72f239b5d2217c14d447969669",249524,249524,"x",1438336,1438196,"df9fb108fe5836f430a4a90e25137e86adc87226c68296c06e58bac9f55112dd"]],"vest07":[["acbf81c0a13dd1859a348a4f7c0104ff12706345d39ceea0640f8def12830aa6",250980,250980,"x",1336271,1336164,"0b7b7f2ad811ccd28339304df50ada0ed5dcfd73200cb2fead65c0d469bfc88e"]],"vest08":[["ee3cdb2c7346a8c6722fd97962e0123fd1c95c44379ede41e988a8f87624fb4b",322040,322040,"x",1605914,1605796,"ef4fef12cb0eefcdd054c53fed06b91a740dd810a6e2e0903b378c9f042ecc68"]],"vest09":[["fb1f69bb45724d87e6c4e7a4863b32df88dff1971db1a88e5d52c4f970243b57",237744,237744,"x",1450571,1450420,"874faf94602bb279dbc4e258a2ab244fd778cc6518336357c5b5e53b00b37775"]],"vest10":[["f2cf96dc4117018075fc3cbcd009338c1bb3a582c639eaba1ee07fb78ec645bf",285052,285052,"x",1451178,1451060,"028eaf98ca4764f16bd2ea862c8dc8535350d5990c379a11507b47f8faf9d9ca"]],"vest11":[["ea8c6d7c65f2663af8521179a19175291c87fa124d569482cfdfa9e5ba847dba",334520,334520,"x",1657818,1657700,"9f42ed91fafea05a417a22093f1a629821c4422d0401fb8981ad89fb1f41d696"]],"vest12":[["d41cfad55514113d2d3364064db3e0197e5cd6821f9527670e20119396cf0581",260568,260568,"x",1535445,1535316,"eeaaf0bdf6e4c75a1f2cc64934ee36ac8aeb308f864a8285d41a01356ca39fb0"]],"vest13":[["f6b26e72d8de07a0cef4b01e3c237fb56e1e032c50659af1609d27c83b7f6225",322136,322136,"x",1620826,1620708,"a8a719bdbac0c137509d6df9ad18c7d06dad4003a543f8ab8e3a700f99a19ceb"]],"vest14":[["f76a7e57b231545ffe12dc2d5b8f8ff483a3b852a5cd4ac687998fa9b1aff11e",359420,359420,"x",1802586,1802468,"09b54ee3c9de0b0cd53402f241bc9cc14fd0d1ee77d1e0f8166868dba8d6f28a"]],"vest15":[["91edf2acc75ba564952f9a45468f4052b2498a44f4004da12160e410860d9b69",262876,262876,"x",1546613,1546484,"ffa71eb9bab27f0f48fb781ba91811ce15c14468ea5b819e904b10564e4ffb6d"]],"vest16":[["2e424338a9c5b4fb8c77352d7ceec472090f7727c3aec145f910db9a53619697",295592,295592,"x",1507514,1507396,"ee07ae3b1c55dbfbf9a60d9e7738aaea689424ed0a5e9bf87b4553cd28548a5d"]],"vest17":[["f57c60783e61348348b9ce204ed7b9e0c15c87efd074924b861c4c063b0576ae",336064,336064,"x",1709333,1709204,"5aa3918a4ee7895a02dee13138791c67b8f7b86503bc54514aea37ade2579681"]]}, config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1861552,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const manifest={"engine":[["7eced2fb834b1477bf17b27f3c46222c919726bf2268e0f1213ad03b95653d42",3500000,3500000,"x",37695054,37695054,"cca8bc7c462d348aaa3f318aecf3281d99bf219e182256412711b24f0d086d80"],["7838b5205394665512071c93e490e0014cffaaf66d7795e62ef6f5cd4c1f3fe2",2767820,2767820,"x"]],"bag00":[["8eccd3e97bd7013bac7aab829c33add506b6f237e9d9f13de6081aa0839f0361",35560,35560,"x",353740,353688,"13bc8b312217ba0aee35faeb53414e8b261299ebea5a3bc225635556b18d254a"]],"bag01":[["a6b405b1d93fa25c68f455ff3c8b30cb0e00f1d437a08d30c9a2f0d3fec0dfe3",51608,51608,"x",593458,593384,"a2a478ff74ea3d38f80b18af7a9b28b1939c61367a817198a46184e92debc6d2"]],"bag02":[["7ca982e43512f239c17829db8c5d0a96fb784fab1ab496f3b52db8a2ccc79b19",58728,58728,"x",763815,763752,"e5b73ad5d1e1de4c093729d29c3c7f5ca205e8ef786acd46f04b3674c3abaf30"]],"bag03":[["5c3f52bc9a54bec7ef796b629c8175c5831f62eb63c03372696e54f59f86b73f",35132,35132,"x",354097,354056,"1b285033283b08607ff28e14d916d81a88cb9a353b83c14e3f2f443c640eb227"]],"bag04":[["7804a68907b7d9be7a183551f579d80d47dea9f5406ba0440809f195bb7d7142",52656,52656,"x",609804,609752,"ceaeb7e5ebc43512c569aad8831d26836fc7984794f4d5324d3e0aaefa718e24"]],"bag05":[["b994eae58105a51ea8ea5f3eb6d930e2aab3f41e7adec9649a7b4c1f54bf4f68",57924,57924,"x",767580,767528,"fe10e2736d37b01c1ceb42c2f24ca9107062e84f00542a71d336e64df1eb5bab"]],"bag06":[["4088c21ec50ab90a032742e58158bad2b038d7d7ea5191ffdd01bb992605247e",49164,49164,"x",560999,560936,"603f443768e4d5521d882128369a093cd0193b5bb8e02c43704d7b3101a4c10d"]],"bag07":[["e66d4d76d410dc09380f4067dcfb15359b5835c7306eccce44ab49ccb8726773",53880,53880,"x",611842,611768,"ea2707ec5c05e8ac4894ee7ce2d767162edfe99fbcbbf4662ab1788046905af3"]],"bag08":[["cb926ae1834ae57cce8ccdd9514de5d2344c26047a948d8abad9487a1401e7ad",69440,69440,"x",903485,903400,"16a55ba8bc94140365c349c137bd0bdf819e8d891da5c961bbc8147383a2611a"]],"bag09":[["8d0f5238cfbbd471bfcab0205e00ff8c2b614ff8d9101f0cce84adfcd928ec09",53224,53224,"x",584759,584696,"1c2f1beedfea63b476181092f5e4045659e041f60331f58290d308a40a36d521"]],"bag10":[["85b462e6d4834724843a88541c319bb42925316cb6a6d43f7a757ee00056899e",53088,53088,"x",626551,626488,"fda960ae290800012d6ebc1f10bd3523a8b60c6164555b9378ab2c36280c9ded"]],"bag11":[["c7c4cfe9dbecc4b15b3ee5295c281399d5fb9dcbd1ecfff2d08c63cc16bb9c08",72108,72108,"x",943293,943208,"9dcf64367c712d64badba917d8630d71200e1e0899b8d5830ac759bfa5f1f77e"]],"bag12":[["713c6e32c1e9618948395e4583b56e4c1bd1ae53abaae998082a5e5739d4a446",51564,51564,"x",590039,589976,"916451623733dae0b2050abdc9a9cedf2769bac1cce561781fab9a8cc89bc72d"]],"bag13":[["bf176a89d9e1a5480723d5e4cd2927271ecd38388f42261521e88a665cd9a157",52052,52052,"x",608951,608888,"5a3a046dbb1a05915ce89850649147861927d037564eb43550a1e67ce8cf9c27"]],"bag14":[["fb00455d59f051bf5c83a8086bb62f1f9001b1290beda07af089822f9ca699f4",69608,69608,"x",940109,940024,"94c837e70e99df860dabf67bf6990d4219525f17e72c9e011559404cf395ded6"]],"bag15":[["1284ff47cd02823e8b62e5398944bee15d21f0a8bd0416a5bd5bb749ea8843b0",53256,53256,"x",596146,596072,"d2404e852d5146c9f2617284fea78927047a3c4dcd4a5d4d3b6fbf3703981eeb"]],"bag16":[["42d0aea8663869740c5b9a71f691d9db1ef1ae417a9fe538ea5d9f484f4f2fa7",53408,53408,"x",626140,626088,"956e5547c48de18e8625fbfc8281aad3c5c157fd5635949989de5a27da26aca8"]],"bag17":[["a1ddce6bad82a56e8838d889bb166a00a87f3816d8ebc8d4afc1e50cba57eb39",70860,70860,"x",949085,949000,"1146f30fb0dba728324301ac10a97dc18eb329af6a953d00e106bf7e4f01a8d3"]],"boot":[["115b43872080e7f6798333ec5a9279f8da562ca7f40257f70cfb72b1a36fccca",1716096,1716096,"x",1863168,1863168,"76c0193e4df24e47d2c54e420ee577f1bc588060fa6cf8fbb3da96fca35d8209"]],"charts":[["c0f8eb04108d46e0897b8953d29ff8eaac689e52f97ca7e880198a1d2746c779",1523412,1445566,"g"]],"corridor":[["fecc3787baadc8cbe0eb0fb95415627537f5dfb378b20cf481d34f636b60e936",1885884,1885884,"x",9206013,9204784,"fb4604fed5bd2003c54c681c9f362407d3fdb8159c3e13a27f1e33cc72036a02"]],"field":[["7bf2e08263f9094436d2e128ef000de36336148824cb57e7f8e9300c4bcf532c",2270256,2270256,"x",6292436,6292436,"634a0921200b91aa4715598ec72ded1f9aaf6be29bd57983893fef9551da7658"]],"hall":[["64bd3c120327ae5085fb9bd5aae09918f74fe55deeada4836bc725db9d2222bd",3500000,3500000,"x",110288618,110279040,"75f0478660bcb662ae2100d8081163a94fa34ea7e7e7b3946c5991c112d3fe12"],["084381c2bccab74d744b7dd1ce93f57f5d90be7a830ab088e5cd8ec515f7206a",3500000,3500000,"x"],["a9fcd4d15401200c232ed68a232aeb9a63da94a537051d974bc6630db6f402d4",3500000,3500000,"x"],["9568f49030f2596a7d4a67cd1939dca63b43f95a1e42efd445140ce401c2f4ec",3500000,3500000,"x"],["b0d9768ce599f5064586dead41da5ac741940e2ac1161e941f2cb2c45f3a35f4",3500000,3500000,"x"],["67e3e285abab54f059cf72e9858998a15635ccfe7477b8a9078fd77ece7fc812",3500000,3500000,"x"],["901d7138334beab1296a1592b1d707908eb15772e33ed5c204ffebe23091a882",3500000,3500000,"x"],["165c52f787a45b156f17b5573dda90769d94a768efd1fb6550526fbab4df474f",3500000,3500000,"x"],["87919508c3e7f2b7d0b9b4425632e2b9e2de3e6934da2707ec809f7f3df1d2c2",3500000,3500000,"x"],["0f903f2b386c5b5785ff90008e8a737d0a6d7051697c0ab58238b1a2d389931d",3500000,3500000,"x"],["84c5b6e1baaa9a0b77cb62322d70cd18f7047ed20298ca427da49cfa1e782a78",3500000,3500000,"x"],["c66304aafc5694998e029d9726097f7a60ccb3507c9c3ccb2cdc7444acfcfa6e",3500000,3500000,"x"],["f8d77e9aac57f97f4643001bf39fb2aa8a57e8bcc5769dba4de341f62f38b780",3372632,3372632,"x"]],"look00":[["b48d3f6693216724167bae742837fa4fb7fc267d77f42f5024690c90c7d4c25c",2606820,2606820,"x",2834200,2834104,"1bbef7abd055c6426a950b3132afb32a1377c76a0cc704a420b55a00ad28783a"]],"look01":[["5d0eff5f87bedf1561d6f52bec5a85ed4eb7f6f9b93f93081e38e7e7fb259252",2225528,2225528,"x",2376840,2376744,"28acfb72be129a2938e97d3b14c1e73861c389d5af87fa113b63637da8ab3025"]],"look02":[["a8671cbc8c7dbb056c9f2e99cfe41ae5e8bee6169bbab4038b0644cadd575db9",1257264,1257264,"x",1549324,1549272,"d3efdcb8acc57fcf3505054688d9b84c29be1dd200c0e40b2b1f6e108ab978e1"]],"look04":[["a7ea15b46681d267f73b392e4293649e09fb181eb226a04989471d088d8cd53d",39344,39344,"x",343757,343672,"7be49fadbd048d4cccac7872171984e57f68e606fa31e7a6317303e17d0dc3b0"]],"look05":[["9a5269b2dd5d856caaea96ccc9d3a1027089c8205dd6a5f4aae65ecd1b3e6b2c",2330544,2330544,"x",2630802,2630728,"14ec6a86c5aba20b39a528368899c6807783351be2dfac02135b07e21832efe7"]],"look07":[["f410b873b179fd78dc9df81cd020ddd1c166692cb361be8999cfbb9ad5565e4c",3427036,3427036,"x",3660839,3660776,"df63c090c6ab78add2db405060aac899c72a4d84a11652b08dfc0172a1203c96"]],"look08":[["2d0351e4bc1778d5559dae392db5dd78e3fd48c8bf2f576c3e5ebd04f0904c06",2440664,2440664,"x",2716829,2716744,"c3f6fb95dc9c0e61aaa17a1d8764b4a2f9f6321bc77a11d6ec1029cb1c6cf79a"]],"look09":[["a30962d7b1bf9dd8cf839556ff8f85262d9ba70be1cd88a965a5e431fbeaaa39",218468,218468,"x",830418,830344,"d774fdee9ca0f0b00c513a1c87107597b84db89dba90cfc1eee8919bc6d21035"]],"look10":[["5ce00dd2cf315406b9d8e3d69c64c53e85fdfba6267fc38116665e76714b741b",2092636,2092636,"x",2313885,2313800,"f1bc3529802de0b004ccfff58d77261aae46cd1a204ba991d6908871a18849fa"]],"look11":[["55ea2535f603ba100130bb4178d24d2b0ebf1bc894bf093c7cafa526f57abd00",1417384,1417384,"x",1684541,1684456,"647c3681212eaace794bce338e830035c72bcffd60c712f8d426f7f3623f1163"]],"look12":[["b8c2ddd90c258cf1ba9afa3d9502f84f68b37a4ae185aedaaf63029ccf27f020",521700,521700,"x",748237,748152,"5eff2a166d2e4a5f39a29a8e80b7cbc3937054d6385caa793f9c0f7ebb8c293f"]],"look13":[["4c1fd68b7a7374c8356ac48a1b07b176f2d95d602ff7dbb62ef71df6f3d8fa75",2672028,2672028,"x",3051623,3051560,"eb62053ccd86888c1e34373baee3e0123b78f20eb87f0537f3485837d7f31a7f"]],"look14":[["39315c6d25d8bb2307bc82ad7baf74dc416a7130f69e8bf985f98d5491999ba6",2748824,2748824,"x",3043745,3043704,"b0c50cbee087119da4e5924b9caa10bc1f519b68ecb00caccb42ce398d78d794"]],"look15":[["52f96521ba1228abec17c14ebfb993f8ee5d75f439181b2ee692a671398dab2a",2247920,2247920,"x",2687699,2687592,"4d969a351ea63d03d50d39d0f8e707a489c0c0789dc1c918f0bdc21b514a4f69"]],"look16":[["556889bb4b31999edfcc81b02143bdd4663344e16834e20de24ef2d45a8860e3",2449876,2449876,"x",2764701,2764616,"a30316860e4a47c4c03b23b220e6ac16934afa5802c85b3087ad8ddd2f0c656a"]],"look17":[["a9ae5477305a68d535d1ca93ea8a56e3d6953cd9af688d1cdb83b63403d58014",122844,122844,"x",453229,453144,"d6ba042bcf9a09ce3ce9fd1328eb052fbf30b2604575d8514f330fd4bbbf0c0d"]],"look18":[["f8306299e769dc5d8a9100f1a4b41f00f00afe369b33fa1f415f7ec7ebd789f6",3372368,3372368,"x",4437658,4437496,"0b8d36d271675b613c571a99df4169bd4228ccd2e1b7cbf29a7e4b688d72a904"]],"look19":[["9cf1c702c8d0938256e48a2b1f3a46011e1338806b2a72a3e679df8d26205e04",1028020,1028020,"x",1729948,1729896,"953ff93c883270e5cfeb3dcd3a8565af169b84e2adecfc1f21e2ce69d3340c65"]],"look20":[["76c75fd504d700ccc266a64fcc54aa233565123d0dfca016d8da0087a7fa2f59",2619728,2619728,"x",3258931,3258824,"a27a141517f62bb8a4f528767486afd7ba3058dd400c7f4a3d432f0dc42634b9"]],"look21":[["e18265091ebcff43a51baf893a7530f072416f87152ab458386f9c177b17b198",2229344,2229344,"x",2321766,2321736,"25882290ac6131012019f012b1aefa33cc0a75014818d3316c10e62d512c448e"]],"plate0":[["692963525e26e63d043f327fd322ad43604f7381f3b930ecc21ebf790826c626",444400,439096,"g"]],"plate1":[["74ba1bfde37305b79e2534ec0bb4750e06caaf2974b263199a398ac43fd87b48",452176,447266,"g"]],"plate2":[["1d63b6455608616cf8994299b68e2a0413bfade3eb2e79ab39e09e0f0d93a00d",461616,456845,"g"]],"plate3":[["1066d4c0253e501923df598e3e076488105f513e52df7e6b3c48c3bada1efc20",450944,445204,"g"]],"plate4":[["1d2b5ed747020345ab50634bf338d564c592d1d85fd3f53093e0b6da5e48f905",471760,471760,"r"]],"plate5":[["8c4687a38fbdf539b3990709800a217e223da735c6c54b8296558cf43562542e",431088,426030,"g"]],"pool":[["aa606c196e698446e5f28d0319ae7f5f5088b367a64ba0d61346c6d586c7706b",3500000,3500000,"x",13939948,13938400,"3b884f184985e9833113259d7d7278a6f5f6309fdc1de2c1c9a45b1744425260"],["36d4a20a04a0636050dec87f7fda477b72d379df8ba6629861a4190de2aa654d",1416332,1416332,"x"]],"radio":[["121d011370102fdc8108c51ca966f9998d2fd310bf28d8edb31682df016eedb0",4881280,4674466,"g"]],"ruck0":[["eb08ae1c50950d013a30338c572b1286229e27b177499bca5a682513d61a41aa",273116,270077,"g"]],"ruck1":[["a788b9bf10ef302ffa3b8c102a2fb073795d1cb3b797c729482b9ca9eda7d0c1",265436,261868,"g"]],"ruck2":[["3f435fe4ce454e04e92047bc6e1fedb7aa1f59478fed566c71cdeaa88a1c7dcd",269036,266052,"g"]],"ruck3":[["3e8b2dbb1654d175a747eb7fc3de943e487d4f6ece64b9afa16cddcb21d65e3e",261612,258233,"g"]],"ruck4":[["c6d73f61fb607fc99784d346e1234ecd6606c7dabc2b45939b0b77c112e54b9a",269340,269340,"r"]],"ruck5":[["ffdd349a4fb7812b6b33eeafdc0cec27a303e90ffc45150d31a287e26cf8e9f4",253340,250165,"g"]],"vest00":[["3e1f92614d32df18110fb3744389b4e208956f30bc372f2bf4c71d35a3cb2cdf",231616,231616,"x",1381983,1381876,"c81c28305dbac76e93b48b4321b6a46101e684c5fa3d4db9a87034d041e3c29e"]],"vest01":[["6297f6fed9f49d67ae906e3f2b56904c691365725574320943bba5a2daa56473",247496,247496,"x",1313578,1313460,"aceda9351c454afd56fc1eb381a257e714a99d9d29767ecd7ac20cd5830b21bd"]],"vest02":[["7f8ce0c07cc317489e00e98841cb1498fe96f88d75a90f95475ec3df1328b130",319720,319720,"x",1580000,1579860,"ae56c42dcae05bdd889dae31d8a2959db1c1b1f0e4bddde57f9bfdf7da37b781"]],"vest03":[["9c5610b6ac59d7e8a6806f6a2f777467bed3c6b1366cfbc01cfb07c6e01884c7",244260,244260,"x",1494144,1494004,"c9bd7a6b21f5d8dfe62eb4b68ec5713adaf4002ba4babd116157f15ee039bb1b"]],"vest04":[["7c75a096059e33786cd3450ac7be44164683ad3c082a9c2d9797eb6da846a2a6",269692,269692,"x",1424180,1424084,"cf15e107a8e4414da63768d591c64c0c8daf3e00847a588f4f4d52cf016bb5b2"]],"vest05":[["65762b8147d097fea51ce7c3457e47a9ca20f8353de4916ceb1a87c3fb126413",336408,336408,"x",1667743,1667636,"ef458b43f865e025cffb5b9fdd52bbdb4ebe6ac277951a997e37bc2289dacc73"]],"vest06":[["13d65f5af8cea4cf3204c93c4116841c607bbb72f239b5d2217c14d447969669",249524,249524,"x",1438336,1438196,"df9fb108fe5836f430a4a90e25137e86adc87226c68296c06e58bac9f55112dd"]],"vest07":[["acbf81c0a13dd1859a348a4f7c0104ff12706345d39ceea0640f8def12830aa6",250980,250980,"x",1336271,1336164,"0b7b7f2ad811ccd28339304df50ada0ed5dcfd73200cb2fead65c0d469bfc88e"]],"vest08":[["ee3cdb2c7346a8c6722fd97962e0123fd1c95c44379ede41e988a8f87624fb4b",322040,322040,"x",1605914,1605796,"ef4fef12cb0eefcdd054c53fed06b91a740dd810a6e2e0903b378c9f042ecc68"]],"vest09":[["fb1f69bb45724d87e6c4e7a4863b32df88dff1971db1a88e5d52c4f970243b57",237744,237744,"x",1450571,1450420,"874faf94602bb279dbc4e258a2ab244fd778cc6518336357c5b5e53b00b37775"]],"vest10":[["f2cf96dc4117018075fc3cbcd009338c1bb3a582c639eaba1ee07fb78ec645bf",285052,285052,"x",1451178,1451060,"028eaf98ca4764f16bd2ea862c8dc8535350d5990c379a11507b47f8faf9d9ca"]],"vest11":[["ea8c6d7c65f2663af8521179a19175291c87fa124d569482cfdfa9e5ba847dba",334520,334520,"x",1657818,1657700,"9f42ed91fafea05a417a22093f1a629821c4422d0401fb8981ad89fb1f41d696"]],"vest12":[["d41cfad55514113d2d3364064db3e0197e5cd6821f9527670e20119396cf0581",260568,260568,"x",1535445,1535316,"eeaaf0bdf6e4c75a1f2cc64934ee36ac8aeb308f864a8285d41a01356ca39fb0"]],"vest13":[["f6b26e72d8de07a0cef4b01e3c237fb56e1e032c50659af1609d27c83b7f6225",322136,322136,"x",1620826,1620708,"a8a719bdbac0c137509d6df9ad18c7d06dad4003a543f8ab8e3a700f99a19ceb"]],"vest14":[["f76a7e57b231545ffe12dc2d5b8f8ff483a3b852a5cd4ac687998fa9b1aff11e",359420,359420,"x",1802586,1802468,"09b54ee3c9de0b0cd53402f241bc9cc14fd0d1ee77d1e0f8166868dba8d6f28a"]],"vest15":[["91edf2acc75ba564952f9a45468f4052b2498a44f4004da12160e410860d9b69",262876,262876,"x",1546613,1546484,"ffa71eb9bab27f0f48fb781ba91811ce15c14468ea5b819e904b10564e4ffb6d"]],"vest16":[["2e424338a9c5b4fb8c77352d7ceec472090f7727c3aec145f910db9a53619697",295592,295592,"x",1507514,1507396,"ee07ae3b1c55dbfbf9a60d9e7738aaea689424ed0a5e9bf87b4553cd28548a5d"]],"vest17":[["f57c60783e61348348b9ce204ed7b9e0c15c87efd074924b861c4c063b0576ae",336064,336064,"x",1709333,1709204,"5aa3918a4ee7895a02dee13138791c67b8f7b86503bc54514aea37ade2579681"]]}, config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1863168,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 // Check once during startup. An in-progress sortie is never reloaded.
 async function newerRelease(){
  const here=new URL(location.href);
@@ -529,9 +891,9 @@ async function newerRelease(){
   const res=await fetch(marker,{cache:'no-store',signal:controller.signal,credentials:'omit',redirect:'error'});
   if(!res.ok)return false;
   const latest=await res.json();
-  if(!latest||!Number.isSafeInteger(latest.build)||latest.build<=1797251513||
+  if(!latest||!Number.isSafeInteger(latest.build)||latest.build<=1797252393||
      typeof latest.version!=='string'||!/^[0-9a-f]{12}$/.test(latest.version)||
-     latest.version==='d2aa906bbcec'||latest.version===here.searchParams.get('v'))return false;
+     latest.version==='2dea7a9ffa66'||latest.version===here.searchParams.get('v'))return false;
   here.searchParams.set('v',latest.version);
   location.replace(here.href);
   return true;
