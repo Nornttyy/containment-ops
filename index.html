@@ -15,7 +15,7 @@ body{color:#e9eee7;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-se
 #canvas{display:block;outline:0;border:0}
 #loading{position:fixed;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,6vh,75px) 7.5vw;background:#101617;overflow:hidden}
 #loading:before,#loading:after{content:"";position:absolute;inset:0;z-index:-1}
-#loading:before{background:url("./pool.jpg?v=33e90085bf4a") center center/cover;filter:contrast(1.35) saturate(.65) brightness(.77)}
+#loading:before{background:url("./pool.jpg?v=2a3e80d6c607") center center/cover;filter:contrast(1.35) saturate(.65) brightness(.77)}
 #loading:after{background:repeating-linear-gradient(0deg,#00000019 0px 1px,transparent 1px 3px),linear-gradient(90deg,#02090bf7 0%,#030b0f99 34%,transparent 79%),linear-gradient(0deg,#020608ed 0%,#05101444 41%,#09111218 68%,#0e1418a8 100%)}
 header,footer,#readout,.meter{display:flex;align-items:center;justify-content:space-between}
 small,header,footer,.eyebrow,.meter{font:600 clamp(11px,1vw,14px)/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.11em}
@@ -40,7 +40,7 @@ button{margin-top:12px;background:#f4ebda;color:#171813;padding:10px 30px;font-w
 </head>
 <body>
 <canvas id="canvas" tabindex="0" aria-label="收容行动游戏画面"></canvas>
-<main id="loading" data-release="33e90085bf4a">
+<main id="loading" data-release="2a3e80d6c607">
   <header><b>04 &nbsp; / &nbsp; 地下转运站</b><span>CAM 04 &nbsp; / &nbsp; P-01</span></header>
   <section>
     <div class="eyebrow">CONTAINMENT OPS</div>
@@ -72,7 +72,7 @@ button{margin-top:12px;background:#f4ebda;color:#171813;padding:10px 30px;font-w
 // operator runs the encounter until they return, then hands it to a survivor.
 (()=>{
 'use strict';
-const BUILD='33e90085bf4a', PREFIX='containment-04-v2-', PROTO='co-op-v4';
+const BUILD='2a3e80d6c607', PREFIX='containment-04-v2-', PROTO='co-op-v5';
 const validCode=v=>typeof v==='string'&&/^[1-9]\d{5}$/.test(v);
 const routeName=k=>k==='pool'?'P-01  池核':k==='level0'?'L-00  后室':'等待队长选图';
 const routeOK=v=>v==='pool'||v==='level0';
@@ -81,8 +81,8 @@ const coords=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(x=>finite(x,360));
 const index=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
 const posOK=p=>p&&finite(p.x)&&finite(p.y,150)&&finite(p.z)&&finite(p.yaw,7);
 const pos=p=>({x:p.x,y:p.y,z:p.z,yaw:p.yaw,low:!!p.low,down:!!p.down,light:!!p.light,exit:!!p.exit,active:!!p.active});
-const blank=()=>({rev:0,epoch:0,code:'',map:'',members:[],remaining:-1,launch:0,sim:-1,tape:-1,sealed:true,doors:0});
-const member=slot=>({slot,away:false,phase:'hub',ready:false,loaded:false,pad:slot,x:0,y:0,z:12,yaw:0,low:false,down:false,light:false,exit:false,active:false});
+const blank=()=>({leader:0,term:0,rev:0,epoch:0,code:'',map:'',members:[],remaining:-1,launch:0,sim:-1,tape:-1,sealed:true,doors:0});
+const member=slot=>({slot,node:'',proof:'',ack:0,away:false,phase:'hub',ready:false,loaded:false,pad:slot,x:0,y:0,z:12,yaw:0,low:false,down:false,light:false,exit:false,active:false});
 let state=blank(),me=-1,con=null,peer=null,links=new Map(),deadline=0,timeout=0;
 let events=[],frame=null,dirty=false,localMap='',busy=false,notice='',panel=null,signature='',invited=location.hash.slice(1).match(/^team=(\d{6})$/)?.[1]||'';
 const boxes=new Map(), leases=new Map(),heard=new Map();
@@ -118,9 +118,9 @@ let heartbeat=0,redial=0,expires=0,dialCount=0,connectedBefore=false;
 let pendingDial=0,lastRead=0,lastTeam='',lastReliable='',lastFull=0,poseStamp='',poseDue=0;
 let lastCommit=0,resendAt=0;
 let counts={recovered:0,stale:0,skipped:0,fast:0};
-const reconnecting=()=>me>0&&expires>0;
-const stateStamp=()=>JSON.stringify([state.map,state.launch,state.sim,state.sealed,state.doors,state.tape,state.remaining>=0,
-  state.members.map(m=>[m.slot,m.phase,m.ready,m.loaded,m.away,m.active,m.down,m.exit])]);
+const reconnecting=()=>follower()&&expires>0;
+const stateStamp=()=>JSON.stringify([state.leader,state.term,state.map,state.launch,state.sim,state.sealed,state.doors,state.tape,state.remaining>=0,
+  state.members.map(m=>[m.slot,m.ack,m.phase,m.ready,m.loaded,m.away,m.active,m.down,m.exit])]);
 function attachChannel(c,accept,valid){
   const t={c,last:now(),cost:0,at:now(),fast:null,tx:0,rx:{pose:0,state:0,world:0},next:{},rtt:-1};
   transport.set(c,t);
@@ -187,10 +187,10 @@ function sendAll(d,skip=-1,replaceable=false){
   for(const [i,c] of links)if(i!==skip)send(c,d,replaceable);
 }
 function event(i,e){
-  if(i===0)post(e);else send(links.get(i),{kind:'event',launch:state.launch,e});
+  if(i===me)post(e);else send(links.get(i),{kind:'event',launch:state.launch,e});
 }
 function everyone(e,skip=-1){
-  if(skip!==0)post(e);
+  if(skip!==me)post(e);
   sendAll({kind:'event',launch:state.launch,e},skip,effects.has(e.type));
 }
 function publish(motion=false){
@@ -209,10 +209,10 @@ function submitPose(d,force=false){
   lastPose=d;
   const pose=document.hidden?{...d,active:false}:d;
   const time=now();
-  if(me===0){
-    receive(0,{op:'pose',data:pose,launch:state.launch});
+  if(owner()){
+    receive(me,{op:'pose',data:pose,launch:state.launch});
     hostStep();publish(true);
-  }else if(me>0&&!reconnecting()){
+  }else if(follower()&&!reconnecting()){
     const key=JSON.stringify(pose);
     if(!force&&key===poseStamp&&time<poseDue)return;
     if(send(con,{op:'pose',launch:state.launch,data:pose},!force)){
@@ -228,7 +228,7 @@ function resetGate(){
 function hostStep(){
   const ms=state.members;
   const now=performance.now();
-  for(const m of ms)if(m.slot&&now-(heard.get(m.slot)||0)>2400){m.ready=false;m.active=false}
+  for(const m of ms)if(m.slot!==me&&now-(heard.get(m.slot)||0)>2400){m.ready=false;m.active=false}
   elect();
   const all=ms.length>=2&&routeOK(state.map)&&ms.every(m=>m.phase==='hub'&&m.ready&&m.loaded&&m.active&&!m.away&&onRing(m));
   if(!all){deadline=0;state.remaining=-1;return}
@@ -279,7 +279,7 @@ function receive(i,msg){
     }
     return;
   }
-  if(op==='route'&&i===0&&available()&&routeOK(d.map)){
+  if(op==='route'&&i===state.leader&&available()&&routeOK(d.map)){
     resetGate();state.map=d.map;
     for(const a of state.members)a.loaded=false;
     publish();return;
@@ -293,7 +293,7 @@ function receive(i,msg){
     publish();return;
   }
   if(op==='back'&&m.phase!=='hub'){
-    release(i);Object.assign(m,member(i));elect();resetGate();publish();return;
+    release(i);Object.assign(m,member(i),{node:m.node,proof:m.proof,ack:m.ack});elect();resetGate();publish();return;
   }
   if(op==='arrive'&&m.phase==='transit'&&d.map===state.map&&posOK(d)){
     Object.assign(m,pos(d));m.phase='field';elect();publish();
@@ -324,7 +324,7 @@ function receive(i,msg){
     if((op==='store'||op==='unlock')&&leases.get(k)===i){
       if(isSubset(d.left,boxes.get(k)))boxes.set(k,d.left);
       if(op==='unlock')leases.delete(k);
-      everyone({type:'box',key:k,left:boxes.get(k),owner:leases.get(k)??-1},op==='store'?i:-1);
+      everyone({type:'box',key:k,left:boxes.get(k),owner:leases.get(k)??-1,mirrorOnly:op==='store'});
       return;
     }
   }
@@ -336,7 +336,7 @@ function receive(i,msg){
   }
   if(op==='world'&&state.sim===i&&msg.epoch===state.epoch&&worldOK(d.actors)){
     lastWorld=d.actors;
-    if(i!==0)frame=d.actors;
+    if(i!==me)frame=d.actors;
     sendAll({kind:'world',launch:state.launch,epoch:state.epoch,a:d.actors},i,true);
   }else if(op==='hit'&&i!==state.sim&&state.sim>=0&&index(d.id,96)&&index(d.amount,501)){
     event(state.sim,{type:'hit',id:d.id,amount:d.amount,slot:i,stun:finite(d.stun,4)?d.stun:0,reveal:finite(d.reveal,5)?d.reveal:0});
@@ -347,8 +347,8 @@ function receive(i,msg){
 function act(op,data={}){
   if(op==='pose'){submitPose(data,true);return}
   const msg={op,data,launch:state.launch,epoch:state.epoch};
-  if(me===0){receive(0,msg);return}
-  if(me<1)return;
+  if(owner()){receive(me,msg);return}
+  if(!follower())return;
   if(reconnecting()&&!['back','unlock','store','door'].includes(op))return;
   if(durable.has(op)){
     if(journal.size>128)return terminate();
@@ -359,12 +359,12 @@ function act(op,data={}){
   if(!reconnecting())send(con,msg,op==='world'||effects.has(op));
 }
 function validState(s){
-  return s&&index(s.rev,1e9)&&index(s.epoch,1e9)&&validCode(s.code)&&(s.map===''||routeOK(s.map))&&Array.isArray(s.members)&&s.members.length>=1&&s.members.length<=4&&
-   s.members.every(m=>posOK(m)&&index(m.slot,4)&&index(m.pad,4)&&['hub','transit','field'].includes(m.phase)&&['ready','loaded','active','away','low','light','down','exit'].every(k=>typeof m[k]==='boolean'))&&
-   s.members[0].slot===0&&new Set(s.members.map(m=>m.slot)).size===s.members.length&&index(s.launch,1000000)&&finite(s.remaining,4)&&index(s.sim+1,5)&&index(s.tape+1,5)&&typeof s.sealed==='boolean'&&index(s.doors,16);
+  return s&&index(s.term,1e9)&&index(s.leader,4)&&index(s.rev,1e9)&&index(s.epoch,1e9)&&validCode(s.code)&&(s.map===''||routeOK(s.map))&&Array.isArray(s.members)&&s.members.length>=1&&s.members.length<=4&&
+   s.members.every(m=>posOK(m)&&nodeOK(m.node)&&proofOK(m.proof)&&index(m.ack,1e9)&&index(m.slot,4)&&index(m.pad,4)&&['hub','transit','field'].includes(m.phase)&&['ready','loaded','active','away','low','light','down','exit'].every(k=>typeof m[k]==='boolean'))&&
+   s.members.some(m=>m.slot===s.leader)&&new Set(s.members.map(m=>m.slot)).size===s.members.length&&index(s.launch,1000000)&&finite(s.remaining,4)&&index(s.sim+1,5)&&index(s.tape+1,5)&&typeof s.sealed==='boolean'&&index(s.doors,16);
 }
 function guestEvent(e){
-  if(e.type==='box'&&index(e.key,500)&&validLeft(e.left)&&index(e.owner+1,5))post(e);
+  if(e.type==='box'&&index(e.key,500)&&validLeft(e.left)&&index(e.owner+1,5))backupInventory(e);
   if(e.type==='occupied'&&index(e.key,500))post(e);
   if(e.type==='note'&&typeof e.text==='string'&&e.text.length<=48)post(e);
   if(e.type==='foot'&&index(e.slot,4)&&finite(e.r,60)&&typeof e.steel==='boolean')post(e);
@@ -383,12 +383,13 @@ function dispose(c){
   if(t?.fast){t.fast.onmessage=null;t.fast.close();t.fast=null}
   try{c.close()}catch(_){}
 }
-function end(text='',graceful=false){
+function end(text='',graceful=false,pass=false){
   const old=peer,was=me>=0;
   if(graceful){
-    if(me===0)sendAll({kind:'bye'});
-    if(me>0)send(con,{kind:'bye'});
+    if(owner())sendAll({kind:'bye'});
+    if(follower())send(con,{kind:'bye'});
   }
+  shutdownBackup();
   clearTimeout(timeout);clearTimeout(redial);
   clearInterval(heartbeat);heartbeat=0;
   me=-1;peer=null;con=null;busy=false;links.clear();sessions.clear();heard.clear();deadline=0;
@@ -396,7 +397,7 @@ function end(text='',graceful=false){
   journal.clear();roomId='';ticket='';serial=0;joinCode='';lastPose=null;lastWorld=null;
   expires=0;pendingDial=0;dialCount=0;connectedBefore=false;lastCommit=0;
   lastRead=0;lastTeam='';lastReliable='';lastFull=0;poseStamp='';poseDue=0;
-  if(old){if(graceful)setTimeout(()=>old.destroy(),160);else old.destroy()}
+  if(old){if(graceful||pass)setTimeout(()=>old.destroy(),160);else old.destroy()}
   if(was&&text&&!panel?.isConnected)post({type:'note',text});
   status(text);
 }
@@ -412,7 +413,7 @@ function removeMember(i,text){
   everyone({type:'note',text:'0'+(i+1)+' 号队员'+text});publish();
 }
 function reserve(i,c){
-  if(!i||!c||links.get(i)!==c)return;
+  if(i===me||!c||links.get(i)!==c)return;
   const s=sessions.get(i),m=lookup(i);
   links.delete(i);heard.delete(i);dispose(c);
   if(!s||!m)return;
@@ -444,24 +445,37 @@ function hostMessage(i,c,d){
   if(!durable.has(d.op)){receive(i,d);return}
   const s=sessions.get(i);
   if(!Number.isSafeInteger(d.id)||d.id<=0)return;
-  if(d.id===s.ack+1){s.ack=d.id;receive(i,d)}
+  if(d.id===s.ack+1){
+    s.ack=d.id;lookup(i).ack=d.id;receive(i,d);
+    // Commit the monotonically increasing operation number to the standbys.
+    publish(true);
+  }
   send(c,{kind:'ack',n:s.ack});
 }
 const rejection={full:'小队已满',busy:'队伍已出发，请等行动结束',version:'游戏版本不同，双方请刷新网页',expired:'原队伍已结束，已切换为单人'};
 function hostConnection(p,c){
-  if(p!==peer||me!==0){dispose(c);return}
-  let slot=-1;
-  const valid=()=>p===peer&&me===0&&(slot===-1||links.get(slot)===c);
+  if(p!==peer||!owner()){dispose(c);return}
+  let slot=-1,processing=false;
+  const valid=()=>p===peer&&owner()&&(slot===-1||links.get(slot)===c);
   const reject=reason=>{
     slot=-2;send(c,{kind:'reject',reason});
     setTimeout(()=>dispose(c),450);
   };
   const expire=setTimeout(()=>{if(slot===-1)dispose(c)},11000);
-  attachChannel(c,d=>{
-    if(slot>0){hostMessage(slot,c,d);return}
-    if(slot!==-1||d.kind!=='join'||!tokenOK(d.ticket)||d.room!==roomId)return;
+  attachChannel(c,async d=>{
+    if(slot>=0){hostMessage(slot,c,d);return}
+    if(processing||slot!==-1||d.kind!=='join'||!tokenOK(d.ticket)||d.room!==roomId||!nodeOK(c.peer))return;
+    processing=true;
+    const proof=await sig(d.ticket);
+    if(!valid()||!c.open)return;
     clearTimeout(expire);
-    const existing=[...sessions].find(([,s])=>s.key===d.ticket);
+    if(d.resume&&retired&&retired.member.proof===proof&&!lookup(retired.member.slot)&&
+       retired.launch===state.launch&&now()<retired.until){
+      const m=retired.member;retired=null;m.ack=0;
+      state.members.push(m);
+      sessions.set(m.slot,{proof,ack:0,until:0});
+    }
+    const existing=[...sessions].find(([,s])=>s.proof===proof);
     const resume=!!existing;
     if(resume){
       const [n,s]=existing;
@@ -472,7 +486,7 @@ function hostConnection(p,c){
       if(old&&old!==c)dispose(old);
       s.until=0;
       const m=lookup(n);
-      m.away=false;m.active=false;m.loaded=false;m.ready=false;
+      m.node=c.peer;m.away=false;m.active=false;m.loaded=false;m.ready=false;
       heard.delete(n);
       if(deadline)resetGate();
       elect();
@@ -480,10 +494,12 @@ function hostConnection(p,c){
       if(d.resume)return reject('expired');
       if(state.members.length>=4)return reject('full');
       if(!available()||deadline)return reject('busy');
-      slot=[1,2,3].find(i=>!lookup(i));
-      links.set(slot,c);sessions.set(slot,{key:d.ticket,ack:0,until:0});
-      state.members.push(member(slot));resetGate();
+      slot=seats.find(i=>!lookup(i));
+      links.set(slot,c);sessions.set(slot,{proof,ack:0,until:0});
+      state.members.push({...member(slot),node:c.peer,proof});resetGate();
     }
+    drainedSince=0;releasedAt=seekAt=0;
+    state.members.sort((a,b)=>a.slot-b.slot);
     send(c,{kind:'welcome',slot,s:state,ack:sessions.get(slot).ack});
     everyone({type:'note',text:'0'+(slot+1)+(resume?' 号已重连':' 号队员已加入')},slot);
     publish();
@@ -493,11 +509,11 @@ function hostConnection(p,c){
     if(c.metadata?.build!==BUILD||c.label!==PROTO)return reject('version');
     send(c,{kind:'challenge',room:roomId});
   });
-  const gone=()=>{clearTimeout(expire);if(p===peer&&slot>0)reserve(slot,c)};
+  const gone=()=>{clearTimeout(expire);if(p===peer&&slot>=0)reserve(slot,c)};
   c.on('error',gone);c.on('close',gone);
 }
 function recover(c){
-  if(me<1||con!==c||!peer)return;
+  if(!follower()||con!==c||!peer)return;
   con=null;pendingDial=0;dispose(c);
   if(!expires){
     expires=now()+GRACE;dialCount=0;
@@ -506,35 +522,41 @@ function recover(c){
     if(m){m.active=false;m.ready=false;m.away=true}
     frame=null;dirty=true;
     post({type:'note',text:'连接中断，正在自动重连'});
-    status('正在重连，保留原来的队员位置…');
+    status('正在恢复小队连接…');beginVacancy();
   }
   scheduleDial();
 }
 function scheduleDial(immediate=false){
-  if(!reconnecting()||con)return;
+  if(!reconnecting()||con||probe)return;
   if(now()>=expires)return terminate();
   clearTimeout(redial);
   const p=peer;
   const delay=immediate?60:Math.min(3800,380*2**Math.min(4,dialCount))+Math.random()*190;
   redial=setTimeout(()=>{
-    if(p!==peer||con||!reconnecting())return;
+    if(p!==peer||con||probe||!reconnecting())return;
     if(now()>=expires)return terminate();
     if(p.destroyed){restartGuest(p);return}
     if(!p.open||p.disconnected||!navigator.onLine){scheduleDial();return}
-    dialCount++;guestConnection(p,joinCode);
+    dialCount++;findCaptain();
   },delay);
 }
 function applyState(s){
-  if(s.launch>state.launch){post({type:'deploy'});frame=null}
+  const switched=s.term!==state.term;
+  if(s.launch>state.launch){
+    post({type:'deploy'});frame=lastWorld=null;boxes.clear();leases.clear();
+  }
   if(s.epoch!==state.epoch)frame=null;
-  state=s;dirty=true;render();
+  const roster=switched||s.members.length!==state.members.length;
+  state=s;dirty=true;
+  if(roster)refreshStandby();
+  if(switched)leadNotice();else render();
 }
-function guestConnection(p,code){
+function guestConnection(p,code,node){
   let c;
-  try{c=p.connect(PREFIX+code,{label:PROTO,metadata:{build:BUILD},reliable:true,serialization:'raw'})}
+  try{c=p.connect(node,linkOptions(PROTO))}
   catch(_){}
   if(!c){
-    if(me>0)return scheduleDial();
+    if(follower())return scheduleDial();
     return end('无法发起连接，请重新加入');
   }
   con=c;pendingDial=now()+7000;
@@ -548,11 +570,12 @@ function guestConnection(p,code){
       roomId=d.room;
       send(c,{kind:'join',room:roomId,ticket,resume:connectedBefore});return;
     }
-    if(!welcomed&&d.kind==='welcome'&&validState(d.s)&&d.s.code===code&&index(d.slot,4)&&d.slot>0&&d.s.members.some(m=>m.slot===d.slot)){
-      const resume=connectedBefore;
-      if(resume&&(d.slot!==me||d.s.launch<state.launch||d.s.launch>state.launch+1))return end(rejection.expired);
+    if(!welcomed&&d.kind==='welcome'&&validState(d.s)&&d.s.code===code&&index(d.slot,4)&&d.slot!==d.s.leader&&d.s.members.some(m=>m.slot===d.slot&&m.node===nodeId)&&d.s.members.some(m=>m.slot===d.s.leader&&m.node===node)){
+      const resume=connectedBefore,switched=resume&&d.s.term>state.term;
+      if(resume&&(d.s.term<state.term||d.slot!==me||d.s.launch<state.launch||d.s.launch>state.launch+1))return end(rejection.expired);
       welcomed=true;connectedBefore=true;me=d.slot;expires=0;pendingDial=0;busy=false;
       clearTimeout(timeout);clearTimeout(redial);acknowledge(d.ack);
+      vacancy=null;offlineAt=0;electionAt=0;clearAddress();
       if(resume){
         counts.recovered++;
         applyState(d.s);
@@ -562,21 +585,13 @@ function guestConnection(p,code){
         post({type:'note',text:'连接已恢复，已回到原小队'});
         poseStamp='';poseDue=0;
       }else{state=d.s;dirty=true}
-      status('');return;
+      refreshStandby();if(!switched)status('');return;
     }
-    if(!welcomed||me<1)return;
-    if(d.kind==='ack'){acknowledge(d.n);return}
-    if(d.kind==='state'&&validState(d.s)&&d.s.code===state.code&&d.s.rev>=state.rev&&d.s.launch>=state.launch&&d.s.launch<=state.launch+1){
-      if(!d.s.members.some(m=>m.slot===me))return end('你已离开小队');
-      applyState(d.s);
-    }else if(d.launch===state.launch){
-      if(d.kind==='world'&&d.epoch===state.epoch&&worldOK(d.a))frame=d.a;
-      if(d.kind==='event'&&d.e)guestEvent(d.e);
-    }
+    if(welcomed)guestPacket(c,d);
   },valid);
   const lost=()=>{
     if(!valid())return;
-    if(me>0)recover(c);
+    if(follower())recover(c);
     else end('直连失败，请检查房号与网络');
   };
   c.on('close',lost);c.on('error',lost);
@@ -600,13 +615,27 @@ function connectPeer(id){
       if(reconnecting())scheduleDial(true);else status('');
       return;
     }
-    if(joinCode){guestConnection(p,joinCode);return}
-    me=0;state=blank();state.code=id.slice(PREFIX.length);state.members=[member(0)];state.map=localMap;
-    roomId=token();busy=false;clearTimeout(timeout);dirty=true;status('');
+    if(joinCode)findCaptain();
+    else bindAddress('new');
   });
-  p.on('connection',c=>hostConnection(p,c));
+  p.on('connection',c=>{
+    if(p!==peer)return dispose(c);
+    if(c.label===SIDE)connectStandby(c);
+    else hostConnection(p,c);
+  });
   p.on('error',e=>{
     if(p!==peer)return;
+    if(e.type==='peer-unavailable'){
+      const failed=String(e.message||'').split(' ').pop();
+      if(probe&&failed===probe.peer){
+        clearProbe();
+        if(busy)end('未找到房间，请核对房号');
+        else if(reconnecting())scheduleDial();
+      }else if(con&&failed===con.peer&&pendingDial){
+        if(busy)end('队长暂时不可用，请重试');else recover(con);
+      }
+      return;
+    }
     if(busy){
       if(e.type==='unavailable-id'&&!joinCode&&dialCount++<2){
         peer=null;p.destroy();createPeer();return;
@@ -614,9 +643,8 @@ function connectPeer(id){
       if(e.type==='network'&&p.disconnected&&!p.destroyed)return;
       return end(e.type==='peer-unavailable'?'未找到房间，请核对房号':e.type==='unavailable-id'?'房号已被占用，请重新建队':'无法直连，请检查网络后重试');
     }
-    if(me>0&&reconnecting()&&e.type==='peer-unavailable'&&con){recover(con);return}
     if(p.destroyed){
-      if(me>0)recover(con);
+      if(follower())recover(con);
       else status('房间服务连接中断，正在尝试恢复');
     }
   });
@@ -627,7 +655,7 @@ function connectPeer(id){
   });
 }
 function createPeer(){
-  const id=joinCode?'b4-guest-'+token():PREFIX+String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+  const id=nodeId=idFor();
   try{connectPeer(id)}catch(_){end('无法连接组队服务')}
 }
 function restartGuest(p){
@@ -638,10 +666,10 @@ function begin(code=''){
   if(busy||me!==-1)return;
   if(code&&!validCode(code))return status('请输入六位房号');
   if(!window.RTCPeerConnection||!window.Peer)return status('此浏览器不支持网页联机');
-  busy=true;joinCode=code;ticket=token();signalAt=0;signalWait=1000;
+  busy=true;joinCode=code;roomCode=code||randomRoom();ticket=token();signalAt=0;signalWait=1000;
   status(code?'正在连接队长…':'正在创建小队…');
   timeout=setTimeout(()=>{if(busy)end('连接超时，请检查房号或更换网络后重试')},21000);
-  heartbeat=setInterval(maintain,950);
+  heartbeat=setInterval(maintain,950);sideClock=setInterval(stepElection,450);
   createPeer();
 }
 function maintain(){
@@ -649,7 +677,7 @@ function maintain(){
   const time=now();
   if(peer.disconnected)reconnectDirectory(peer);
   if(panel?.isConnected)render();
-  if(me===0){
+  if(owner()){
     for(const [i,s] of sessions){
       const c=links.get(i);
       if(!c){
@@ -663,15 +691,15 @@ function maintain(){
     if(lastRead&&time-lastRead>1600){
       // No requestAnimationFrame in a suspended tab. Keep forwarding
       // active players' poses and stop scheduling the host as simulator.
-      const m=lookup(0);
+      const m=lookup(me);
       m.active=false;m.ready=false;
       hostStep();publish(true);
     }
     if(peer.destroyed&&time>signalAt){
       signalAt=time+5000;
-      try{connectPeer(PREFIX+state.code)}catch(_){}
+      try{nodeId=idFor();lookup(me).node=nodeId;connectPeer(nodeId);publish()}catch(_){}
     }
-  }else if(me>0){
+  }else if(follower()){
     if(reconnecting()){
       if(time>=expires)return terminate();
       if(con&&pendingDial&&time>=pendingDial)recover(con);
@@ -698,7 +726,317 @@ window.addEventListener('online',()=>{
   if(peer)reconnectDirectory(peer);
   if(reconnecting())scheduleDial(true);
 });
-window.addEventListener('pagehide',()=>end('',true));
+window.addEventListener('pagehide',()=>{
+  if(owner())leaveWithTransfer();
+  else end('',true);
+});
+
+// A unique, short-lived PeerJS registration owns the six-digit address.
+// Game channels use random endpoint IDs and outlive that registration.
+// Backups carry only liveness until their endpoint takes over the room.
+const SIDE=PROTO+'-standby', DIRECTORY=PROTO+'-room';
+const owner=()=>me>=0&&state.leader===me;
+const follower=()=>me>=0&&state.leader!==me;
+const nodeOK=v=>typeof v==='string'&&/^b4-guest-[0-9a-f]{32}$/.test(v);
+const idFor=()=> 'b4-guest-'+token();
+const opts=()=>({host:'0.peerjs.com',secure:true,port:443,debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'}]}});
+const seats=[0,1,2,3];
+const waiting=new Map(),side=new Map(),reports=new Map(),outgoing=new Map();
+let alias=null,probe=null,sideClock=0,electionAt=0,advertiseAt=0,vacancy=null;
+let roomCode='',drainedSince=0,retired=null,offlineAt=0,nodeId='',roundClaim=0,releasedAt=0,seekAt=0;
+const linkOptions=label=>({label,metadata:{build:BUILD},reliable:true,serialization:'raw'});
+const sig=async(secret)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret))),v=>v.toString(16).padStart(2,'0')).join('');
+const proofOK=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+function clearAddress(){
+  const a=alias;alias=null;
+  if(a&&!a.destroyed)a.destroy();
+}
+function clearProbe(){
+  const c=probe;probe=null;dispose(c);
+}
+function shutdownBackup(){
+  clearInterval(sideClock);sideClock=0;clearProbe();clearAddress();
+  for(const c of [...side.values(),...waiting.values()])dispose(c);
+  side.clear();waiting.clear();reports.clear();outgoing.clear();
+  electionAt=0;advertiseAt=0;vacancy=null;roomCode='';drainedSince=0;retired=null;
+  offlineAt=0;nodeId='';releasedAt=seekAt=0;roundClaim++;
+}
+function description(){
+  return {kind:'address',room:roomId,node:nodeId,term:state.term,leader:me,build:BUILD};
+}
+function directoryConnect(a,c){
+  if(c.label!==DIRECTORY||a!==alias){dispose(c);return}
+  c.on('error',()=>{});
+  c.on('open',()=>{
+    if(a===alias&&owner())send(c,description());
+    setTimeout(()=>dispose(c),1700);
+  });
+}
+function bindAddress(mode){
+  if(alias||!roomCode||!peer||!peer.open||!navigator.onLine)return;
+  const p=peer,generation=roundClaim;
+  let a;
+  try{a=alias=new Peer(PREFIX+roomCode,opts())}catch(_){advertiseAt=now()+1500;return}
+  const ok=()=>generation===roundClaim&&a===alias&&p===peer;
+  a.on('connection',c=>directoryConnect(a,c));
+  a.on('open',async()=>{
+    if(!ok())return;
+    if(mode==='new'){
+      const key=await sig(ticket);
+      if(!ok()||!busy)return;
+      state=blank();me=0;state.code=roomCode;state.map=localMap;
+      state.members=[{...member(me),node:nodeId,proof:key}];
+      roomId=token();busy=false;clearTimeout(timeout);status('');publish();
+    }else if(mode==='claim'){
+      if(owner())return;
+      if(!reconnecting()){clearAddress();return}
+      ascend();
+    }else if(owner()){advertiseAt=0;status('')}
+    else clearAddress();
+  });
+  const fail=e=>{
+    if(!ok())return;
+    clearAddress();advertiseAt=now()+1200+Math.random()*500;
+    if(mode==='new'&&busy){
+      if(e?.type==='unavailable-id'&&dialCount++<3){roomCode=randomRoom();bindAddress('new')}
+      else end('房间服务暂时不可用，请重试');
+    }else if(mode==='claim'&&reconnecting()){
+      // A current captain or another candidate owns the registration.
+      if(!con&&!probe)scheduleDial(true);
+    }else if(owner()&&e?.type==='unavailable-id'&&links.size===0){
+      findCaptain();
+    }
+  };
+  a.on('error',fail);
+  a.on('disconnected',()=>fail(null));
+}
+function randomRoom(){return String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)}
+function findCaptain(){
+  if(!peer?.open||!roomCode||probe||con||!navigator.onLine)return;
+  const p=peer;
+  let c;
+  try{c=probe=p.connect(PREFIX+roomCode,linkOptions(DIRECTORY))}catch(_){}
+  if(!c){if(reconnecting())scheduleDial();return}
+  const valid=()=>probe===c&&p===peer;
+  const failed=()=>{
+    if(!valid())return;
+    clearProbe();
+    if(reconnecting())scheduleDial();
+    else if(busy)end('未找到房间，请核对房号');
+  };
+  setTimeout(()=>{if(valid())failed()},4200);
+  c.on('close',failed);c.on('error',failed);
+  c.on('data',raw=>{
+    if(!valid()||typeof raw!=='string'||raw.length>512)return;
+    let d;try{d=JSON.parse(raw)}catch(_){return}
+    if(d?.kind!=='address'||!nodeOK(d.node)||!tokenOK(d.room)||!index(d.leader,4)||!index(d.term,1e9))return;
+    clearProbe();
+    if(d.build!==BUILD)return end(rejection.version);
+    if(roomId&&roomId!==d.room){if(owner())return;return end(rejection.expired)}
+    if(d.node===nodeId)return;
+    if(owner()){
+      if(d.term<=state.term||links.size||lookup(d.leader)?.node!==d.node)return;
+      // A formerly isolated captain returns as a member, never a second owner.
+      clearAddress();sessions.clear();state.leader=d.leader;state.term=d.term;
+      electionAt=now()+GRACE;offlineAt=now();vacancy=null;
+      connectedBefore=true;joinCode=state.code;expires=now()+GRACE;serial=0;journal.clear();
+      status('队长已交接，正在重新加入');
+    }
+    if(!busy&&!reconnecting())return;
+    guestConnection(p,roomCode,d.node);
+  });
+}
+function beginVacancy(hint=null){
+  if(!follower()||!expires)return;
+  const others=state.members.filter(m=>m.slot!==state.leader&&!m.away&&m.slot!==me);
+  const rank=others.filter(m=>m.slot<me).length;
+  offlineAt=now();
+  electionAt=offlineAt+1900+rank*1450;
+  if(hint&&hint.term===state.term&&hint.leader===state.leader){
+    vacancy=hint;
+    electionAt=offlineAt+(hint.next===me?90:1800+rank*1100);
+  }
+  for(const [i,c] of side)advertiseTo(i,c);
+}
+function advertiseTo(i,c){
+  if(side.get(i)!==c||!c.open||!follower())return;
+  send(c,{kind:'standby',room:roomId,term:state.term,leader:state.leader,from:me,
+    lost:reconnecting(),launch:state.launch,rev:state.rev});
+}
+function connectStandby(c){
+  const p=peer;
+  if(!p||!follower()||c.metadata?.build!==BUILD){dispose(c);return}
+  const other=state.members.find(m=>m.node===c.peer);
+  if(!other||other.slot===me||other.slot===state.leader){dispose(c);return}
+  const i=other.slot;
+  if(side.has(i)||waiting.has(i)){dispose(c);return}
+  waiting.set(i,c);
+  const valid=()=>p===peer&&(side.get(i)===c||waiting.get(i)===c||links.get(i)===c||con===c);
+  const gone=()=>{
+    if(!valid())return;
+    if(side.get(i)===c){side.delete(i);reports.delete(i)}
+    if(waiting.get(i)===c)waiting.delete(i);
+    if(links.get(i)===c)reserve(i,c);
+    if(con===c)recover(c);
+  };
+  c.on('error',gone);c.on('close',gone);
+  attachChannel(c,d=>{
+    if(links.get(i)===c&&owner()){hostMessage(i,c,d);return}
+    if(con===c&&follower()){guestPacket(c,d);return}
+    if(!follower()||lookup(i)?.node!==c.peer||d.room!==roomId)return;
+    if(d.kind==='takeover'){
+      if(!validState(d.s)||d.s.code!==state.code||d.s.term!==state.term+1||d.s.leader!==i||
+         d.s.launch<state.launch||d.s.launch>state.launch+1||d.s.members.find(v=>v.slot===me)?.node!==nodeId)return;
+      if(!reconnecting()&&(!con||now()-transport.get(con).last<2500))return;
+      const old=con;con=c;dispose(old);clearProbe();clearAddress();clearTimeout(redial);
+      side.delete(i);waiting.delete(i);reports.delete(i);pendingDial=0;expires=0;
+      vacancy=null;electionAt=0;offlineAt=0;dialCount=0;connectedBefore=true;
+      applyState(d.s);acknowledge(lookup(me)?.ack);
+      resendAt=now()+1500;for(const msg of journal.values())send(c,msg);
+      send(c,{kind:'catchup'});poseDue=0;poseStamp='';status('');
+      if(lastPose)submitPose(lastPose,true);
+      return;
+    }
+    if(d.kind!=='standby'||d.term!==state.term||d.leader!==state.leader||d.from!==i)return;
+    const start=!side.has(i);
+    waiting.delete(i);side.set(i,c);
+    reports.set(i,{at:now(),lost:d.lost===true,rev:d.rev,launch:d.launch});
+    if(start)advertiseTo(i,c);
+  },valid);
+  c.on('open',()=>{
+    if(!valid()||!follower()||lookup(i)?.node!==c.peer){dispose(c);return}
+    send(c,{kind:'standby',room:roomId,term:state.term,leader:state.leader,from:me,
+      lost:reconnecting(),rev:state.rev,launch:state.launch});
+  });
+  setTimeout(()=>{if(waiting.get(i)===c){gone();dispose(c)}},7300);
+}
+function refreshStandby(){
+  if(!follower())return;
+  const time=now();
+  for(const [i,c] of [...side,...waiting]){
+    if(!lookup(i)||i===state.leader||c.peer!==lookup(i).node||(side.get(i)===c&&time-reports.get(i).at>6000)){
+      side.delete(i);waiting.delete(i);reports.delete(i);dispose(c)
+    }
+  }
+  for(const m of state.members){
+    const i=m.slot;
+    if(i===me||i===state.leader||!nodeOK(m.node))continue;
+    if(side.has(i)){advertiseTo(i,side.get(i));continue}
+    if(me<i||waiting.has(i)||!peer?.open||time<(outgoing.get(i)||0))continue;
+    outgoing.set(i,time+2600);
+    try{const c=peer.connect(m.node,linkOptions(SIDE));if(c)connectStandby(c)}catch(_){}
+  }
+}
+function adviseVacancy(){
+  if(!owner())return;
+  const next=survivors().sort((a,b)=>a.slot-b.slot)[0];
+  if(!next)return;
+  for(const [i,c] of links)send(c,{kind:'vacant',leader:me,term:state.term,next:next.slot,room:roomId});
+}
+function survivors(){return state.members.filter(m=>m.slot!==me&&!m.away&&links.get(m.slot)?.open)}
+function stepElection(){
+  const time=now();
+  if(owner()){
+    // If the original host is cut off from *all* of its peers, let the
+    // survivors take the address first. A single dropped guest cannot do this.
+    if(!links.size&&sessions.size>0){
+      if(!drainedSince)drainedSince=time;
+      if(!releasedAt&&time-drainedSince>4400){
+        releasedAt=time;clearAddress();seekAt=time+900;advertiseAt=time+10500;
+      }
+      if(releasedAt&&!alias&&!probe){
+        if(time>=advertiseAt){advertiseAt=time+3400;bindAddress('restore')}
+        else if(time>=seekAt){seekAt=time+1800;findCaptain()}
+      }
+    }else{
+      drainedSince=0;releasedAt=seekAt=0;
+      if(!alias&&time>=advertiseAt)bindAddress('restore');
+    }
+    return;
+  }
+  if(!follower())return;
+  refreshStandby();
+  if(!reconnecting()||time<electionAt||time<advertiseAt||alias||!navigator.onLine)return;
+  const reportsNow=[...reports.entries()].filter(([i,r])=>lookup(i)&&time-r.at<1900);
+  if(!vacancy&&reportsNow.some(([,r])=>!r.lost))return;
+  const lower=reportsNow.some(([i,r])=>r.lost&&i<me);
+  if(lower&&time-offlineAt<6500&&vacancy?.next!==me)return;
+  if(vacancy?.next===me){
+    ascend();return;
+  }
+  // With unanimous loss reports the first live seat can accept the
+  // handoff immediately, without waiting for a stale address to expire.
+  // Missing or disputed votes fall back to the unique room registration.
+  const others=state.members.filter(v=>v.slot!==state.leader&&v.slot!==me&&!v.away);
+  if(others.length&&!lower&&others.every(m=>reportsNow.some(([i,r])=>
+      i===m.slot&&r.lost&&r.launch===state.launch&&r.rev<=state.rev))){
+    ascend();return;
+  }
+  if(!probe)bindAddress('claim');
+}
+
+function leadNotice(){
+  const text=owner()?'队长已离线，你已接任队长':'0'+(state.leader+1)+' 号已接任队长';
+  status(text);post({type:'note',text});
+}
+function ascend(){
+  if(!reconnecting()||!lookup(me))return;
+  const old=con,former=state.leader,previous=lookup(former),self=lookup(me);
+  clearProbe();con=null;dispose(old);clearTimeout(redial);
+  retired=!vacancy&&previous?{member:previous,until:now()+GRACE,launch:state.launch}:null;
+  expires=0;offlineAt=0;pendingDial=0;vacancy=null;dialCount=0;electionAt=0;drainedSince=0;
+  releasedAt=seekAt=0;joinCode='';state.leader=me;state.term++;state.rev++;state.epoch++;
+  state.members=state.members.filter(m=>m.slot!==former);
+  resetGate();links.clear();sessions.clear();heard.clear();frame=null;
+  if(lastPose)Object.assign(self,pos(lastPose));
+  self.away=false;self.ack=serial;self.active=self.active&&!document.hidden;
+  for(const m of state.members){
+    const i=m.slot;
+    if(i===me)continue;
+    const c=side.get(i);
+    const ok=c?.open&&c.peer===m.node&&now()-(reports.get(i)?.at||0)<4000;
+    sessions.set(i,{proof:m.proof,ack:m.ack,until:ok?0:now()+GRACE});
+    m.away=!ok;
+    if(!ok)m.active=false;
+    if(ok){links.set(i,c);heard.set(i,now())}
+  }
+  for(const c of [...side.values(),...waiting.values()])if(![...links.values()].includes(c))dispose(c);
+  side.clear();waiting.clear();reports.clear();outgoing.clear();
+  elect();
+  // A live session keeps its launch, seed, phase and stable slot. Do not
+  // enqueue another deploy event. The takeover is the first ordered packet.
+  for(const c of links.values())send(c,{kind:'takeover',room:roomId,s:state});
+  release(former);
+  for(const msg of journal.values())receive(me,msg);
+  journal.clear();serial=0;self.ack=0;
+  lastTeam='';lastReliable='';lastRead=now();lastCommit=0;
+  if(!alias)bindAddress('restore');
+  publish();leadNotice();
+}
+function guestPacket(c,d){
+  if(c!==con||!follower())return;
+  if(d.kind==='bye')return end('队长已解散小队，已切换为单人');
+  if(d.kind==='vacant'&&d.room===roomId&&d.term===state.term&&d.leader===state.leader&&index(d.next,4)){
+    recover(c);beginVacancy(d);return;
+  }
+  if(d.kind==='ack'){acknowledge(d.n);return}
+  if(d.kind==='state'&&validState(d.s)&&d.s.code===state.code&&d.s.leader===state.leader&&d.s.term===state.term&&d.s.rev>=state.rev&&d.s.launch>=state.launch&&d.s.launch<=state.launch+1){
+    if(!d.s.members.some(m=>m.slot===me))return end('你已离开小队');
+    applyState(d.s);
+  }else if(d.launch===state.launch){
+    if(d.kind==='world'&&d.epoch===state.epoch&&worldOK(d.a))frame=lastWorld=d.a;
+    if(d.kind==='event'&&d.e)guestEvent(d.e);
+  }
+}
+function backupInventory(e){
+  boxes.set(e.key,e.left);
+  if(e.owner<0)leases.delete(e.key);else leases.set(e.key,e.owner);
+  if(!e.mirrorOnly||e.owner!==me)post(e);
+}
+function leaveWithTransfer(){
+  if(owner()&&survivors().length)adviseVacancy();
+  end('已离开小队',false,true);
+}
 
 // The panel is created only when T is pressed. Joining is an explicit action,
 // including when a link contains a room number.
@@ -751,7 +1089,7 @@ function setupPanel(){
       <div class="row"><div><div class="sub">房号　/　<span id="sq-size"></span></div><strong id="sq-number"></strong></div><button id="sq-copy" class="hot">复制邀请链接</button></div>
       <div id="sq-people"></div>
       <p id="sq-how"></p>
-      <div class="row"><span id="sq-map"></span><button id="sq-leave"></button></div>
+      <div class="row"><span id="sq-map"></span><button id="sq-transfer" hidden>移交并离队</button><button id="sq-leave"></button></div>
     </div>
     <div id="sq-msg" role="status"></div>
   </section>`;
@@ -761,7 +1099,8 @@ function setupPanel(){
   $s('join-form').onsubmit=e=>{e.preventDefault();begin($s('input').value.trim())};
   $s('input').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')};
   $s('cancel').onclick=()=>end('已取消连接');
-  $s('leave').onclick=()=>end(me===0?'小队已解散':'已离开小队',true);
+  $s('transfer').onclick=leaveWithTransfer;
+  $s('leave').onclick=()=>end(owner()?'小队已解散':'已离开小队',true);
   $s('copy').onclick=async()=>{
     try{
       await navigator.clipboard.writeText(location.origin+location.pathname+'#team='+state.code);
@@ -778,9 +1117,9 @@ function setupPanel(){
 function render(){
   if(!panel?.isConnected)return;
   const list=state.members.map(m=>[m.slot,m.phase,m.ready,m.loaded,m.down,m.exit,m.away]);
-  const path=me===0?null:transport.get(con);
-  const delays=[0,1,2,3].map(i=>me===0?transport.get(links.get(i))?.rtt:i===0?path?.rtt:null);
-  const key=JSON.stringify([busy,notice,me,state.code,state.map,list,delays]);
+  const path=owner()?null:transport.get(con);
+  const delays=[0,1,2,3].map(i=>owner()?transport.get(links.get(i))?.rtt:i===state.leader?path?.rtt:null);
+  const key=JSON.stringify([busy,notice,me,state.leader,state.code,state.map,list,delays]);
   if(signature===key)return;
   signature=key;
   $s('entry').hidden=me>=0;$s('roster').hidden=me<0;
@@ -790,16 +1129,17 @@ function render(){
   if(me<0)return;
   $s('number').textContent=state.code;$s('map').textContent=routeName(state.map);
   $s('size').textContent=state.members.filter(m=>!m.away).length+' 人已连接';
-  $s('leave').textContent=me===0?'解散小队':'离开小队';
+  $s('transfer').hidden=!owner()||state.members.filter(m=>!m.away).length<2;
+  $s('leave').textContent=owner()?'解散小队':'离开小队';
   const touch=matchMedia('(pointer:coarse)').matches;
-  $s('how').textContent=(me===0?(touch?'你是队长，点击地图选区。':'你是队长，按 M 选图。'):'跟随队长选择的地图。')+(touch?'全员在传送环点「出发」。':'全员在传送环按 F 就位。')+'行动期间队长请保持页面开启。';
+  $s('how').textContent=(owner()?(touch?'你是队长，点击地图选区。':'你是队长，按 M 选图。'):'跟随队长选择的地图。')+(touch?'全员在传送环点「出发」。':'全员在传送环按 F 就位。')+'队长掉线会自动交接。';
   $s('people').replaceChildren();
   for(let i=0;i<4;i++){
     const m=lookup(i),row=document.createElement('div');
     row.className='member'+(m?'':' away');
     const text=!m?'空位':m.away?'正在重连':m.phase==='transit'?'传送中':m.phase==='field'?(m.down?'倒地':m.exit?'撤离中':'行动中'):m.ready?(m.loaded?'已就位':'加载地图'):'整备中';
     const latency=m&&!m.away&&delays[i]>=0&&delays[i]!=null?delays[i]+' ms　':'';
-    row.innerHTML='<b>0'+(i+1)+'</b><div>'+(!m?'等待加入':i===0?'队长':'队员')+(i===me?'　·　我':'')+'</div><span>'+latency+text+'</span>';
+    row.innerHTML='<b>0'+(i+1)+'</b><div>'+(!m?'等待加入':i===state.leader?'队长':'队员')+(i===me?'　·　我':'')+'</div><span>'+latency+text+'</span>';
     $s('people').append(row);
   }
 }
@@ -829,8 +1169,8 @@ window.B4Squad={
     return out;
   },
   inspect(){
-    const paths=(me===0?[...links.values()]:con?[con]:[]).map(c=>transport.get(c));
-    return JSON.stringify({me,s:state,network:!!((con?.open&&!reconnecting())||links.size),transport:'WebRTC',
+    const paths=(owner()?[...links.values()]:con?[con]:[]).map(c=>transport.get(c));
+    return JSON.stringify({me,s:state,standby:side.size,address:!!alias?.open,network:!!((con?.open&&!reconnecting())||links.size),transport:'WebRTC',
       retrying:reconnecting(),unconfirmed:journal.size,paths:paths.map(t=>({fast:t?.fast?.readyState==='open',rtt:t?.rtt})),counts});
   }
 };
@@ -886,7 +1226,7 @@ function restoreLanes(raw){
  return raw.subarray(0,data.byteLength);
 }
 
-const manifest={"engine":[["7eced2fb834b1477bf17b27f3c46222c919726bf2268e0f1213ad03b95653d42",3500000,3500000,"x",37695054,37695054,"cca8bc7c462d348aaa3f318aecf3281d99bf219e182256412711b24f0d086d80"],["7838b5205394665512071c93e490e0014cffaaf66d7795e62ef6f5cd4c1f3fe2",2767820,2767820,"x"]],"bag00":[["8eccd3e97bd7013bac7aab829c33add506b6f237e9d9f13de6081aa0839f0361",35560,35560,"x",353740,353688,"13bc8b312217ba0aee35faeb53414e8b261299ebea5a3bc225635556b18d254a"]],"bag01":[["a6b405b1d93fa25c68f455ff3c8b30cb0e00f1d437a08d30c9a2f0d3fec0dfe3",51608,51608,"x",593458,593384,"a2a478ff74ea3d38f80b18af7a9b28b1939c61367a817198a46184e92debc6d2"]],"bag02":[["7ca982e43512f239c17829db8c5d0a96fb784fab1ab496f3b52db8a2ccc79b19",58728,58728,"x",763815,763752,"e5b73ad5d1e1de4c093729d29c3c7f5ca205e8ef786acd46f04b3674c3abaf30"]],"bag03":[["5c3f52bc9a54bec7ef796b629c8175c5831f62eb63c03372696e54f59f86b73f",35132,35132,"x",354097,354056,"1b285033283b08607ff28e14d916d81a88cb9a353b83c14e3f2f443c640eb227"]],"bag04":[["7804a68907b7d9be7a183551f579d80d47dea9f5406ba0440809f195bb7d7142",52656,52656,"x",609804,609752,"ceaeb7e5ebc43512c569aad8831d26836fc7984794f4d5324d3e0aaefa718e24"]],"bag05":[["b994eae58105a51ea8ea5f3eb6d930e2aab3f41e7adec9649a7b4c1f54bf4f68",57924,57924,"x",767580,767528,"fe10e2736d37b01c1ceb42c2f24ca9107062e84f00542a71d336e64df1eb5bab"]],"bag06":[["4088c21ec50ab90a032742e58158bad2b038d7d7ea5191ffdd01bb992605247e",49164,49164,"x",560999,560936,"603f443768e4d5521d882128369a093cd0193b5bb8e02c43704d7b3101a4c10d"]],"bag07":[["e66d4d76d410dc09380f4067dcfb15359b5835c7306eccce44ab49ccb8726773",53880,53880,"x",611842,611768,"ea2707ec5c05e8ac4894ee7ce2d767162edfe99fbcbbf4662ab1788046905af3"]],"bag08":[["cb926ae1834ae57cce8ccdd9514de5d2344c26047a948d8abad9487a1401e7ad",69440,69440,"x",903485,903400,"16a55ba8bc94140365c349c137bd0bdf819e8d891da5c961bbc8147383a2611a"]],"bag09":[["8d0f5238cfbbd471bfcab0205e00ff8c2b614ff8d9101f0cce84adfcd928ec09",53224,53224,"x",584759,584696,"1c2f1beedfea63b476181092f5e4045659e041f60331f58290d308a40a36d521"]],"bag10":[["85b462e6d4834724843a88541c319bb42925316cb6a6d43f7a757ee00056899e",53088,53088,"x",626551,626488,"fda960ae290800012d6ebc1f10bd3523a8b60c6164555b9378ab2c36280c9ded"]],"bag11":[["c7c4cfe9dbecc4b15b3ee5295c281399d5fb9dcbd1ecfff2d08c63cc16bb9c08",72108,72108,"x",943293,943208,"9dcf64367c712d64badba917d8630d71200e1e0899b8d5830ac759bfa5f1f77e"]],"bag12":[["713c6e32c1e9618948395e4583b56e4c1bd1ae53abaae998082a5e5739d4a446",51564,51564,"x",590039,589976,"916451623733dae0b2050abdc9a9cedf2769bac1cce561781fab9a8cc89bc72d"]],"bag13":[["bf176a89d9e1a5480723d5e4cd2927271ecd38388f42261521e88a665cd9a157",52052,52052,"x",608951,608888,"5a3a046dbb1a05915ce89850649147861927d037564eb43550a1e67ce8cf9c27"]],"bag14":[["fb00455d59f051bf5c83a8086bb62f1f9001b1290beda07af089822f9ca699f4",69608,69608,"x",940109,940024,"94c837e70e99df860dabf67bf6990d4219525f17e72c9e011559404cf395ded6"]],"bag15":[["1284ff47cd02823e8b62e5398944bee15d21f0a8bd0416a5bd5bb749ea8843b0",53256,53256,"x",596146,596072,"d2404e852d5146c9f2617284fea78927047a3c4dcd4a5d4d3b6fbf3703981eeb"]],"bag16":[["42d0aea8663869740c5b9a71f691d9db1ef1ae417a9fe538ea5d9f484f4f2fa7",53408,53408,"x",626140,626088,"956e5547c48de18e8625fbfc8281aad3c5c157fd5635949989de5a27da26aca8"]],"bag17":[["a1ddce6bad82a56e8838d889bb166a00a87f3816d8ebc8d4afc1e50cba57eb39",70860,70860,"x",949085,949000,"1146f30fb0dba728324301ac10a97dc18eb329af6a953d00e106bf7e4f01a8d3"]],"boot":[["1c3ea5bd2b6dd7c970805a884fe212080766dade9c045d7cba6f5a20a4ced779",1720468,1720468,"x",1865636,1865636,"12656bbaebe21ab1d5635c8699becc02d9d41cfa0c2fe209843abe7e3322e9da"]],"charts":[["d3fb8f4f9ce9819be8f494243dd50e60dc430934e4baf1803ed945eb75bd4e81",1636724,1600264,"g"]],"field":[["f9638654d317a1e647ccbd1841052c233d3073d0f4c9f97b9a29a894f53f34c1",1316492,1316492,"x",4033387,4032752,"f37a25dcfee013f42d5f7543bd3c3f9113a6f70dd8d972ba2f4e2dacc20cacfc"]],"hall":[["c297af046e18126c29b4784a726c149ecce5b8c8c3381f6b76d4ce391f4aee61",3500000,3500000,"x",110271098,110261520,"b4726d099df9a56077a730bfb25a934dd0f04b5b482dd96e254532d060321ff5"],["084381c2bccab74d744b7dd1ce93f57f5d90be7a830ab088e5cd8ec515f7206a",3500000,3500000,"x"],["a9fcd4d15401200c232ed68a232aeb9a63da94a537051d974bc6630db6f402d4",3500000,3500000,"x"],["9568f49030f2596a7d4a67cd1939dca63b43f95a1e42efd445140ce401c2f4ec",3500000,3500000,"x"],["b0d9768ce599f5064586dead41da5ac741940e2ac1161e941f2cb2c45f3a35f4",3500000,3500000,"x"],["d819a1d009f7a6305695321544105be8f118b904c331e84e3af2beab7e180b5d",3500000,3500000,"x"],["b740e9f190c61626bb91fe4328d5a9b1392a9ebb33d9776f94c8645f23c16b45",3500000,3500000,"x"],["c4815e200df390ae44c8247c9a91212dc2d2162e56a53b58cdc2ea9c9f6ccf11",3500000,3500000,"x"],["7c4493c3d6393b23bcdaac466e6da2b172fad31801424024f54d2d368ce3c5be",3500000,3500000,"x"],["45e342285e0307a11f2f3fe62f2eb15b324e7e2ae247408b6874033712834f5c",3500000,3500000,"x"],["f49e213ad14d9e5c2809c9559c67ec08ab5b66937312c81c1672b32357c29c15",3500000,3500000,"x"],["f03f38ec30e4c045e789bb8ac4e932e40e45a608cd9adfc449fd646d2daf74d1",3500000,3500000,"x"],["675d497ed1d412f958393cfaf2944da5d966f676ee8af60fb40bfd6615eae8e9",3367560,3367560,"x"]],"look00":[["b48d3f6693216724167bae742837fa4fb7fc267d77f42f5024690c90c7d4c25c",2606820,2606820,"x",2834200,2834104,"1bbef7abd055c6426a950b3132afb32a1377c76a0cc704a420b55a00ad28783a"]],"look01":[["5d0eff5f87bedf1561d6f52bec5a85ed4eb7f6f9b93f93081e38e7e7fb259252",2225528,2225528,"x",2376840,2376744,"28acfb72be129a2938e97d3b14c1e73861c389d5af87fa113b63637da8ab3025"]],"look02":[["a8671cbc8c7dbb056c9f2e99cfe41ae5e8bee6169bbab4038b0644cadd575db9",1257264,1257264,"x",1549324,1549272,"d3efdcb8acc57fcf3505054688d9b84c29be1dd200c0e40b2b1f6e108ab978e1"]],"look04":[["a7ea15b46681d267f73b392e4293649e09fb181eb226a04989471d088d8cd53d",39344,39344,"x",343757,343672,"7be49fadbd048d4cccac7872171984e57f68e606fa31e7a6317303e17d0dc3b0"]],"look05":[["9a5269b2dd5d856caaea96ccc9d3a1027089c8205dd6a5f4aae65ecd1b3e6b2c",2330544,2330544,"x",2630802,2630728,"14ec6a86c5aba20b39a528368899c6807783351be2dfac02135b07e21832efe7"]],"look07":[["f410b873b179fd78dc9df81cd020ddd1c166692cb361be8999cfbb9ad5565e4c",3427036,3427036,"x",3660839,3660776,"df63c090c6ab78add2db405060aac899c72a4d84a11652b08dfc0172a1203c96"]],"look08":[["2d0351e4bc1778d5559dae392db5dd78e3fd48c8bf2f576c3e5ebd04f0904c06",2440664,2440664,"x",2716829,2716744,"c3f6fb95dc9c0e61aaa17a1d8764b4a2f9f6321bc77a11d6ec1029cb1c6cf79a"]],"look09":[["a30962d7b1bf9dd8cf839556ff8f85262d9ba70be1cd88a965a5e431fbeaaa39",218468,218468,"x",830418,830344,"d774fdee9ca0f0b00c513a1c87107597b84db89dba90cfc1eee8919bc6d21035"]],"look10":[["5ce00dd2cf315406b9d8e3d69c64c53e85fdfba6267fc38116665e76714b741b",2092636,2092636,"x",2313885,2313800,"f1bc3529802de0b004ccfff58d77261aae46cd1a204ba991d6908871a18849fa"]],"look11":[["55ea2535f603ba100130bb4178d24d2b0ebf1bc894bf093c7cafa526f57abd00",1417384,1417384,"x",1684541,1684456,"647c3681212eaace794bce338e830035c72bcffd60c712f8d426f7f3623f1163"]],"look12":[["b8c2ddd90c258cf1ba9afa3d9502f84f68b37a4ae185aedaaf63029ccf27f020",521700,521700,"x",748237,748152,"5eff2a166d2e4a5f39a29a8e80b7cbc3937054d6385caa793f9c0f7ebb8c293f"]],"look13":[["4c1fd68b7a7374c8356ac48a1b07b176f2d95d602ff7dbb62ef71df6f3d8fa75",2672028,2672028,"x",3051623,3051560,"eb62053ccd86888c1e34373baee3e0123b78f20eb87f0537f3485837d7f31a7f"]],"look14":[["39315c6d25d8bb2307bc82ad7baf74dc416a7130f69e8bf985f98d5491999ba6",2748824,2748824,"x",3043745,3043704,"b0c50cbee087119da4e5924b9caa10bc1f519b68ecb00caccb42ce398d78d794"]],"look15":[["52f96521ba1228abec17c14ebfb993f8ee5d75f439181b2ee692a671398dab2a",2247920,2247920,"x",2687699,2687592,"4d969a351ea63d03d50d39d0f8e707a489c0c0789dc1c918f0bdc21b514a4f69"]],"look16":[["556889bb4b31999edfcc81b02143bdd4663344e16834e20de24ef2d45a8860e3",2449876,2449876,"x",2764701,2764616,"a30316860e4a47c4c03b23b220e6ac16934afa5802c85b3087ad8ddd2f0c656a"]],"look17":[["a9ae5477305a68d535d1ca93ea8a56e3d6953cd9af688d1cdb83b63403d58014",122844,122844,"x",453229,453144,"d6ba042bcf9a09ce3ce9fd1328eb052fbf30b2604575d8514f330fd4bbbf0c0d"]],"look18":[["f8306299e769dc5d8a9100f1a4b41f00f00afe369b33fa1f415f7ec7ebd789f6",3372368,3372368,"x",4437658,4437496,"0b8d36d271675b613c571a99df4169bd4228ccd2e1b7cbf29a7e4b688d72a904"]],"look19":[["9cf1c702c8d0938256e48a2b1f3a46011e1338806b2a72a3e679df8d26205e04",1028020,1028020,"x",1729948,1729896,"953ff93c883270e5cfeb3dcd3a8565af169b84e2adecfc1f21e2ce69d3340c65"]],"look20":[["76c75fd504d700ccc266a64fcc54aa233565123d0dfca016d8da0087a7fa2f59",2619728,2619728,"x",3258931,3258824,"a27a141517f62bb8a4f528767486afd7ba3058dd400c7f4a3d432f0dc42634b9"]],"look21":[["e18265091ebcff43a51baf893a7530f072416f87152ab458386f9c177b17b198",2229344,2229344,"x",2321766,2321736,"25882290ac6131012019f012b1aefa33cc0a75014818d3316c10e62d512c448e"]],"plate0":[["692963525e26e63d043f327fd322ad43604f7381f3b930ecc21ebf790826c626",444400,439096,"g"]],"plate1":[["74ba1bfde37305b79e2534ec0bb4750e06caaf2974b263199a398ac43fd87b48",452176,447266,"g"]],"plate2":[["1d63b6455608616cf8994299b68e2a0413bfade3eb2e79ab39e09e0f0d93a00d",461616,456845,"g"]],"plate3":[["1066d4c0253e501923df598e3e076488105f513e52df7e6b3c48c3bada1efc20",450944,445204,"g"]],"plate4":[["1d2b5ed747020345ab50634bf338d564c592d1d85fd3f53093e0b6da5e48f905",471760,471760,"r"]],"plate5":[["8c4687a38fbdf539b3990709800a217e223da735c6c54b8296558cf43562542e",431088,426030,"g"]],"pool":[["5ad033fd94451349ff9f5235ac054de27d328c0de72d108aa174ff343edfded9",3500000,3500000,"x",10011565,10010644,"54cd18c9c50af89c9cac20207b92a41af4f0a7e1f5595f0376705602ee21f234"],["6dffbe9d6d021d2a35fb5bee30a12197fd8c15420ab022576a0db98f0ffd16b3",195832,195832,"x"]],"radio":[["121d011370102fdc8108c51ca966f9998d2fd310bf28d8edb31682df016eedb0",4881280,4674466,"g"]],"ruck0":[["eb08ae1c50950d013a30338c572b1286229e27b177499bca5a682513d61a41aa",273116,270077,"g"]],"ruck1":[["a788b9bf10ef302ffa3b8c102a2fb073795d1cb3b797c729482b9ca9eda7d0c1",265436,261868,"g"]],"ruck2":[["3f435fe4ce454e04e92047bc6e1fedb7aa1f59478fed566c71cdeaa88a1c7dcd",269036,266052,"g"]],"ruck3":[["3e8b2dbb1654d175a747eb7fc3de943e487d4f6ece64b9afa16cddcb21d65e3e",261612,258233,"g"]],"ruck4":[["c6d73f61fb607fc99784d346e1234ecd6606c7dabc2b45939b0b77c112e54b9a",269340,269340,"r"]],"ruck5":[["ffdd349a4fb7812b6b33eeafdc0cec27a303e90ffc45150d31a287e26cf8e9f4",253340,250165,"g"]],"vest00":[["3e1f92614d32df18110fb3744389b4e208956f30bc372f2bf4c71d35a3cb2cdf",231616,231616,"x",1381983,1381876,"c81c28305dbac76e93b48b4321b6a46101e684c5fa3d4db9a87034d041e3c29e"]],"vest01":[["6297f6fed9f49d67ae906e3f2b56904c691365725574320943bba5a2daa56473",247496,247496,"x",1313578,1313460,"aceda9351c454afd56fc1eb381a257e714a99d9d29767ecd7ac20cd5830b21bd"]],"vest02":[["7f8ce0c07cc317489e00e98841cb1498fe96f88d75a90f95475ec3df1328b130",319720,319720,"x",1580000,1579860,"ae56c42dcae05bdd889dae31d8a2959db1c1b1f0e4bddde57f9bfdf7da37b781"]],"vest03":[["9c5610b6ac59d7e8a6806f6a2f777467bed3c6b1366cfbc01cfb07c6e01884c7",244260,244260,"x",1494144,1494004,"c9bd7a6b21f5d8dfe62eb4b68ec5713adaf4002ba4babd116157f15ee039bb1b"]],"vest04":[["7c75a096059e33786cd3450ac7be44164683ad3c082a9c2d9797eb6da846a2a6",269692,269692,"x",1424180,1424084,"cf15e107a8e4414da63768d591c64c0c8daf3e00847a588f4f4d52cf016bb5b2"]],"vest05":[["65762b8147d097fea51ce7c3457e47a9ca20f8353de4916ceb1a87c3fb126413",336408,336408,"x",1667743,1667636,"ef458b43f865e025cffb5b9fdd52bbdb4ebe6ac277951a997e37bc2289dacc73"]],"vest06":[["13d65f5af8cea4cf3204c93c4116841c607bbb72f239b5d2217c14d447969669",249524,249524,"x",1438336,1438196,"df9fb108fe5836f430a4a90e25137e86adc87226c68296c06e58bac9f55112dd"]],"vest07":[["acbf81c0a13dd1859a348a4f7c0104ff12706345d39ceea0640f8def12830aa6",250980,250980,"x",1336271,1336164,"0b7b7f2ad811ccd28339304df50ada0ed5dcfd73200cb2fead65c0d469bfc88e"]],"vest08":[["ee3cdb2c7346a8c6722fd97962e0123fd1c95c44379ede41e988a8f87624fb4b",322040,322040,"x",1605914,1605796,"ef4fef12cb0eefcdd054c53fed06b91a740dd810a6e2e0903b378c9f042ecc68"]],"vest09":[["fb1f69bb45724d87e6c4e7a4863b32df88dff1971db1a88e5d52c4f970243b57",237744,237744,"x",1450571,1450420,"874faf94602bb279dbc4e258a2ab244fd778cc6518336357c5b5e53b00b37775"]],"vest10":[["f2cf96dc4117018075fc3cbcd009338c1bb3a582c639eaba1ee07fb78ec645bf",285052,285052,"x",1451178,1451060,"028eaf98ca4764f16bd2ea862c8dc8535350d5990c379a11507b47f8faf9d9ca"]],"vest11":[["ea8c6d7c65f2663af8521179a19175291c87fa124d569482cfdfa9e5ba847dba",334520,334520,"x",1657818,1657700,"9f42ed91fafea05a417a22093f1a629821c4422d0401fb8981ad89fb1f41d696"]],"vest12":[["d41cfad55514113d2d3364064db3e0197e5cd6821f9527670e20119396cf0581",260568,260568,"x",1535445,1535316,"eeaaf0bdf6e4c75a1f2cc64934ee36ac8aeb308f864a8285d41a01356ca39fb0"]],"vest13":[["f6b26e72d8de07a0cef4b01e3c237fb56e1e032c50659af1609d27c83b7f6225",322136,322136,"x",1620826,1620708,"a8a719bdbac0c137509d6df9ad18c7d06dad4003a543f8ab8e3a700f99a19ceb"]],"vest14":[["f76a7e57b231545ffe12dc2d5b8f8ff483a3b852a5cd4ac687998fa9b1aff11e",359420,359420,"x",1802586,1802468,"09b54ee3c9de0b0cd53402f241bc9cc14fd0d1ee77d1e0f8166868dba8d6f28a"]],"vest15":[["91edf2acc75ba564952f9a45468f4052b2498a44f4004da12160e410860d9b69",262876,262876,"x",1546613,1546484,"ffa71eb9bab27f0f48fb781ba91811ce15c14468ea5b819e904b10564e4ffb6d"]],"vest16":[["2e424338a9c5b4fb8c77352d7ceec472090f7727c3aec145f910db9a53619697",295592,295592,"x",1507514,1507396,"ee07ae3b1c55dbfbf9a60d9e7738aaea689424ed0a5e9bf87b4553cd28548a5d"]],"vest17":[["f57c60783e61348348b9ce204ed7b9e0c15c87efd074924b861c4c063b0576ae",336064,336064,"x",1709333,1709204,"5aa3918a4ee7895a02dee13138791c67b8f7b86503bc54514aea37ade2579681"]]}, config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1865636,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const manifest={"engine":[["7eced2fb834b1477bf17b27f3c46222c919726bf2268e0f1213ad03b95653d42",3500000,3500000,"x",37695054,37695054,"cca8bc7c462d348aaa3f318aecf3281d99bf219e182256412711b24f0d086d80"],["7838b5205394665512071c93e490e0014cffaaf66d7795e62ef6f5cd4c1f3fe2",2767820,2767820,"x"]],"bag00":[["8eccd3e97bd7013bac7aab829c33add506b6f237e9d9f13de6081aa0839f0361",35560,35560,"x",353740,353688,"13bc8b312217ba0aee35faeb53414e8b261299ebea5a3bc225635556b18d254a"]],"bag01":[["a6b405b1d93fa25c68f455ff3c8b30cb0e00f1d437a08d30c9a2f0d3fec0dfe3",51608,51608,"x",593458,593384,"a2a478ff74ea3d38f80b18af7a9b28b1939c61367a817198a46184e92debc6d2"]],"bag02":[["7ca982e43512f239c17829db8c5d0a96fb784fab1ab496f3b52db8a2ccc79b19",58728,58728,"x",763815,763752,"e5b73ad5d1e1de4c093729d29c3c7f5ca205e8ef786acd46f04b3674c3abaf30"]],"bag03":[["5c3f52bc9a54bec7ef796b629c8175c5831f62eb63c03372696e54f59f86b73f",35132,35132,"x",354097,354056,"1b285033283b08607ff28e14d916d81a88cb9a353b83c14e3f2f443c640eb227"]],"bag04":[["7804a68907b7d9be7a183551f579d80d47dea9f5406ba0440809f195bb7d7142",52656,52656,"x",609804,609752,"ceaeb7e5ebc43512c569aad8831d26836fc7984794f4d5324d3e0aaefa718e24"]],"bag05":[["b994eae58105a51ea8ea5f3eb6d930e2aab3f41e7adec9649a7b4c1f54bf4f68",57924,57924,"x",767580,767528,"fe10e2736d37b01c1ceb42c2f24ca9107062e84f00542a71d336e64df1eb5bab"]],"bag06":[["4088c21ec50ab90a032742e58158bad2b038d7d7ea5191ffdd01bb992605247e",49164,49164,"x",560999,560936,"603f443768e4d5521d882128369a093cd0193b5bb8e02c43704d7b3101a4c10d"]],"bag07":[["e66d4d76d410dc09380f4067dcfb15359b5835c7306eccce44ab49ccb8726773",53880,53880,"x",611842,611768,"ea2707ec5c05e8ac4894ee7ce2d767162edfe99fbcbbf4662ab1788046905af3"]],"bag08":[["cb926ae1834ae57cce8ccdd9514de5d2344c26047a948d8abad9487a1401e7ad",69440,69440,"x",903485,903400,"16a55ba8bc94140365c349c137bd0bdf819e8d891da5c961bbc8147383a2611a"]],"bag09":[["8d0f5238cfbbd471bfcab0205e00ff8c2b614ff8d9101f0cce84adfcd928ec09",53224,53224,"x",584759,584696,"1c2f1beedfea63b476181092f5e4045659e041f60331f58290d308a40a36d521"]],"bag10":[["85b462e6d4834724843a88541c319bb42925316cb6a6d43f7a757ee00056899e",53088,53088,"x",626551,626488,"fda960ae290800012d6ebc1f10bd3523a8b60c6164555b9378ab2c36280c9ded"]],"bag11":[["c7c4cfe9dbecc4b15b3ee5295c281399d5fb9dcbd1ecfff2d08c63cc16bb9c08",72108,72108,"x",943293,943208,"9dcf64367c712d64badba917d8630d71200e1e0899b8d5830ac759bfa5f1f77e"]],"bag12":[["713c6e32c1e9618948395e4583b56e4c1bd1ae53abaae998082a5e5739d4a446",51564,51564,"x",590039,589976,"916451623733dae0b2050abdc9a9cedf2769bac1cce561781fab9a8cc89bc72d"]],"bag13":[["bf176a89d9e1a5480723d5e4cd2927271ecd38388f42261521e88a665cd9a157",52052,52052,"x",608951,608888,"5a3a046dbb1a05915ce89850649147861927d037564eb43550a1e67ce8cf9c27"]],"bag14":[["fb00455d59f051bf5c83a8086bb62f1f9001b1290beda07af089822f9ca699f4",69608,69608,"x",940109,940024,"94c837e70e99df860dabf67bf6990d4219525f17e72c9e011559404cf395ded6"]],"bag15":[["1284ff47cd02823e8b62e5398944bee15d21f0a8bd0416a5bd5bb749ea8843b0",53256,53256,"x",596146,596072,"d2404e852d5146c9f2617284fea78927047a3c4dcd4a5d4d3b6fbf3703981eeb"]],"bag16":[["42d0aea8663869740c5b9a71f691d9db1ef1ae417a9fe538ea5d9f484f4f2fa7",53408,53408,"x",626140,626088,"956e5547c48de18e8625fbfc8281aad3c5c157fd5635949989de5a27da26aca8"]],"bag17":[["a1ddce6bad82a56e8838d889bb166a00a87f3816d8ebc8d4afc1e50cba57eb39",70860,70860,"x",949085,949000,"1146f30fb0dba728324301ac10a97dc18eb329af6a953d00e106bf7e4f01a8d3"]],"boot":[["b2aa0678345ffa3a5698155423a77497d863954d59bbbccca6d791212539b1d9",1720592,1720592,"x",1865716,1865716,"bc4850b22d3a2e28aef71b9f180078d64a7deb2f1ebea5cccad2da8448c4e6cd"]],"charts":[["d3fb8f4f9ce9819be8f494243dd50e60dc430934e4baf1803ed945eb75bd4e81",1636724,1600264,"g"]],"field":[["f9638654d317a1e647ccbd1841052c233d3073d0f4c9f97b9a29a894f53f34c1",1316492,1316492,"x",4033387,4032752,"f37a25dcfee013f42d5f7543bd3c3f9113a6f70dd8d972ba2f4e2dacc20cacfc"]],"hall":[["c297af046e18126c29b4784a726c149ecce5b8c8c3381f6b76d4ce391f4aee61",3500000,3500000,"x",110271098,110261520,"b4726d099df9a56077a730bfb25a934dd0f04b5b482dd96e254532d060321ff5"],["084381c2bccab74d744b7dd1ce93f57f5d90be7a830ab088e5cd8ec515f7206a",3500000,3500000,"x"],["a9fcd4d15401200c232ed68a232aeb9a63da94a537051d974bc6630db6f402d4",3500000,3500000,"x"],["9568f49030f2596a7d4a67cd1939dca63b43f95a1e42efd445140ce401c2f4ec",3500000,3500000,"x"],["b0d9768ce599f5064586dead41da5ac741940e2ac1161e941f2cb2c45f3a35f4",3500000,3500000,"x"],["d819a1d009f7a6305695321544105be8f118b904c331e84e3af2beab7e180b5d",3500000,3500000,"x"],["b740e9f190c61626bb91fe4328d5a9b1392a9ebb33d9776f94c8645f23c16b45",3500000,3500000,"x"],["c4815e200df390ae44c8247c9a91212dc2d2162e56a53b58cdc2ea9c9f6ccf11",3500000,3500000,"x"],["7c4493c3d6393b23bcdaac466e6da2b172fad31801424024f54d2d368ce3c5be",3500000,3500000,"x"],["45e342285e0307a11f2f3fe62f2eb15b324e7e2ae247408b6874033712834f5c",3500000,3500000,"x"],["f49e213ad14d9e5c2809c9559c67ec08ab5b66937312c81c1672b32357c29c15",3500000,3500000,"x"],["f03f38ec30e4c045e789bb8ac4e932e40e45a608cd9adfc449fd646d2daf74d1",3500000,3500000,"x"],["675d497ed1d412f958393cfaf2944da5d966f676ee8af60fb40bfd6615eae8e9",3367560,3367560,"x"]],"look00":[["b48d3f6693216724167bae742837fa4fb7fc267d77f42f5024690c90c7d4c25c",2606820,2606820,"x",2834200,2834104,"1bbef7abd055c6426a950b3132afb32a1377c76a0cc704a420b55a00ad28783a"]],"look01":[["5d0eff5f87bedf1561d6f52bec5a85ed4eb7f6f9b93f93081e38e7e7fb259252",2225528,2225528,"x",2376840,2376744,"28acfb72be129a2938e97d3b14c1e73861c389d5af87fa113b63637da8ab3025"]],"look02":[["a8671cbc8c7dbb056c9f2e99cfe41ae5e8bee6169bbab4038b0644cadd575db9",1257264,1257264,"x",1549324,1549272,"d3efdcb8acc57fcf3505054688d9b84c29be1dd200c0e40b2b1f6e108ab978e1"]],"look04":[["a7ea15b46681d267f73b392e4293649e09fb181eb226a04989471d088d8cd53d",39344,39344,"x",343757,343672,"7be49fadbd048d4cccac7872171984e57f68e606fa31e7a6317303e17d0dc3b0"]],"look05":[["9a5269b2dd5d856caaea96ccc9d3a1027089c8205dd6a5f4aae65ecd1b3e6b2c",2330544,2330544,"x",2630802,2630728,"14ec6a86c5aba20b39a528368899c6807783351be2dfac02135b07e21832efe7"]],"look07":[["f410b873b179fd78dc9df81cd020ddd1c166692cb361be8999cfbb9ad5565e4c",3427036,3427036,"x",3660839,3660776,"df63c090c6ab78add2db405060aac899c72a4d84a11652b08dfc0172a1203c96"]],"look08":[["2d0351e4bc1778d5559dae392db5dd78e3fd48c8bf2f576c3e5ebd04f0904c06",2440664,2440664,"x",2716829,2716744,"c3f6fb95dc9c0e61aaa17a1d8764b4a2f9f6321bc77a11d6ec1029cb1c6cf79a"]],"look09":[["a30962d7b1bf9dd8cf839556ff8f85262d9ba70be1cd88a965a5e431fbeaaa39",218468,218468,"x",830418,830344,"d774fdee9ca0f0b00c513a1c87107597b84db89dba90cfc1eee8919bc6d21035"]],"look10":[["5ce00dd2cf315406b9d8e3d69c64c53e85fdfba6267fc38116665e76714b741b",2092636,2092636,"x",2313885,2313800,"f1bc3529802de0b004ccfff58d77261aae46cd1a204ba991d6908871a18849fa"]],"look11":[["55ea2535f603ba100130bb4178d24d2b0ebf1bc894bf093c7cafa526f57abd00",1417384,1417384,"x",1684541,1684456,"647c3681212eaace794bce338e830035c72bcffd60c712f8d426f7f3623f1163"]],"look12":[["b8c2ddd90c258cf1ba9afa3d9502f84f68b37a4ae185aedaaf63029ccf27f020",521700,521700,"x",748237,748152,"5eff2a166d2e4a5f39a29a8e80b7cbc3937054d6385caa793f9c0f7ebb8c293f"]],"look13":[["4c1fd68b7a7374c8356ac48a1b07b176f2d95d602ff7dbb62ef71df6f3d8fa75",2672028,2672028,"x",3051623,3051560,"eb62053ccd86888c1e34373baee3e0123b78f20eb87f0537f3485837d7f31a7f"]],"look14":[["39315c6d25d8bb2307bc82ad7baf74dc416a7130f69e8bf985f98d5491999ba6",2748824,2748824,"x",3043745,3043704,"b0c50cbee087119da4e5924b9caa10bc1f519b68ecb00caccb42ce398d78d794"]],"look15":[["52f96521ba1228abec17c14ebfb993f8ee5d75f439181b2ee692a671398dab2a",2247920,2247920,"x",2687699,2687592,"4d969a351ea63d03d50d39d0f8e707a489c0c0789dc1c918f0bdc21b514a4f69"]],"look16":[["556889bb4b31999edfcc81b02143bdd4663344e16834e20de24ef2d45a8860e3",2449876,2449876,"x",2764701,2764616,"a30316860e4a47c4c03b23b220e6ac16934afa5802c85b3087ad8ddd2f0c656a"]],"look17":[["a9ae5477305a68d535d1ca93ea8a56e3d6953cd9af688d1cdb83b63403d58014",122844,122844,"x",453229,453144,"d6ba042bcf9a09ce3ce9fd1328eb052fbf30b2604575d8514f330fd4bbbf0c0d"]],"look18":[["f8306299e769dc5d8a9100f1a4b41f00f00afe369b33fa1f415f7ec7ebd789f6",3372368,3372368,"x",4437658,4437496,"0b8d36d271675b613c571a99df4169bd4228ccd2e1b7cbf29a7e4b688d72a904"]],"look19":[["9cf1c702c8d0938256e48a2b1f3a46011e1338806b2a72a3e679df8d26205e04",1028020,1028020,"x",1729948,1729896,"953ff93c883270e5cfeb3dcd3a8565af169b84e2adecfc1f21e2ce69d3340c65"]],"look20":[["76c75fd504d700ccc266a64fcc54aa233565123d0dfca016d8da0087a7fa2f59",2619728,2619728,"x",3258931,3258824,"a27a141517f62bb8a4f528767486afd7ba3058dd400c7f4a3d432f0dc42634b9"]],"look21":[["e18265091ebcff43a51baf893a7530f072416f87152ab458386f9c177b17b198",2229344,2229344,"x",2321766,2321736,"25882290ac6131012019f012b1aefa33cc0a75014818d3316c10e62d512c448e"]],"plate0":[["692963525e26e63d043f327fd322ad43604f7381f3b930ecc21ebf790826c626",444400,439096,"g"]],"plate1":[["74ba1bfde37305b79e2534ec0bb4750e06caaf2974b263199a398ac43fd87b48",452176,447266,"g"]],"plate2":[["1d63b6455608616cf8994299b68e2a0413bfade3eb2e79ab39e09e0f0d93a00d",461616,456845,"g"]],"plate3":[["1066d4c0253e501923df598e3e076488105f513e52df7e6b3c48c3bada1efc20",450944,445204,"g"]],"plate4":[["1d2b5ed747020345ab50634bf338d564c592d1d85fd3f53093e0b6da5e48f905",471760,471760,"r"]],"plate5":[["8c4687a38fbdf539b3990709800a217e223da735c6c54b8296558cf43562542e",431088,426030,"g"]],"pool":[["5ad033fd94451349ff9f5235ac054de27d328c0de72d108aa174ff343edfded9",3500000,3500000,"x",10011565,10010644,"54cd18c9c50af89c9cac20207b92a41af4f0a7e1f5595f0376705602ee21f234"],["6dffbe9d6d021d2a35fb5bee30a12197fd8c15420ab022576a0db98f0ffd16b3",195832,195832,"x"]],"radio":[["121d011370102fdc8108c51ca966f9998d2fd310bf28d8edb31682df016eedb0",4881280,4674466,"g"]],"ruck0":[["eb08ae1c50950d013a30338c572b1286229e27b177499bca5a682513d61a41aa",273116,270077,"g"]],"ruck1":[["a788b9bf10ef302ffa3b8c102a2fb073795d1cb3b797c729482b9ca9eda7d0c1",265436,261868,"g"]],"ruck2":[["3f435fe4ce454e04e92047bc6e1fedb7aa1f59478fed566c71cdeaa88a1c7dcd",269036,266052,"g"]],"ruck3":[["3e8b2dbb1654d175a747eb7fc3de943e487d4f6ece64b9afa16cddcb21d65e3e",261612,258233,"g"]],"ruck4":[["c6d73f61fb607fc99784d346e1234ecd6606c7dabc2b45939b0b77c112e54b9a",269340,269340,"r"]],"ruck5":[["ffdd349a4fb7812b6b33eeafdc0cec27a303e90ffc45150d31a287e26cf8e9f4",253340,250165,"g"]],"vest00":[["3e1f92614d32df18110fb3744389b4e208956f30bc372f2bf4c71d35a3cb2cdf",231616,231616,"x",1381983,1381876,"c81c28305dbac76e93b48b4321b6a46101e684c5fa3d4db9a87034d041e3c29e"]],"vest01":[["6297f6fed9f49d67ae906e3f2b56904c691365725574320943bba5a2daa56473",247496,247496,"x",1313578,1313460,"aceda9351c454afd56fc1eb381a257e714a99d9d29767ecd7ac20cd5830b21bd"]],"vest02":[["7f8ce0c07cc317489e00e98841cb1498fe96f88d75a90f95475ec3df1328b130",319720,319720,"x",1580000,1579860,"ae56c42dcae05bdd889dae31d8a2959db1c1b1f0e4bddde57f9bfdf7da37b781"]],"vest03":[["9c5610b6ac59d7e8a6806f6a2f777467bed3c6b1366cfbc01cfb07c6e01884c7",244260,244260,"x",1494144,1494004,"c9bd7a6b21f5d8dfe62eb4b68ec5713adaf4002ba4babd116157f15ee039bb1b"]],"vest04":[["7c75a096059e33786cd3450ac7be44164683ad3c082a9c2d9797eb6da846a2a6",269692,269692,"x",1424180,1424084,"cf15e107a8e4414da63768d591c64c0c8daf3e00847a588f4f4d52cf016bb5b2"]],"vest05":[["65762b8147d097fea51ce7c3457e47a9ca20f8353de4916ceb1a87c3fb126413",336408,336408,"x",1667743,1667636,"ef458b43f865e025cffb5b9fdd52bbdb4ebe6ac277951a997e37bc2289dacc73"]],"vest06":[["13d65f5af8cea4cf3204c93c4116841c607bbb72f239b5d2217c14d447969669",249524,249524,"x",1438336,1438196,"df9fb108fe5836f430a4a90e25137e86adc87226c68296c06e58bac9f55112dd"]],"vest07":[["acbf81c0a13dd1859a348a4f7c0104ff12706345d39ceea0640f8def12830aa6",250980,250980,"x",1336271,1336164,"0b7b7f2ad811ccd28339304df50ada0ed5dcfd73200cb2fead65c0d469bfc88e"]],"vest08":[["ee3cdb2c7346a8c6722fd97962e0123fd1c95c44379ede41e988a8f87624fb4b",322040,322040,"x",1605914,1605796,"ef4fef12cb0eefcdd054c53fed06b91a740dd810a6e2e0903b378c9f042ecc68"]],"vest09":[["fb1f69bb45724d87e6c4e7a4863b32df88dff1971db1a88e5d52c4f970243b57",237744,237744,"x",1450571,1450420,"874faf94602bb279dbc4e258a2ab244fd778cc6518336357c5b5e53b00b37775"]],"vest10":[["f2cf96dc4117018075fc3cbcd009338c1bb3a582c639eaba1ee07fb78ec645bf",285052,285052,"x",1451178,1451060,"028eaf98ca4764f16bd2ea862c8dc8535350d5990c379a11507b47f8faf9d9ca"]],"vest11":[["ea8c6d7c65f2663af8521179a19175291c87fa124d569482cfdfa9e5ba847dba",334520,334520,"x",1657818,1657700,"9f42ed91fafea05a417a22093f1a629821c4422d0401fb8981ad89fb1f41d696"]],"vest12":[["d41cfad55514113d2d3364064db3e0197e5cd6821f9527670e20119396cf0581",260568,260568,"x",1535445,1535316,"eeaaf0bdf6e4c75a1f2cc64934ee36ac8aeb308f864a8285d41a01356ca39fb0"]],"vest13":[["f6b26e72d8de07a0cef4b01e3c237fb56e1e032c50659af1609d27c83b7f6225",322136,322136,"x",1620826,1620708,"a8a719bdbac0c137509d6df9ad18c7d06dad4003a543f8ab8e3a700f99a19ceb"]],"vest14":[["f76a7e57b231545ffe12dc2d5b8f8ff483a3b852a5cd4ac687998fa9b1aff11e",359420,359420,"x",1802586,1802468,"09b54ee3c9de0b0cd53402f241bc9cc14fd0d1ee77d1e0f8166868dba8d6f28a"]],"vest15":[["91edf2acc75ba564952f9a45468f4052b2498a44f4004da12160e410860d9b69",262876,262876,"x",1546613,1546484,"ffa71eb9bab27f0f48fb781ba91811ce15c14468ea5b819e904b10564e4ffb6d"]],"vest16":[["2e424338a9c5b4fb8c77352d7ceec472090f7727c3aec145f910db9a53619697",295592,295592,"x",1507514,1507396,"ee07ae3b1c55dbfbf9a60d9e7738aaea689424ed0a5e9bf87b4553cd28548a5d"]],"vest17":[["f57c60783e61348348b9ce204ed7b9e0c15c87efd074924b861c4c063b0576ae",336064,336064,"x",1709333,1709204,"5aa3918a4ee7895a02dee13138791c67b8f7b86503bc54514aea37ade2579681"]]}, config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1865716,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 // Check once during startup. An in-progress sortie is never reloaded.
 async function newerRelease(){
  const here=new URL(location.href);
@@ -898,9 +1238,9 @@ async function newerRelease(){
   const res=await fetch(marker,{cache:'no-store',signal:controller.signal,credentials:'omit',redirect:'error'});
   if(!res.ok)return false;
   const latest=await res.json();
-  if(!latest||!Number.isSafeInteger(latest.build)||latest.build<=1797253547||
+  if(!latest||!Number.isSafeInteger(latest.build)||latest.build<=1797254000||
      typeof latest.version!=='string'||!/^[0-9a-f]{12}$/.test(latest.version)||
-     latest.version==='33e90085bf4a'||latest.version===here.searchParams.get('v'))return false;
+     latest.version==='2a3e80d6c607'||latest.version===here.searchParams.get('v'))return false;
   here.searchParams.set('v',latest.version);
   location.replace(here.href);
   return true;
