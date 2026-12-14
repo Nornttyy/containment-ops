@@ -15,7 +15,7 @@ body{color:#e9eee7;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-se
 #canvas{display:block;outline:0;border:0}
 #loading{position:fixed;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,6vh,75px) 7.5vw;background:#101617;overflow:hidden}
 #loading:before,#loading:after{content:"";position:absolute;inset:0;z-index:-1}
-#loading:before{background:url("./pool.jpg?v=9e8002c08f0e") center center/cover;filter:contrast(1.35) saturate(.65) brightness(.77)}
+#loading:before{background:url("./pool.jpg?v=e67712f0fcdd") center center/cover;filter:contrast(1.35) saturate(.65) brightness(.77)}
 #loading:after{background:repeating-linear-gradient(0deg,#00000019 0px 1px,transparent 1px 3px),linear-gradient(90deg,#02090bf7 0%,#030b0f99 34%,transparent 79%),linear-gradient(0deg,#020608ed 0%,#05101444 41%,#09111218 68%,#0e1418a8 100%)}
 header,footer,#readout,.meter{display:flex;align-items:center;justify-content:space-between}
 small,header,footer,.eyebrow,.meter{font:600 clamp(11px,1vw,14px)/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.11em}
@@ -40,16 +40,16 @@ button{margin-top:12px;background:#f4ebda;color:#171813;padding:10px 30px;font-w
 </head>
 <body>
 <canvas id="canvas" tabindex="0" aria-label="收容行动游戏画面"></canvas>
-<main id="loading" data-release="9e8002c08f0e">
+<main id="loading" data-release="e67712f0fcdd">
   <header><b>04 &nbsp; / &nbsp; 地下转运站</b><span>CAM 04 &nbsp; / &nbsp; P-01</span></header>
   <section>
     <div class="eyebrow">CONTAINMENT OPS</div>
     <h1>收容行动</h1>
     <div>搜集 &nbsp; / &nbsp; 生存 &nbsp; / &nbsp; 撤离</div>
     <div id="progress">
-      <div id="readout"><span id="label" role="status">正在连接转运站</span><span id="count">0%</span></div>
+      <div id="readout"><span id="label" role="status">连接地下转运站</span><span id="count">0%</span></div>
       <div class="track"><div id="line"></div></div>
-      <div class="meter"><span id="size">正在检查游戏资源</span><span id="tip">首次载入需下载资源</span></div>
+      <div class="meter"><span id="size">正在检查游戏资源</span><span id="tip">主菜单  /  资源按需载入</span></div>
       <button id="retry" hidden onclick="location.reload()">重新载入</button>
       <noscript>浏览器需要启用 JavaScript 才能运行游戏。</noscript>
     </div>
@@ -58,89 +58,180 @@ button{margin-top:12px;background:#f4ebda;color:#171813;padding:10px 30px;font-w
 </main>
 <script>
 'use strict';
-const manifest={"index.wasm":[["6d5685e5682a165648d79fbe808464ba8e5c0ee742019c5e32b60014a800912d",0,8388608,2258130],["7d3160c2b84a5a5d5a20c50be7d8a921e155dd2ae42c1d61b37c6ea3054320d5",8388608,8388608,1814852],["b8eed238df560a24bee30f8e6763a91a588647eed35d094274530b573790af74",16777216,8388608,1949287],["0aaf62d8bd6a9e8011dd08e6a39d728ba19793b05c9609adf1352f839e4960aa",25165824,8388608,1951769],["bcbfa27c0d74de08d70f7377949d03104ee65c15b8a1602c220ffaf836a4f021",33554432,2430505,877068],["e5ce42d6266c82859888b71948453adf32d94249dfcd5051e596d937b84ad4a0",35984937,1710117,723420]],"index.pck":[["e177479ab0034c1d2c979129583533a07fb03bd302efbcb2ba3cd3ad18e88463",0,2788653,2679716],["8356f287b3372062093f3c53129c9e51cb175741c30a35edac6f51fcea211bed",2788653,2217170,2217170],["0aebc548890bcb39b65943a2fb6173b2aacd6e6a937a23af6d4eb7956f1a94a3",5005823,5810258,5810258],["5a63242503137757a6692c631936f9419854dae282e356dbf36964a379cd34d4",10816081,5299140,5299140],["3623d49e140e861b0f43a0e7d18aeb261c296fbff7f8982f0c9dfafd1559ca12",16115221,2950211,2950211],["6ac6bbf372cb346cacd90559367bba8783e2e708df94255dd3c02f0b682b965c",19065432,6281206,6281206],["7afd127e5a9d4021a70845161cc4bbadf1db173c0a0fb234ea7c320222ec5b92",25346638,8388608,8388608],["4f275b70d53a956e1c815b553769ced1a15868032f3b002baf22f63b1f4d0e19",33735246,5670900,5670900],["1c5537beed1d6f6fc593c94aaa71e0201bb0ec1a991c1ba1ff33596895ed7fb1",39406146,3729313,3729313],["fd4da05cb81206c89deb7503eee1dd8951408ecad05153ca347f50d905b2126f",43135459,8388608,8388608],["0b7024e3f9b318add3119f7d981292d9a640088028d02531658461c5ce2391f3",51524067,3078100,3078100],["0e87e990ef78cb348614bf7acd7c947c0c4fb5507af8144506b9bdc8bcebda09",54602167,8388608,8388608],["777640b48ed6d0a9859b1a7f3a432fd6977f058304158a6b4f95c399524f8d73",62990775,8388608,8388608],["aba9ba296e566259dd88a1ae87c8091ec4aef3f12d1ac048ae25a113bccd2ecf",71379383,5270617,4963315],["1dd65f7c579dfd5efda48e86edb7908a8125dc1feed782e42208eef2175eeb20",76650000,4749404,4581742],["f2f7f2bc43f49ebfb982d1d60bbf309ff2987e37bbd02ed8e68baae5d06a3d33",81399404,2420895,2420895],["d37f00788a5107c63cb859ce9249b54f40bb0ab3512976a4d4aef0792306c805",83820299,3929358,3929358],["80eef101e93ff39e14028f875b5d49e9828f888d7630147542c9f20077d0a54b",87749657,4158568,4158568],["6e0c07e07bea28d5756008db517422f84df86f45f83eb0d055768011de8d47f7",91908225,2179850,2179850],["48d67e6b117fa7a286d65ff1bdf501269c7396bdac6ad887453d1dc733fc4a0e",94088075,7991135,5692552],["b355a3e77c44d630e7ac85817aec644672618c832123c6eb73dc6bf43319c4b8",102079210,3513786,3513786],["1bcc902c485e657f3536e4b943b1a6ed359362015ce06b035f637644037cafa1",105592996,3084524,2961460],["56623a1744e1355665d543c8e01f3e83bc01299a9e1088d8281c4a897645dbda",108677520,8388608,7987973],["18397565d8858d62a00b55064f26948909d4d255c4a06c3bdc4098f4512e230b",117066128,2286788,2192844],["129d1761ab8f12d2d5f1df55465fd1b9217c9c567ffb8bace3fcaefc3c0778cf",119352916,6068193,5607872],["d14ee1105604b986cc59da81a734e79d727ebf64304ac8969f3b57b8a17cc386",125421109,2998894,2708963],["5260b0bf812b2de0e44915460317d68ff9e0f7a623abf5e08cbee2ec22af2fbd",128420003,3229668,3048136],["96626fd658f3da3cda0a327071ac27bd0b3d696090ee6d5257dcc3b79652d99c",131649671,3132720,3012011],["be1cc4bd4f659e51ba5b155732c2af41fdda8ba49976dce1891ea08c8c5f2e3c",134782391,2780451,2780451],["430e28bf220e9050c2567427bdf51bd469488ff105ce3e79b18c2d9d341727e1",137562842,3549213,3549213],["86da891b11b07735d5d91a12178d994a43aa645661a231712b627d594fdd41ec",141112055,3555795,3555795],["6cb598fa195e1e8531de14da588d9492471338a6799ecaac77347c636e5b9dfd",144667850,2477138,2477138],["09593aaedcc5155265749a246a44628b5cbf45ff4d5184a73b66cb6b147f51cf",147144988,2242364,2242364],["7bea9ff5974cd8ac11895b2e800252e2258289e553493e0cf9549a9d3bb3e23c",149387352,5486768,5486768],["4311359925ecb82472b299e8c3267f544d2ee98b0f2fbeb39098fc4f6ef71f89",154874120,7007567,6505988],["47bb3ba84d358a7cdbf7edfe8f4586c3993e7c11bce153106015631f013729e4",161881687,5530391,5530391],["e589a41269061ade6a52aec608ffa7581dd115932a5602aa4a887a3183d890e1",167412078,2825915,2825915],["290ef985329a0138e5770b17c6b1d4e58a6b5e0c280e3d75225df67573e4d37c",170237993,2278176,2278176],["7e36eb30da79a6d1aef346ad09875fbcec6861c4b41eaada391134d6435d1837",172516169,3456600,3456600],["97d459f552ed891ab9029b3d7a9a76fc317804bf3550f638190fee8bb808af04",175972769,2212539,2212539],["c8d2e0f206dbce81611c93e4ef6bc95cb5a3fc9621eb67eb7ca6abcc1bfe2fd3",178185308,2897634,2897634],["7b05587c5213ecf097bf8cd3afdbd56a3ba5dd2915c8807cc4cdb3fb133c5eaa",181082942,2613629,2613629],["51d5abe9f4a6da32e065c5565528fd2a1705d561a0979a3f26901e1041649f04",183696571,8388608,8388608],["3e92b998bafc69dbda446344f7e5289366d6ac2bc5977f9f498875e7b756c915",192085179,3285461,3118947]]}, config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":195370640,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const byId=s=>document.getElementById(s);
-const total=Object.values(manifest).flat().reduce((v,c)=>v+c[3],0);
-const mib=bytes=>(bytes/1048576).toFixed(1);
-const seen=new Set();
-let obtained=0, failed=false;
+const manifest={"engine":[["6231061140f8999b84838cca3ee79248ca697cf2f6bebfb9bfd467a2dd2a52b2",37695054,6765574,"b"]],"bag00":[["548c8f015fd296924061ebe33dd7a3b8ad6253acad7a95fe882208518b8fda5f",56104,56104,"r"]],"bag01":[["2efc0727df5aedaa65f84a920f53b0ae7078845f18b101fd47b3d4fe4d716e53",86824,86824,"r"]],"bag02":[["fc7e8f17cdd0cafa36f21647b58d57212476ac8164e6e9ac8f60b10bd3772d7d",103544,101199,"g"]],"bag03":[["c8dc9a0091da2bfe0e858e905a67437f27f6e4bb40159ef9f1613caa9c5f78cd",56328,56328,"r"]],"bag04":[["b723ba81646ee9f7533fb44cf7f7eb806e07f4f253bc1b2661483712f0b8ee7d",88984,88090,"g"]],"bag05":[["5d858bca3c58395c3d59f311cabb1fa4a625f8198faa16014df1fac7d2e16523",103432,101626,"g"]],"bag06":[["01f4efbf88577c792bee12e05b723846bbd6848898c4b6924c6a3da692604fd4",82984,82984,"r"]],"bag07":[["e6176cf43e5498874db359d8f7603e38920388bd7dfa22ed4c245bcfc8b4dd5e",88328,86898,"g"]],"bag08":[["e64b6cc1abda277fe7e2fd0e2303e07b893e782eb14798d9c745548a0394eb75",123816,121489,"g"]],"bag09":[["b248f2f4b705b813cf95c6a94d9f4fcdda346ccbb36394d1b7e1e73e7b2360ce",88824,87850,"g"]],"bag10":[["ea328c6a9ad1c132c591cfa704fc688fd6966326604e534905b1f133d22767e7",89448,88473,"g"]],"bag11":[["04397862f8d7e190cc8667364a4877785d6e67e8b8e5aa08ea28494a6e5a9434",129096,125847,"g"]],"bag12":[["c992c4fa689b389f6f636524d242e4de218b2fb6436d20fdb33e963f8d57291a",86840,85930,"g"]],"bag13":[["64194c5f455fa18d5abbeb184d66ea486beeeed88548768bf0c9b010ac697fdf",88200,87064,"g"]],"bag14":[["53008d13ff2a7c06de0fb1a21418193bdff12e89f25d6c7bfd12df953bb270e6",126808,122385,"g"]],"bag15":[["643b123ab665dd177baa8f3ad4031e827514820dafcc1cb44fb101387eb0e2fc",89336,88121,"g"]],"bag16":[["470af0789a5e97c9fcab132d7d3c2eddb0339d024927041eb022d7cbfeb60894",90904,89948,"g"]],"bag17":[["06f2788fc6ee4b437f099a4e5164d424dab93eabe2f590619c3577a546623420",128472,124716,"g"]],"boot":[["de0d1d5f36d632e1d3c4a0f34e8bd091581c02664b8501cceba92ba856909270",2133980,2004088,"g"]],"charts":[["c0f8eb04108d46e0897b8953d29ff8eaac689e52f97ca7e880198a1d2746c779",1523412,1445566,"g"]],"corridor":[["be75da5446d63068a4d25102ac84a0e09040e1a979b13607b562ee08f5b56a73",2642448,2553044,"g"]],"field":[["b92b29c08aff7fb0c842f2ca784303d203c5abde64a14646bd5972c32f255f47",2536212,2536212,"r"]],"hall":[["50e4686789f71309b9a2f3b2d11c579d474436d154869d553b057d37da6109e5",2512445,831227,"g"],["b18811e81f2ea465ffeec59c554ce11324a246b4affab1199e3eae95c0d07d54",3197297,3088852,"g"],["68eaafe7e9bf9c4a9638e388c332da5a7e618d07d4ae83535b1f46207b06a6d1",2066768,2037771,"g"],["31532525206a7ba0c028e11e88ace64cde8b2edbb1823b9ef719f1387f17f79c",3818793,3818793,"r"],["85dcaa1f786843c7634c9c1d8a3cfbd3c8ae8360bbe3384026b40e1152daef52",1543576,1543576,"r"],["fb606bd2c4afc60aa40fd7251e9e6e8ad1d5c4c450c22dc19f1b57d785b86a88",1607781,1580661,"g"],["76dc1dfac464e94adaf1ccc840f99677f22c82c9332a320078248507ee37060a",2338117,2293702,"g"],["a776539c3ed4ccc19e02e085bd4b1ff30ee0658bdab7ed6adc70406cd676b6a9",5000000,5000000,"r"],["62d93ecfc17327e48c6ecf06d6de70bfe36386b651a2d16e1dc0c20ba33c8e8f",4203381,4203381,"r"],["db1ed085bc1f79695affbbf88344ba6e21fe3642866b939047e4bc5212c3792b",4981803,4476947,"g"],["144bde25f2f973bdfa52c65124241ac7c617be1368a0030dfceb90be93af55b4",2269417,2110405,"g"],["6d1c8e10b004c458ffc321b5b09e944a874220427c14aeafb33802d36c519c8b",5000000,4490951,"g"],["9aa4eb5e07fbe4f1c67a1f2f33458478c657b3f768eca2117d7b997598d6a6cf",2898749,2724393,"g"],["94826e2a4e6ed405322f21ec0854ef6bb9bc67e1883dd6070fbc56654a29b655",1978166,1978166,"r"],["dcb0c4c666465f3364adbe3cf9fa3e4a5f9d193cee4244fade63b38fb637f04f",1814390,1814390,"r"],["4ddf68c537e41f66fb220f6b296bb6d50344fa8ded75079709124874fc13b3e4",5000000,5000000,"r"],["b8761ed0430f9da886def67c10a4e8ba4aa9da705ad743ca6b9620f360094e71",2607179,2503490,"g"],["b5dcb7aa95aa8bcf18250df14d9d94816a280fa7f99e22a416435eebd70e4a3e",5000000,4669173,"g"],["b41292914ecd44c1ea79522a50b084241b597c846b61f3f7a4fa54f11962c25d",1410570,1286493,"g"]],"look00":[["9ce8262688f220a12f7090675fcf1fbd9e6933c8aaf4485a791c162418e26570",3662712,3662712,"r"]],"look01":[["b491944109a3eeb104fdecbaf6fb4333f394b44b1ddd154cd20b87ceec02ca89",3130584,3130584,"r"]],"look02":[["fd5513000baa9622829fd57e36cdac73d6eeeebc6c9af6928dac9e770594172e",1749272,1749272,"r"]],"look04":[["07b25c78e8b891661d9329ada1aa59a046dd0f6eabd63bbd46af65da5f8289a5",52248,52248,"r"]],"look05":[["0ae0fbe5a5b8185094738a4564305939ff1c76cc354f0f59d6bd1de219f7138e",3274792,3274792,"r"]],"look07":[["989e9458ca934749d106f8f5f6fbffde43e17462fb469ca492736cce91003de2",4685304,4685304,"r"]],"look08":[["af0a396284e69bec962e8f583cc2ed611dfb455ec6f202eae32e46beabc8931a",3426744,3380250,"g"]],"look09":[["929fc91ae240005d17e406a3690ebe0307a06047485004e9e17c9297601a648a",299416,299416,"r"]],"look10":[["478631a18a601b520779ec5704e51017886cd028934944899cefede6c95263ca",2877832,2877832,"r"]],"look11":[["afdeaac174ae4a68d3b0b4029e45b159ad74d0dca72148257ef2a613c6d6b138",2034072,2006070,"g"]],"look12":[["df8259e32f06cef746368aeeda294a33a3745a02871a7d47fd80bbb13baba725",746584,746584,"r"]],"look13":[["6ecf7b6ad77c8dd84f569f0acf88d212eb1c3ba634a75a8f0ae2ed56fc6834af",3660072,3660072,"r"]],"look14":[["99093336d42a6e528759f6c8f4b205be753d0f848c3a12d6b228b0d34b637c03",3889112,3889112,"r"]],"look15":[["3ad9bbd3075379034efaea5c3afb5f9c6a6d92134879755f0be4a42c73859591",3167224,3167224,"r"]],"look16":[["ff0748a42809a2b662a826a98f3b35459b4ecf014cb9737a96398b7c0871df79",3394184,3394184,"r"]],"look17":[["7b4c9a7cf9fe6a399804186fa85967cbafa0d6e15b97cbfda39a0918c41c8717",166072,166072,"r"]],"look18":[["6d50cd19b0dc7adef0cec1e52d58fd01730a3c02960f00e26c2b98074a69e531",4729064,4729064,"r"]],"look19":[["619eb558a7ad2ba23484a9127b12a77e57b8facf55065bfccdf27307ce12aa9a",1423000,1423000,"r"]],"look20":[["6dabd58ee87f1a3feb975693509bcc75ec5f1f9f477ec2edb79adb962fbfd7ab",3521208,3521208,"r"]],"look21":[["3fad9e95036b77c1f6154f97dda6b0b21bf891b7b827ecea7ec12e262dee9ab8",3109880,3109880,"r"]],"plate0":[["2b8edc92e2e7567e137900bbcad7545bc76e65e765e71ffcb4bd3f672326af32",642784,642784,"r"]],"plate1":[["86fcff10c393d0f4555baa125dd6f0a039c6c07f478f2eb28716f5d2bfec5cc0",654704,654704,"r"]],"plate2":[["94b7d9e8064502f51e8928ca093464a5a6ae5602290770eb4565f43e5b9f809a",668752,668752,"r"]],"plate3":[["d4de4f481460447924c00f587aece58b151a41c2ea22b0e3692c53e4bdd4ddb8",652752,645915,"g"]],"plate4":[["8f2fbce6b31b678c6966725a74e1283a05f71d5944918e8a6b7d369eaadc2533",683568,683568,"r"]],"plate5":[["18d5028a2ac334a9665b45f6d5cc3087ce144efad41a23c52c08762b8b7e6428",622560,616242,"g"]],"pool":[["e7b14492e69b37bbdc10bf007a87201ba2b559ac9bfb57cff26bba40c181db84",4533400,4478181,"g"]],"radio":[["121d011370102fdc8108c51ca966f9998d2fd310bf28d8edb31682df016eedb0",4881280,4674466,"g"]],"ruck0":[["eb08ae1c50950d013a30338c572b1286229e27b177499bca5a682513d61a41aa",273116,270077,"g"]],"ruck1":[["a788b9bf10ef302ffa3b8c102a2fb073795d1cb3b797c729482b9ca9eda7d0c1",265436,261868,"g"]],"ruck2":[["3f435fe4ce454e04e92047bc6e1fedb7aa1f59478fed566c71cdeaa88a1c7dcd",269036,266052,"g"]],"ruck3":[["3e8b2dbb1654d175a747eb7fc3de943e487d4f6ece64b9afa16cddcb21d65e3e",261612,258233,"g"]],"ruck4":[["c6d73f61fb607fc99784d346e1234ecd6606c7dabc2b45939b0b77c112e54b9a",269340,269340,"r"]],"ruck5":[["ffdd349a4fb7812b6b33eeafdc0cec27a303e90ffc45150d31a287e26cf8e9f4",253340,250165,"g"]],"vest00":[["18fb173746779aecc0cb8d479290d8d7f3f73bb3960d18d83072bff45f6b7a01",306500,306500,"r"]],"vest01":[["ad11c833a2091d2fa77342a01cbf52d5134314fd73ce4c4562fb19f6a7a6f864",320148,320148,"r"]],"vest02":[["8e4ae4b85f0452102afa8179de3f5423c94e109df73867ff957a2c0bd599af6c",407380,407380,"r"]],"vest03":[["35183aa2cf034860b0c18cbe38262dec781c86c027f94d51ea2c60f12af2844f",327876,327876,"r"]],"vest04":[["b7a7a4b2b3a627bdf883cfb930c86ef2215211f6f725ad772361680ea4c6ef2b",350692,350692,"r"]],"vest05":[["632fa1c3736eacdfd0b695697556e268058a9db4995cb8b0ef68cff71449775c",430564,430564,"r"]],"vest06":[["1e88709d54b5bc8c4c463dbae075079af1d309d35e1806a1fb6b301355bb886b",328900,328900,"r"]],"vest07":[["8909b8c3a1dd13d760c17ccce3ece6fff5ba91a27047b5130146f5ee5fc870ed",326804,326804,"r"]],"vest08":[["6d2607b31ccf5c561d3102c36987952b48e89957713a6c2bc51fc293de13a469",414596,414596,"r"]],"vest09":[["f78da91d0c067876f0646ec84aedcbb0a383adb4487eba0e67662549ab78a805",317140,317140,"r"]],"vest10":[["7700b73b122cdaa470a36e90e8e01246376c3bb6ad0d89d55dd8e008408f6f36",366100,366100,"r"]],"vest11":[["1a086d9d45c9fa9f07a2d86d52359965000f49e20d5614975b90c670a2ff535b",426084,426084,"r"]],"vest12":[["b7e6019a92bd5ecc3bb4198ea6534be95b96e9497a73a04a443a0d17e5ef6b48",344020,344020,"r"]],"vest13":[["c7fc3955a1d3e86a007ed077ee3e92da8342b55cc0127c5d95a326bdde30dd6d",412116,412116,"r"]],"vest14":[["88e7c40bdf1929b267fd3609ac408704674ee5fbb8d700de78ea33d93a091372",459668,459668,"r"]],"vest15":[["b254029680039465fdb5a46a29617331fb9ea0981dc8a78a826008c103d9b70e",344788,344788,"r"]],"vest16":[["50ee77f4b0951634f86d86a87e284c74166f75f83a66339c1069f52f259ed3e1",378836,378836,"r"]],"vest17":[["73092b61db05345b5f4fd3423808e6e0c791bdcb80babead280e26cd9db1e8f3",433284,433284,"r"]]}, config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2133980,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},decoderPart=["573f221492a7638fb785bf3d1ffc01ea107de88f8e1b1c8ab121747a08b299d9",208439,97517,"g"];
+const $=id=>document.getElementById(id);
+const mb=n=>(n/1000000).toFixed(1);
+const bytes=parts=>parts.reduce((n,part)=>n+part[2],0);
+const total=bytes(manifest.boot)+bytes(manifest.engine)+decoderPart[2];
 const mobile=matchMedia('(pointer:coarse)').matches;
-if(mobile)byId('hint').textContent='建议横屏试玩　左侧移动　右侧转动视角';
-function report(){
- if(failed || !byId('loading'))return;
- const n=Math.min(99,Math.floor(100*obtained/total));
- byId('label').textContent=obtained===total?'正在启动地下转运大厅':'正在载入游戏';
- byId('count').textContent=n+'%';
- byId('line').style.transform='scaleX('+n/100+')';
- byId('size').textContent=mib(obtained)+' / '+mib(total)+' MiB';
+if(mobile)$('hint').textContent='建议横屏试玩　左侧移动　右侧转动视角';
+let obtained=0,failed=false,engine;
+function stage(step){
+ obtained+=step;
+ if(failed||!$('loading'))return;
+ const n=Math.min(100,Math.floor(100*obtained/total));
+ $('label').textContent=n===100?'正在启动主菜单':'正在加载主菜单';
+ $('count').textContent=n+'%';
+ $('line').style.transform='scaleX('+n/100+')';
+ $('size').textContent=mb(obtained)+' / '+mb(total)+' MB';
 }
 function failure(err){
- if(failed || !byId('loading'))return;
+ if(failed||!$('loading'))return;
  failed=true;
- byId('label').textContent=err && err.hint || '游戏加载失败，请检查网络后重试';
- byId('retry').hidden=false;
- byId('tip').textContent='建议使用新版 Chrome 或 Safari';
+ $('label').textContent=err.hint||'加载中断，请检查网络后重试';
+ $('retry').hidden=false;
+ $('tip').textContent='建议使用新版 Chrome 或 Safari';
  console.error(err);
 }
-report();
-const cachePromise=window.caches?caches.open('containment-ops-b4-v1').catch(()=>null):Promise.resolve(null);
-const sha=async buf=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),n=>n.toString(16).padStart(2,'0')).join('');
-const fileName=path=>path.split('/').pop().split('?')[0];
-window.b4Has=path=>Object.hasOwn(manifest,fileName(path));
-async function readPart(part){
- const [hash,offset,bytes,packed]=part;
- const url=new URL('./data/'+hash+'.bin',location.href).href;
- const cache=await cachePromise;
+stage(0);
+const db=window.caches?caches.open('containment-ops-b4-v1').catch(()=>null):Promise.resolve(null);
+const digest=async buf=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),n=>n.toString(16).padStart(2,'0')).join('');
+const asURL=hash=>new URL('./data/'+hash+'.bin',location.href).href;
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+let decoder;
+async function readPart(part,progress){
+ const [hash,len,packed,kind]=part;
+ const url=asURL(hash), cache=await db;
+ let received=0;
  for(let i=0;i<3;i++){
    const controller=new AbortController();
-   const timer=setTimeout(()=>controller.abort(),65000);
+   let timer;
    try{
-     let resp=!i && cache && await cache.match(url).catch(()=>null);
-     const local=!!resp;
-     if(!resp)resp=await fetch(url,{signal:controller.signal,cache:i?'reload':'default'});
+     const local=!i&&cache&&await cache.match(url).catch(()=>null);
+     const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),45000)};
+     reset();
+     const resp=local||await fetch(url,{signal:controller.signal,cache:i?'reload':'default'});
      if(!resp.ok)throw Error('Resource '+resp.status);
-     const raw=await resp.arrayBuffer();
-     if(raw.byteLength!==packed || (globalThis.crypto?.subtle && await sha(raw)!==hash))throw Error('Block verification failed');
-     if(!local && cache)cache.put(url,new Response(raw)).catch(()=>{});
-     const data=bytes===packed?raw:await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-     if(data.byteLength!==bytes)throw Error('Length mismatch');
-     return new Uint8Array(data);
-   }catch(err){
-     if(i===2)throw err;
-     await new Promise(resolve=>setTimeout(resolve,600*(i+1)));
+     let raw;
+     if(!resp.body || local){
+       raw=new Uint8Array(await resp.arrayBuffer());
+     }else{
+       raw=new Uint8Array(packed);
+       const rd=resp.body.getReader();
+       let pos=0;
+       for(;;){
+         const {value,done}=await rd.read();
+         if(done)break;
+         reset();raw.set(value,pos);pos+=value.byteLength;
+         if(pos>received){progress(pos-received);received=pos}
+       }
+       if(pos!==packed)throw Error('Incomplete response');
+     }
+     if(raw.length!==packed || await digest(raw)!==hash)throw Error('Block checksum');
+     if(!local&&cache)cache.put(url,new Response(raw)).catch(()=>{});
+     if(received<packed){progress(packed-received);received=packed}
+     if(kind==='b'){
+       const br=await decoder;
+       raw=br.decompress(raw);
+     }else if(kind==='g'){
+       const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+       raw=new Uint8Array(await new Response(stream).arrayBuffer());
+     }
+     if(raw.length!==len)throw Error('Bad block length');
+     return raw;
+   }catch(e){
+     if(i===2)throw e;
+     await delay(500*(i+1));
    }finally{clearTimeout(timer)}
  }
 }
-window.b4Load=async(path,tracking,raw)=>{
- const file=fileName(path), parts=manifest[file], target=new Uint8Array(config.fileSizes[file]);
- let next=0;
+async function loadPack(key,progress){
+ const parts=manifest[key];
+ if(parts.length===1)return readPart(parts[0],progress);
+ let size=0,next=0;
+ const offsets=parts.map(p=>{const off=size;size+=p[1];return off});
+ const target=new Uint8Array(size);
  async function worker(){
-   while(next<parts.length){
-     const index=next++,part=parts[index],block=await readPart(part);
-     target.set(block,part[1]);
-     tracking.loaded+=part[2];
-     const id=file+'#'+index;
-     if(!seen.has(id)){seen.add(id);obtained+=part[3];report()}
-   }
+  while(next<parts.length){
+    const i=next++;
+    target.set(await readPart(parts[i],progress),offsets[i]);
+  }
  }
- await Promise.all(Array.from({length:Math.min(file==='index.wasm'?2:mobile?3:5,parts.length)},worker));
- tracking.done=true;
- if(!raw)return target.buffer;
- return new Response(target,{headers:{'Content-Type':file==='index.wasm'?'application/wasm':'application/octet-stream','Content-Length':String(target.byteLength)}});
+ await Promise.all(Array.from({length:Math.min(parts.length,mobile?3:5)},worker));
+ return target;
+}
+window.b4Has=path=>/index\.(wasm|pck)(\?|$)/.test(path);
+window.b4Load=async(path,tracking,raw)=>{
+ const data=await loadPack(path.includes('.wasm')?'engine':'boot',stage);
+ tracking.loaded=data.byteLength;tracking.done=true;
+ if(!raw)return data.buffer;
+ return new Response(data,{headers:{'Content-Type':'application/wasm','Content-Length':String(data.byteLength)}});
 };
+const jobs=new Map();
+const toast=document.createElement('div');
+toast.style.cssText='position:fixed;pointer-events:none;top:7.5%;right:2%;z-index:10;padding:9px 14px;background:#0c100ffa;border-left:3px solid #86c8b9;color:#e6e8dd;font:14px system-ui';
+toast.hidden=true;
+document.body.appendChild(toast);
+let timer;
+function groupInfo(){
+ let actual=0,all=0;
+ for(const item of jobs.values()){
+    if(item.wait>=0){actual+=item.done;all+=item.total}
+ }
+ return {actual,all};
+}
+function show(text,expiry=0){
+ clearTimeout(timer);
+ toast.textContent=text;
+ toast.hidden=!text;
+ if(expiry)timer=setTimeout(()=>toast.hidden=true,expiry);
+}
+function meter(key){
+ const job=jobs.get(key);
+ if(!job||job.wait!==0||key==='hall'||jobs.get('hall')?.wait!==2)return;
+ const label=key==='charts'?'档案':key==='radio'?'音响':key==='field'?'行动区域':key==='pool'?'池核':key==='corridor'?'检修廊':'装备';
+ show('正在载入'+label+'　'+mb(job.done)+' / '+mb(job.total)+' MB');
+}
+window.B4Loader={
+ hasGroup:key=>Object.hasOwn(manifest,key),
+ state:key=>jobs.get(key)?.wait??-1,
+ percent:()=>{const {actual,all}=groupInfo();return all?actual*100/all:0},
+ meter:()=>{const {actual,all}=groupInfo();return mb(actual)+' / '+mb(all)+' MB'},
+ start(key){
+   if(!Object.hasOwn(manifest,key))return;
+   const task={done:0,total:bytes(manifest[key]),wait:0};
+   jobs.set(key,task);
+   setTimeout(()=>meter(key),450);
+   loadPack(key,n=>{if(task.wait===0)task.done+=n}).then(data=>{
+     engine.copyToFS('/tmp/b4_'+key+'.pck',data.buffer);
+     task.wait=1;
+   }).catch(e=>{console.error('pack',key,e);window.B4Loader.rejectGroup(key)});
+ },
+ mounted(key){
+   jobs.get(key).wait=2;
+   if(![...jobs.values()].some(x=>x.wait===0))show('');
+   if(key==='hall')prune();
+ },
+ rejectGroup(key){
+   jobs.get(key).wait=-1;
+   show('载入失败　检查连接后重新选择',5200);
+ }
+};
+setInterval(()=>{if(!toast.hidden)for(const key of jobs.keys())meter(key)},500);
+async function prune(){
+ const cache=await db;
+ if(!cache)return;
+ const keep=new Set([decoderPart,...Object.values(manifest).flat()].map(p=>asURL(p[0])));
+ const prefix=new URL('./data/',location.href).href;
+ try{
+  for(const req of await cache.keys()){
+    if(req.url.startsWith(prefix)&&!keep.has(req.url))await cache.delete(req);
+  }
+ }catch{}
+}
 </script>
-<script src="index.js?v=22e3bb74eea2" onerror="failure(Error('runtime'))"></script>
+<script src="index.js?v=f549217a0f85" onerror="failure(Error('runtime'))"></script>
 <script>
 (async()=>{
  if(failed)return;
  const missing=Engine.getMissingFeatures({threads:false});
  if(missing.length||!window.DecompressionStream)throw {hint:'浏览器缺少 WebGL 2 或解压支持，请更新浏览器'};
- const engine=new Engine(config);
- await engine.startGame();
- if(byId('loading'))byId('loading').remove();
- byId('canvas').focus();
+ decoder=Promise.all([import('./unpack.js'),readPart(decoderPart,stage)]).then(([pkg,wasm])=>{pkg.initSync({module:wasm});return pkg});
+ engine=new Engine(config);
+ await Promise.all([engine.startGame(),decoder]);
+ $('loading')?.remove();
+ $('canvas').focus();
 })().catch(failure);
 </script>
 </body>
 </html>
-
