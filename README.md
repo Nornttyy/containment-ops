@@ -1,8 +1,12 @@
 # 收容行动
 
-[进入游戏](https://nornttyy.github.io/containment-ops/)
+[进入游戏](https://nornttyy.github.io/containment-ops/) · [下载完整离线版](https://github.com/Nornttyy/containment-ops/releases/download/game-62f391d6cad7/containment-ops-offline.zip)
 
 第一人称 PVE 搜集与撤离试玩。新玩家首次打开主菜单约 8.5 MB，进入大厅时另需 45.2 MB。装备和地图按需下载，全部下载合计约 117 MB。使用支持 WebGL 2 的现代浏览器，进度保存在本机浏览器。本站为单人试玩。
+
+## 离线试玩
+
+完整离线 ZIP 约 115.6 MB，解压后用新版 Chrome 打开其中的 HTML 文件。游戏包含大厅、设备检修廊和池核，无需联网下载其他资源。本地文件和在线版的存档相互独立。
 
 ## 开始行动
 
