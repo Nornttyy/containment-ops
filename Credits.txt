@@ -1,4 +1,4 @@
-收容行动 · 转运大厅与检修廊
+收容行动 · 转运大厅、池核与后室前厅
 
 第一人称 MP5 使用 Rotuma 的 “MP5 Submachine Gun”，采用 CC BY 4.0 许可。模型通过 cktang88/3d-fps 的游戏美术版本取得，本项目提取枪身和弹匣、调整比例并重新绑定到了自己的士兵手臂和动画上。
 https://sketchfab.com/3d-models/mp5-submachine-gun-a73b61932a0e4eecb5db5c63c158aa24
@@ -14,11 +14,11 @@ https://creativecommons.org/licenses/by/3.0/
 角色基于项目提供的士兵模型。基础手枪资源来自 MoCap Online 的 Free Pistol Animation Pack。
 https://mocaponline.itch.io/free-pistol-animation-starter-pack
 
-检修廊地面使用 Poly Haven 的 Concrete Floor 02，采用 CC0 许可。本项目将底色、粗糙度和法线细节重新打包，并在 Blender 中为场景烘焙光照。
+地面细节使用 Poly Haven 的 Concrete Floor 02，采用 CC0 许可。本项目将底色、粗糙度和法线细节重新打包，并在 Blender 中为场景烘焙光照。
 https://polyhaven.com/a/concrete_floor_02
 https://polyhaven.com/license
 
-检修廊的壁灯和电箱使用 Poly Haven 的 Security Light 与 Utility Box 01，采用 CC0 许可。本项目调整摆放、为灯罩添加发光效果并烘焙入场景。
+壁灯和电箱使用 Poly Haven 的 Security Light 与 Utility Box 01，采用 CC0 许可。本项目调整摆放、为灯罩添加发光效果并烘焙入场景。
 https://polyhaven.com/a/security_light
 https://polyhaven.com/a/utility_box_01
 
