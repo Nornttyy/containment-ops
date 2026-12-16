@@ -2,7 +2,7 @@
 
 [进入游戏](https://nornttyy.github.io/containment-ops/) · [下载完整离线版](https://github.com/Nornttyy/containment-ops/releases/latest/download/containment-ops-offline.zip)
 
-第一人称 PVE 搜集与撤离试玩。新玩家首次打开主菜单约 8.7 MB，进入大厅时另需 44.4 MB。装备和地图按需下载，全部下载合计约 107 MB。使用支持 WebGL 2 的现代浏览器，进度保存在本机浏览器。网页版支持单人和 2 至 4 人私人小队。
+第一人称 PVE 搜集与撤离试玩。新玩家首次打开主菜单约 8.6 MB，进入大厅时另需 41.8 MB。装备和地图按需下载，全部下载合计约 100 MB。使用支持 WebGL 2 的现代浏览器，进度保存在本机浏览器。网页版支持单人和 2 至 4 人私人小队。
 
 ## 搜索与检视
 
@@ -103,4 +103,4 @@
 
 本仓库仅包含可运行的 Godot 网页版本。模型、录音和游戏内公版乐谱改编见[素材署名](Credits.txt)。引擎与字体的许可见[许可文件](Licenses.txt)。
 
-构建版本 `5bf2afe33258`
+构建版本 `190e3237c76b`
